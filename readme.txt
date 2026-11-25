@@ -183,6 +183,12 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 3.3.3 =
+
+**Fixed**
+
+* The FAQ named the search shortcode `[wzkb_search]` instead of `[kbsearch]`.
+
 = 3.3.2 =
 
 **Security**
