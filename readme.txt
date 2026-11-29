@@ -185,6 +185,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 3.3.3 =
 
+**Changed**
+
+* Admin confirmations and operation results now use accessible dialogs.
+
 **Fixed**
 
 * The FAQ named the search shortcode `[wzkb_search]` instead of `[kbsearch]`.

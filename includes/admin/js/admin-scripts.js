@@ -1,11 +1,36 @@
 jQuery(document).ready(
 	function ($) {
+		function showDialogMessage(title, message, returnFocusTo) {
+			if (!window.wzDialogV1?.message) {
+				console.error(message);
+				return;
+			}
+			window.wzDialogV1.message({
+				title: title,
+				message: message,
+				closeLabel: WZKBAdminData.strings.close_label,
+				returnFocusTo: returnFocusTo
+			}).catch(function (error) {
+				console.error(error);
+			});
+		}
+
 		$('button[name="wzkb_cache_clear"]').on('click', function () {
-			if (confirm(WZKBAdminData.strings.confirm_message)) {
-				var $button = $(this);
+			var button = this;
+			if (!window.wzDialogV1?.confirm) return;
+			window.wzDialogV1.confirm({
+				title: WZKBAdminData.strings.confirm_title,
+				message: WZKBAdminData.strings.confirm_message,
+				confirmLabel: WZKBAdminData.strings.confirm_label,
+				cancelLabel: WZKBAdminData.strings.cancel_label,
+				destructive: true,
+				returnFocusTo: button
+			}).then(function (confirmed) {
+				if (!confirmed) return;
+				var $button = $(button);
 				$button.prop('disabled', true).append(' <span class="spinner is-active"></span>');
 				clearCache($button);
-			}
+			});
 		});
 
 		$('button[name="wzkb_flush_permalinks"]').on('click', function (e) {
@@ -22,15 +47,14 @@ jQuery(document).ready(
 				action: 'wzkb_clear_cache',
 				security: WZKBAdminData.security
 			}, function (response) {
-				if (response.success) {
-					// Use WordPress admin notice instead of alert().
-					showAdminNotice(WZKBAdminData.strings.success_message, 'success');
-				} else {
-					showAdminNotice(WZKBAdminData.strings.fail_message, 'error');
-				}
+				var title = response.success ? WZKBAdminData.strings.result_title : WZKBAdminData.strings.error_title;
+				var message = response.success
+					? (response.data?.message || WZKBAdminData.strings.success_message)
+					: WZKBAdminData.strings.fail_message;
+				showDialogMessage(title, message, $button[0]);
 			}).fail(function (jqXHR, textStatus) {
-				showAdminNotice(WZKBAdminData.strings.fail_message, 'error');
-				console.log(WZKBAdminData.strings.request_fail_message + textStatus);
+				showDialogMessage(WZKBAdminData.strings.error_title, WZKBAdminData.strings.fail_message, $button[0]);
+				console.error(WZKBAdminData.strings.request_fail_message + textStatus);
 			}).always(function () {
 				$button.prop('disabled', false).find('.spinner').remove();
 			});
@@ -43,39 +67,16 @@ jQuery(document).ready(
 				nonce: nonce
 			}, function (response) {
 				if (response.success) {
-					showAdminNotice(response.data.message, 'success');
+					showDialogMessage(WZKBAdminData.strings.result_title, response.data.message, $button[0]);
 				} else {
-					showAdminNotice(WZKBAdminData.strings.fail_message, 'error');
+					showDialogMessage(WZKBAdminData.strings.error_title, WZKBAdminData.strings.fail_message, $button[0]);
 				}
 			}).fail(function (jqXHR, textStatus) {
-				showAdminNotice(WZKBAdminData.strings.fail_message, 'error');
-				console.log(WZKBAdminData.strings.request_fail_message + textStatus);
+				showDialogMessage(WZKBAdminData.strings.error_title, WZKBAdminData.strings.fail_message, $button[0]);
+				console.error(WZKBAdminData.strings.request_fail_message + textStatus);
 			}).always(function () {
 				$button.prop('disabled', false).text(WZKBAdminData.strings.flush_permalinks_text || 'Flush Permalinks');
 			});
-		}
-
-		// Function to show WordPress admin notices.
-		function showAdminNotice(message, type) {
-			var noticeClass = type === 'success' ? 'notice-success' : 'notice-error';
-			var $notice = $('<div class="notice ' + noticeClass + ' is-dismissible"><p>' + message + '</p></div>');
-
-			// Insert notice after the first h1 or h2 in the page.
-			if ($('.wrap > h1, .wrap > h2').length) {
-				$('.wrap > h1, .wrap > h2').first().after($notice);
-			} else {
-				$('.wrap').prepend($notice);
-			}
-
-			// Scroll to notice.
-			$('html, body').animate({ scrollTop: $notice.offset().top - 100 }, 300);
-
-			// Auto-dismiss after 5 seconds.
-			setTimeout(function () {
-				$notice.fadeOut(300, function () {
-					$(this).remove();
-				});
-			}, 5000);
 		}
 
 		// Verify GitHub PAT via REST API.

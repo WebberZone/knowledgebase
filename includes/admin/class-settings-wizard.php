@@ -337,20 +337,24 @@ class Settings_Wizard extends Settings_Wizard_API {
 				'wzkb-wizard-sample-content',
 				'WZKBSampleContent',
 				array(
-					'nonce'         => wp_create_nonce( 'wzkb_import_sample_content' ),
-					'deleteNonce'   => wp_create_nonce( 'wzkb_delete_sample_content' ),
-					'multiProduct'  => (string) (int) \wzkb_get_option( 'multi_product', 0 ),
-					'importing'     => __( 'Importing…', 'knowledgebase' ),
-					'imported'      => __( 'Imported', 'knowledgebase' ),
-					'importFailed'  => __( 'Import failed.', 'knowledgebase' ),
-					'deleting'      => __( 'Deleting…', 'knowledgebase' ),
-					'deleted'       => __( 'Deleted', 'knowledgebase' ),
-					'deleteFailed'  => __( 'Delete failed.', 'knowledgebase' ),
-					'deleteLabel'   => __( 'Delete Sample Content', 'knowledgebase' ),
-					'confirmDelete' => __( 'Are you sure you want to delete all sample content? This cannot be undone.', 'knowledgebase' ),
-					'noContent'     => __( 'Import sample articles and sections via the setup wizard to explore the knowledge base. Use this button to remove them at any time.', 'knowledgebase' ),
+					'nonce'              => wp_create_nonce( 'wzkb_import_sample_content' ),
+					'deleteNonce'        => wp_create_nonce( 'wzkb_delete_sample_content' ),
+					'multiProduct'       => (string) (int) \wzkb_get_option( 'multi_product', 0 ),
+					'importing'          => __( 'Importing…', 'knowledgebase' ),
+					'imported'           => __( 'Imported', 'knowledgebase' ),
+					'importFailed'       => __( 'Import failed.', 'knowledgebase' ),
+					'deleting'           => __( 'Deleting…', 'knowledgebase' ),
+					'deleted'            => __( 'Deleted', 'knowledgebase' ),
+					'deleteFailed'       => __( 'Delete failed.', 'knowledgebase' ),
+					'deleteLabel'        => __( 'Delete Sample Content', 'knowledgebase' ),
+					'confirmDelete'      => __( 'Are you sure you want to delete all sample content? This cannot be undone.', 'knowledgebase' ),
+					'confirmDeleteTitle' => __( 'Delete the sample content?', 'knowledgebase' ),
+					'confirmDeleteLabel' => __( 'Delete sample content', 'knowledgebase' ),
+					'cancelLabel'        => __( 'Cancel', 'knowledgebase' ),
+					'noContent'          => __( 'Import sample articles and sections via the setup wizard to explore the knowledge base. Use this button to remove them at any time.', 'knowledgebase' ),
 				)
 			);
+			\WebberZone\Knowledge_Base\Admin\Dialog::enqueue_assets();
 		}
 	}
 
@@ -1256,7 +1260,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 
 			<div class="wizard-completion-content">
 				<div class="wizard-setup-top-actions">
-					<button type="button" class="button button-secondary button-large" onclick="jQuery.post(ajaxurl, {action:'wzkb_flush_permalinks', nonce:'<?php echo esc_js( wp_create_nonce( 'wzkb_flush_permalinks' ) ); ?>'}, function(response){ if(response.success) { alert(response.data.message); } else { alert(response.data.message || 'Error flushing permalinks.'); } }).fail(function(){ alert('Error flushing permalinks.'); });">
+					<button type="button" class="button button-secondary button-large" onclick="jQuery.post(ajaxurl, {action:'wzkb_flush_permalinks', nonce:'<?php echo esc_js( wp_create_nonce( 'wzkb_flush_permalinks' ) ); ?>'}, function(response){ if(response.success) { window.wzDialogV1.message({title:'<?php echo esc_js( __( 'Permalinks flushed', 'knowledgebase' ) ); ?>',message:response.data.message,returnFocusTo:document.activeElement}); } else { window.wzDialogV1.message({title:'<?php echo esc_js( __( 'Permalink flush failed', 'knowledgebase' ) ); ?>',message:response.data.message || '<?php echo esc_js( __( 'Error flushing permalinks.', 'knowledgebase' ) ); ?>',returnFocusTo:document.activeElement}); } }).fail(function(){ window.wzDialogV1.message({title:'<?php echo esc_js( __( 'Permalink flush failed', 'knowledgebase' ) ); ?>',message:'<?php echo esc_js( __( 'Error flushing permalinks.', 'knowledgebase' ) ); ?>',returnFocusTo:document.activeElement}); });">
 						<span class="dashicons dashicons-update"></span>
 						<?php esc_html_e( 'Flush Permalinks', 'knowledgebase' ); ?>
 					</button>

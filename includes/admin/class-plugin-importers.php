@@ -391,7 +391,7 @@ class Plugin_Importers {
 							<p><strong><?php esc_html_e( 'What would you like to do next?', 'knowledgebase' ); ?></strong></p>
 							<ul class="wizard-setup-next-actions-horizontal">
 								<li>
-									<button type="button" class="button button-primary button-large" onclick="jQuery.post(ajaxurl, {action:'wzkb_flush_permalinks', nonce:'<?php echo esc_js( wp_create_nonce( 'wzkb_flush_permalinks' ) ); ?>'}, function(r){ alert(r.success ? r.data.message : (r.data && r.data.message ? r.data.message : '<?php echo esc_js( __( 'Error flushing permalinks.', 'knowledgebase' ) ); ?>')); }).fail(function(){ alert('<?php echo esc_js( __( 'Error flushing permalinks.', 'knowledgebase' ) ); ?>'); });">
+									<button type="button" class="button button-primary button-large" onclick="jQuery.post(ajaxurl, {action:'wzkb_flush_permalinks', nonce:'<?php echo esc_js( wp_create_nonce( 'wzkb_flush_permalinks' ) ); ?>'}, function(r){ window.wzDialogV1.message({title:r.success?'<?php echo esc_js( __( 'Permalinks flushed', 'knowledgebase' ) ); ?>':'<?php echo esc_js( __( 'Permalink flush failed', 'knowledgebase' ) ); ?>',message:r.data&&r.data.message?r.data.message:'<?php echo esc_js( __( 'Error flushing permalinks.', 'knowledgebase' ) ); ?>',returnFocusTo:document.activeElement}); }).fail(function(){ window.wzDialogV1.message({title:'<?php echo esc_js( __( 'Permalink flush failed', 'knowledgebase' ) ); ?>',message:'<?php echo esc_js( __( 'Error flushing permalinks.', 'knowledgebase' ) ); ?>',returnFocusTo:document.activeElement}); });">
 										<span class="dashicons dashicons-update"></span>
 										<?php esc_html_e( 'Flush Permalinks', 'knowledgebase' ); ?>
 									</button>

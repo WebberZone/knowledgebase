@@ -458,6 +458,7 @@ class Admin {
 	 * @since 2.3.0
 	 */
 	public function admin_enqueue_scripts() {
+		\WebberZone\Knowledge_Base\Admin\Dialog::enqueue_assets();
 
 		$minimize = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
 
@@ -476,9 +477,15 @@ class Admin {
 				'security' => wp_create_nonce( 'wzkb-admin' ),
 				'strings'  => array(
 					'confirm_message'       => esc_html__( 'Are you sure you want to clear the cache?', 'knowledgebase' ),
+					'confirm_title'         => esc_html__( 'Clear the cache?', 'knowledgebase' ),
+					'confirm_label'         => esc_html__( 'Clear cache', 'knowledgebase' ),
+					'cancel_label'          => esc_html__( 'Cancel', 'knowledgebase' ),
 					'flush_confirm_message' => esc_html__( 'Are you sure you want to flush the permalinks?', 'knowledgebase' ),
 					'success_message'       => esc_html__( 'Cache cleared successfully!', 'knowledgebase' ),
 					'fail_message'          => esc_html__( 'Failed to clear cache. Please try again.', 'knowledgebase' ),
+					'result_title'          => esc_html__( 'Action complete', 'knowledgebase' ),
+					'error_title'           => esc_html__( 'The action could not be completed', 'knowledgebase' ),
+					'close_label'           => esc_html__( 'Close', 'knowledgebase' ),
 					'request_fail_message'  => esc_html__( 'Request failed: ', 'knowledgebase' ),
 					'pat_verify_error'      => esc_html__( 'Unable to verify token.', 'knowledgebase' ),
 					'flush_permalinks_text' => esc_html__( 'Flush Permalinks', 'knowledgebase' ),

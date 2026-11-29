@@ -48,17 +48,22 @@
     });
 
     $(document).on('click', '#wzkb-delete-sample-btn', function () {
-        if (!window.confirm(WZKBSampleContent.confirmDelete)) {
-            return;
-        }
-
         var $btn    = $(this);
         var $status = $('#wzkb-delete-sample-status');
+        if (!window.wzDialogV1 || !window.wzDialogV1.confirm) return;
 
-        $btn.prop('disabled', true);
-        $status.text(WZKBSampleContent.deleting);
-
-        $.post(
+        window.wzDialogV1.confirm({
+            title: WZKBSampleContent.confirmDeleteTitle,
+            message: WZKBSampleContent.confirmDelete,
+            confirmLabel: WZKBSampleContent.confirmDeleteLabel,
+            cancelLabel: WZKBSampleContent.cancelLabel,
+            destructive: true,
+            returnFocusTo: this
+        }).then(function (confirmed) {
+            if (!confirmed) return;
+            $btn.prop('disabled', true);
+            $status.text(WZKBSampleContent.deleting);
+            $.post(
             ajaxurl,
             {
                 action: 'wzkb_delete_sample_content',
@@ -79,9 +84,10 @@
                     $btn.prop('disabled', false);
                 }
             }
-        ).fail(function () {
-            $status.text(WZKBSampleContent.deleteFailed);
-            $btn.prop('disabled', false);
+            ).fail(function () {
+                $status.text(WZKBSampleContent.deleteFailed);
+                $btn.prop('disabled', false);
+            });
         });
     });
 })(jQuery);

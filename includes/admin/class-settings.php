@@ -296,6 +296,7 @@ class Settings {
 		return array(
 			// General.
 			'multi_product'                  => 0,
+
 			'kb_homepage_mode'               => 0,
 			'kb_slug'                        => 'knowledgebase',
 			'product_slug'                   => 'kb/product',
@@ -455,6 +456,9 @@ class Settings {
 			'save_changes'         => esc_html__( 'Save Changes', 'knowledgebase' ),
 			'reset_settings'       => esc_html__( 'Reset all settings', 'knowledgebase' ),
 			'reset_button_confirm' => esc_html__( 'Do you really want to reset all these settings to their default values?', 'knowledgebase' ),
+			'reset_button_title'   => __( 'Reset settings?', 'knowledgebase' ),
+			'reset_confirm_label'  => __( 'Reset all settings', 'knowledgebase' ),
+			'cancel_label'         => __( 'Cancel' ),
 			'modified_field'       => esc_html__( 'Modified from default setting', 'knowledgebase' ),
 			'modified_legend'      => esc_html__( 'Setting modified from its default value', 'knowledgebase' ),
 			'default_label'        => esc_html__( 'Default', 'knowledgebase' ),

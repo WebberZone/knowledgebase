@@ -26,8 +26,16 @@ jQuery(function ($) {
 
     // Confirm skip setup for "Not right now" button only.
     $('#wzkb-not-now').on('click', function () {
-        if (confirm(wzkbWizard.skip_setup)) {
-            window.location.href = wzkbWizard.dashboard_url;
-        }
+        var button = this;
+        if (!window.wzDialogV1 || !window.wzDialogV1.confirm) return;
+        window.wzDialogV1.confirm({
+            title: 'Skip setup?',
+            message: wzkbWizard.skip_setup,
+            confirmLabel: 'Skip setup',
+            cancelLabel: 'Continue setup',
+            returnFocusTo: button
+        }).then(function (confirmed) {
+            if (confirmed) window.location.href = wzkbWizard.dashboard_url;
+        });
     });
 });
