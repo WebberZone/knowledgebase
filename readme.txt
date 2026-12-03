@@ -185,6 +185,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 3.3.4 =
 
+**Added**
+
+* Expiration dates and dismissal scopes for admin notices.
+
 **Fixed**
 
 * Destructive admin buttons, such as resetting settings or recreating tables, ran without asking for confirmation when the dialog script failed to load. They now fall back to the browser's confirmation prompt, and stay disabled when JavaScript is off.
