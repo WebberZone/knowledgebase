@@ -189,14 +189,15 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 * Expiration dates and dismissal scopes for admin notices.
 
-**Fixed**
-
-* Destructive admin buttons, such as resetting settings or recreating tables, ran without asking for confirmation when the dialog script failed to load. They now fall back to the browser's confirmation prompt, and stay disabled when JavaScript is off.
-
 **Changed**
 
-* Admin notices can now appear on network admin screens.
+* Admin notices can appear on network admin screens when they opt in.
 
+**Fixed**
+
+* Classic Editor saves retain Product-aware Sections selections and clear taxonomy assignments when sections are removed.
+* Destructive admin actions could proceed without confirmation if the dialog script failed to load.
+* Pages without a Knowledge Base search form loaded live search assets. Custom search forms can opt in with `wzkb_live_search_enqueue_globally`.
 
 = 3.3.3 =
 
@@ -271,5 +272,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 3.3.1 =
-Security and layout release. Hardens low-rating feedback and help widget submissions, fixes KB archive layout on mobile, tablet, and desktop, and improves style preset contrast. Update recommended.
+= 3.3.4 =
+Fixes a Classic Editor issue that could remove Product-aware Sections selections when saving. Update recommended.

@@ -27,9 +27,25 @@ class Live_Search {
 	 * @since 3.1.0
 	 */
 	public function __construct() {
-		Hook_Registry::add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
+		Hook_Registry::add_action( 'wp_enqueue_scripts', array( $this, 'maybe_enqueue_globally' ) );
 		Hook_Registry::add_action( 'wp_ajax_wzkb_live_search', array( $this, 'live_search' ) );
 		Hook_Registry::add_action( 'wp_ajax_nopriv_wzkb_live_search', array( $this, 'live_search' ) );
+	}
+
+	/**
+	 * Allow custom forms that do not use the Knowledge Base renderer to opt in.
+	 */
+	public function maybe_enqueue_globally() {
+		/**
+		 * Filter whether to enqueue Knowledge Base autocomplete even without a rendered form.
+		 *
+		 * @since 3.3.4
+		 *
+		 * @param bool $enqueue Whether to enqueue autocomplete on the current page.
+		 */
+		if ( apply_filters( 'wzkb_live_search_enqueue_globally', false ) ) {
+			self::enqueue_scripts();
+		}
 	}
 
 	/**
@@ -37,10 +53,14 @@ class Live_Search {
 	 *
 	 * @since 3.1.0
 	 */
-	public function enqueue_scripts() {
-		if ( ! wzkb_get_option( 'enable_live_search' ) ) {
+	public static function enqueue_scripts() {
+		static $queued = false;
+
+		if ( $queued || is_admin() || ! wzkb_get_option( 'enable_live_search' ) ) {
 			return;
 		}
+
+		$queued = true;
 
 		$minimize = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
 

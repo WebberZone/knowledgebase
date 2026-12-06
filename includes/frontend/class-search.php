@@ -76,6 +76,19 @@ class Search {
 			$result = $form;
 		}
 
+		// Shortcodes, blocks, widgets and template helpers all use this renderer.
+		if ( wzkb_get_option( 'enable_live_search' ) ) {
+			$tags = new \WP_HTML_Tag_Processor( $result );
+			if ( $tags->next_tag(
+				array(
+					'tag_name'   => 'FORM',
+					'class_name' => 'wzkb-search-form',
+				)
+			) ) {
+				Live_Search::enqueue_scripts();
+			}
+		}
+
 		return trim( $result, " \t\n\r\0\x0B" );
 	}
 }

@@ -400,7 +400,7 @@ class Product_Section_Selector {
 		} else {
 			$section_ids = get_post_meta( $post_id, '_wzkb_section_ids', true );
 
-			if ( empty( $section_ids ) ) {
+			if ( empty( $section_ids ) && ! $this->is_classic_sections_submission() ) {
 				$current_terms = get_the_terms( $post_id, 'wzkb_category' );
 				if ( ! empty( $current_terms ) && ! is_wp_error( $current_terms ) ) {
 					$section_ids = array_map( 'absint', wp_list_pluck( $current_terms, 'term_id' ) );
@@ -430,7 +430,7 @@ class Product_Section_Selector {
 			return;
 		}
 
-		if ( ! isset( $_POST['wzkb_classic_sections_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wzkb_classic_sections_nonce'] ) ), 'wzkb_classic_sections' ) ) {
+		if ( ! $this->is_classic_sections_submission() ) {
 			return;
 		}
 
@@ -569,7 +569,7 @@ class Product_Section_Selector {
 	private function get_sanitized_ids_from_input( string $key ): array {
 		$raw_value = filter_input( INPUT_POST, $key, FILTER_UNSAFE_RAW, FILTER_REQUIRE_ARRAY );
 
-		if ( null === $raw_value ) {
+		if ( false === $raw_value || null === $raw_value ) {
 			$string_value = filter_input( INPUT_POST, $key, FILTER_UNSAFE_RAW );
 
 			if ( null === $string_value || '' === $string_value ) {
@@ -593,6 +593,16 @@ class Product_Section_Selector {
 		);
 
 		return $this->sanitize_id_array( $raw_value );
+	}
+
+	/**
+	 * Check whether the current request is a valid Classic Editor sections submission.
+	 *
+	 * @return bool
+	 */
+	private function is_classic_sections_submission(): bool {
+		return isset( $_POST['wzkb_classic_sections_nonce'] )
+			&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wzkb_classic_sections_nonce'] ) ), 'wzkb_classic_sections' );
 	}
 
 	/**
