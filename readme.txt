@@ -185,21 +185,26 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 3.3.4 =
 
+Release date: 6 December 2026
+
 **Added**
 
 * Expiration dates and dismissal scopes for admin notices.
+* Network admin screens now support notices that opt in.
 
 **Changed**
 
-* Admin notices can appear on network admin screens when they opt in.
+* Scoped live search to rendered forms; custom forms can opt in with `wzkb_live_search_enqueue_globally`.
 
 **Fixed**
 
-* Classic Editor saves retain Product-aware Sections selections and clear taxonomy assignments when sections are removed.
+* Classic Editor saves could remove articles' selected products and sections.
 * Destructive admin actions could proceed without confirmation if the dialog script failed to load.
-* Pages without a Knowledge Base search form loaded live search assets. Custom search forms can opt in with `wzkb_live_search_enqueue_globally`.
+* Pages without a Knowledge Base search form loaded live search assets unnecessarily.
 
 = 3.3.3 =
+
+Release date: 1 December 2026
 
 **Changed**
 
@@ -210,6 +215,8 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 * The FAQ named the search shortcode `[wzkb_search]` instead of `[kbsearch]`.
 
 = 3.3.2 =
+
+Release date: 21 November 2026
 
 **Security**
 
@@ -273,4 +280,4 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 == Upgrade Notice ==
 
 = 3.3.4 =
-Fixes a Classic Editor issue that could remove Product-aware Sections selections when saving. Update recommended.
+Fixes a Classic Editor bug that could remove an article from selected product archives when you saved it. Update recommended.
