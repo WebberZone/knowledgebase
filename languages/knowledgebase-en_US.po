@@ -1,48 +1,48 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_US\n"
+"Language-Team: WebberZone\n"
+"Last-Translator: \n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-06T06:33:46+00:00\n"
+"POT-Creation-Date: 2026-03-24T14:18:45+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Knowledgebase\n"
 "Report-Msgid-Bugs-To: https://github.com/WebberZone/knowledgebase/issues\n"
-"Last-Translator: \n"
-"Language-Team: WebberZone\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-03-24T14:18:45+00:00\n"
-"PO-Revision-Date: \n"
-"Language: en_US\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Poedit-KeywordsList: __;_e;__ngettext:1,2;_n:1,2;__ngettext_noop:1,2;_n_noop:1,2;_c,_nc:4c,1,2;_x:1,2c;_nx:4c,1,2;_nx_noop:4c,1,2;_ex:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
-"X-Poedit-Basepath: ..\n"
 "X-Generator: Poedit 3.4.2\n"
-"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: __;_e;__ngettext:1,2;_n:1,2;__ngettext_noop:1,2;_n_noop:1,2;_c,_nc:4c,1,2;_x:1,2c;_nx:4c,1,2;_nx_noop:4c,1,2;_ex:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: vendor\n"
 "X-Poedit-SearchPathExcluded-1: node_modules\n"
+"X-Poedit-SourceCharset: UTF-8\n"
 
 #. Plugin Name of the plugin
-#: knowledgebase.php
+#: knowledgebase.php:13
 #: includes/admin/class-admin.php:219
 msgid "WebberZone Knowledge Base"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: knowledgebase.php
+#: knowledgebase.php:14
 msgid "https://webberzone.com/plugins/knowledgebase/"
 msgstr ""
 
 #. Description of the plugin
-#: knowledgebase.php
+#: knowledgebase.php:15
 msgid "Create a multi-product knowledge base on your WordPress site."
 msgstr ""
 
 #. Author of the plugin
-#: knowledgebase.php
+#: knowledgebase.php:17
 #: includes/class-abilities.php:69
 msgid "WebberZone"
 msgstr ""
 
 #. Author URI of the plugin
-#: knowledgebase.php
+#: knowledgebase.php:18
 msgid "https://webberzone.com"
 msgstr ""
 
@@ -89,6 +89,16 @@ msgstr ""
 
 #: includes/admin/class-admin.php:224
 msgid "View Knowledge Base"
+msgstr ""
+
+#: includes/admin/class-admin.php:231
+#: includes/admin/class-settings.php:452
+#: includes/admin/class-settings.php:497
+#: includes/admin/class-settings.php:1491
+#: includes/blocks/build/products/index.js:1
+#: includes/blocks/src/products/edit.js:60
+#: includes/blocks/src/products/edit.js:117
+msgid "Settings"
 msgstr ""
 
 #: includes/admin/class-admin.php:237
@@ -138,6 +148,19 @@ msgstr ""
 msgid "Are you sure you want to clear the cache?"
 msgstr ""
 
+#: includes/admin/class-admin.php:480
+msgid "Clear the cache?"
+msgstr ""
+
+#: includes/admin/class-admin.php:481
+msgid "Clear cache"
+msgstr ""
+
+#: includes/admin/class-admin.php:482
+#: includes/admin/class-settings-wizard.php:353
+msgid "Cancel"
+msgstr ""
+
 #: includes/admin/class-admin.php:483
 msgid "Are you sure you want to flush the permalinks?"
 msgstr ""
@@ -150,8 +173,60 @@ msgstr ""
 msgid "Failed to clear cache. Please try again."
 msgstr ""
 
+#: includes/admin/class-admin.php:486
+msgid "Action complete"
+msgstr ""
+
+#: includes/admin/class-admin.php:487
+msgid "The action could not be completed"
+msgstr ""
+
+#: includes/admin/class-admin.php:488
+msgid "Close"
+msgstr ""
+
 #: includes/admin/class-admin.php:489
 msgid "Request failed: "
+msgstr ""
+
+#: includes/admin/class-admin.php:490
+msgid "Unable to verify token."
+msgstr ""
+
+#: includes/admin/class-admin.php:491
+#: includes/admin/class-plugin-importers.php:396
+#: includes/admin/class-settings-wizard.php:1265
+msgid "Flush Permalinks"
+msgstr ""
+
+#: includes/admin/class-admin.php:492
+msgid "Please enter a Personal Access Token first."
+msgstr ""
+
+#: includes/admin/class-admin.php:493
+#: includes/admin/class-settings.php:1948
+msgid "Repository list refreshed."
+msgstr ""
+
+#: includes/admin/class-admin.php:494
+msgid "Unable to refresh."
+msgstr ""
+
+#: includes/admin/class-admin.php:495
+#: includes/admin/class-admin.php:636
+msgid "Token valid."
+msgstr ""
+
+#: includes/admin/class-admin.php:496
+msgid "contents:read"
+msgstr ""
+
+#: includes/admin/class-admin.php:497
+msgid "contents:write"
+msgstr ""
+
+#: includes/admin/class-admin.php:498
+msgid "no accessible repository found to test"
 msgstr ""
 
 #. translators: 1. Number of articles
@@ -162,8 +237,290 @@ msgid_plural "%s KB articles"
 msgstr[0] ""
 msgstr[1] ""
 
+#: includes/admin/class-admin.php:595
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/admin/class-admin.php:615
+msgid "No GitHub Personal Access Token configured. Save a token first."
+msgstr ""
+
+#. translators: %s: GitHub username.
+#: includes/admin/class-admin.php:633
+#, php-format
+msgid "Token valid — connected as %s"
+msgstr ""
+
 #: includes/admin/class-admin.php:824
 msgid "Support the development - Send us a donation today."
+msgstr ""
+
+#: includes/admin/class-import-export.php:107
+msgid "Settings can only be imported from the Tools page."
+msgstr ""
+
+#: includes/admin/class-import-export.php:125
+msgid "Settings imported successfully."
+msgstr ""
+
+#: includes/admin/class-import-export.php:148
+msgid "Import failed: please upload a valid .json file."
+msgstr ""
+
+#: includes/admin/class-import-export.php:161
+msgid "Import failed: no file was uploaded."
+msgstr ""
+
+#: includes/admin/class-import-export.php:171
+msgid "Import failed: the file does not contain valid JSON settings."
+msgstr ""
+
+#: includes/admin/class-import-export.php:259
+msgid "Settings Import / Export"
+msgstr ""
+
+#: includes/admin/class-import-export.php:262
+msgid "Export your Knowledge Base settings as a JSON file, or import a previously exported file to restore them."
+msgstr ""
+
+#: includes/admin/class-import-export.php:263
+msgid "Note: sensitive values such as API keys and webhook secrets are excluded from the export and must be re-entered after import."
+msgstr ""
+
+#: includes/admin/class-import-export.php:269
+msgid "Export Settings"
+msgstr ""
+
+#: includes/admin/class-import-export.php:280
+msgid "Import Settings"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:93
+#: includes/admin/class-plugin-importers.php:186
+#: includes/admin/class-tools-page.php:315
+msgid "Import from Another Plugin"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:94
+#: includes/admin/class-plugin-importers.php:212
+msgid "Import"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:141
+#: includes/admin/class-settings-wizard.php:343
+msgid "Importing…"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:142
+msgid "Importing terms…"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:143
+msgid "Importing articles…"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:144
+msgid "Import complete."
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:145
+msgid "An error occurred. Please try again."
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:146
+msgid "Update Knowledge Base slug to match source plugin? This changes your KB URLs."
+msgstr ""
+
+#. translators: 1: imported article count 2: skipped article count
+#: includes/admin/class-plugin-importers.php:148
+#, php-format
+msgid "%1$d imported, %2$d skipped."
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:187
+msgid "Choose the plugin you are migrating from. Knowledge Base will copy your articles, categories, and tags without removing your original content."
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:192
+msgid "Plugin"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:193
+#: includes/admin/class-settings.php:1171
+msgid "Status"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:204
+msgid "Content found"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:206
+msgid "Not detected"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:216
+msgid "View"
+msgstr ""
+
+#. translators: %s: plugin name
+#: includes/admin/class-plugin-importers.php:246
+#, php-format
+msgid "Import from %s"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:251
+msgid "Back to importers"
+msgstr ""
+
+#. translators: %s: plugin name
+#: includes/admin/class-plugin-importers.php:259
+#, php-format
+msgid "No %s content was found in this database. Make sure the plugin was installed and had content before trying to import."
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:270
+msgid "What will be imported"
+msgstr ""
+
+#. translators: %d: number of articles
+#. translators: %d: Number of articles within a section.
+#: includes/admin/class-plugin-importers.php:277
+#: includes/frontend/class-display.php:667
+#, php-format
+msgid "%d article"
+msgid_plural "%d articles"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of terms
+#: includes/admin/class-plugin-importers.php:291
+#, php-format
+msgid "%d category / tag"
+msgid_plural "%d categories and tags"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: slug value
+#: includes/admin/class-plugin-importers.php:303
+#, php-format
+msgid "Detected base URL slug: %s"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:328
+msgid "Before you continue:"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:330
+msgid "Back up your database. This operation inserts new posts and terms and cannot be automatically undone."
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:331
+msgid "Your original content will not be deleted — but you should verify the import before removing the source plugin."
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:332
+msgid "Running the importer a second time will skip already-imported articles."
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:344
+msgid "I have backed up my database and understand this will add new Knowledge Base content."
+msgstr ""
+
+#. translators: %s: slug value
+#: includes/admin/class-plugin-importers.php:355
+#, php-format
+msgid "Update the \"%s\" entry page with the Knowledge Base shortcode and set URL slug to match source plugin URLs."
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:372
+msgid "Start Import"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:391
+msgid "What would you like to do next?"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:394
+#: includes/admin/class-settings-wizard.php:1263
+msgid "Permalinks flushed"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:394
+#: includes/admin/class-settings-wizard.php:1263
+msgid "Permalink flush failed"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:394
+#: includes/admin/class-settings-wizard.php:1263
+msgid "Error flushing permalinks."
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:398
+msgid "Apply new URL structure"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:403
+#: includes/admin/class-settings-wizard.php:1305
+msgid "Configure settings"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:405
+msgid "Customize display and URLs"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:410
+msgid "View imported articles"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:412
+msgid "Review your migrated content"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:417
+msgid "View products"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:419
+msgid "Check imported products"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:424
+msgid "View sections"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:426
+msgid "Check imported categories"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:432
+#: includes/admin/class-settings-wizard.php:1269
+msgid "Visit Knowledge Base"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:434
+msgid "Preview the front end"
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:458
+#: includes/admin/class-plugin-importers.php:482
+msgid "Unauthorized."
+msgstr ""
+
+#: includes/admin/class-plugin-importers.php:465
+#: includes/admin/class-plugin-importers.php:494
+msgid "Unknown source plugin."
+msgstr ""
+
+#. translators: 1: imported count 2: skipped count
+#: includes/admin/class-plugin-importers.php:557
+#, php-format
+msgid "Terms — imported: %1$d, skipped: %2$d"
+msgstr ""
+
+#. translators: 1: offset 2: imported count 3: skipped count
+#: includes/admin/class-plugin-importers.php:565
+#, php-format
+msgid "Articles %1$d+ — imported: %2$d, skipped: %3$d"
 msgstr ""
 
 #: includes/admin/class-product-migrator.php:74
@@ -185,12 +542,24 @@ msgstr ""
 msgid "Migration complete!"
 msgstr ""
 
+#: includes/admin/class-product-migrator.php:111
+msgid "Starting migration..."
+msgstr ""
+
+#: includes/admin/class-product-migrator.php:112
+msgid "AJAX error"
+msgstr ""
+
 #: includes/admin/class-product-migrator.php:127
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
 #: includes/admin/class-product-migrator.php:133
 msgid "Product Migration Wizard"
+msgstr ""
+
+#: includes/admin/class-product-migrator.php:134
+msgid "The Product Migration Wizard is deprecated and will be removed in Knowledge Base 3.4.0."
 msgstr ""
 
 #. translators: %s: Date and time when migration was completed.
@@ -297,6 +666,18 @@ msgstr ""
 msgid "Used existing product for section \"%1$s\" (ID: %2$d) with product ID: %3$d."
 msgstr ""
 
+#. translators: 1: Product name, 2: Section ID
+#: includes/admin/class-product-migrator.php:404
+#, php-format
+msgid "Would create product \"%1$s\" for section ID: %2$d."
+msgstr ""
+
+#. translators: 1: Section name, 2: Section ID, 3: Error message
+#: includes/admin/class-product-migrator.php:420
+#, php-format
+msgid "Failed to create product for section \"%1$s\" (ID: %2$d): %3$s"
+msgstr ""
+
 #. translators: 1: Product name, 2: Product ID, 3: Section name, 4: Section ID
 #: includes/admin/class-product-migrator.php:431
 #, php-format
@@ -329,6 +710,17 @@ msgstr ""
 #: includes/admin/class-product-migrator.php:561
 #, php-format
 msgid "Skipping section ID: %d (No product mapping found)."
+msgstr ""
+
+#: includes/admin/class-product-migrator.php:575
+#: includes/admin/class-product-migrator.php:579
+msgid "Unknown Product"
+msgstr ""
+
+#. translators: %d: Section ID
+#: includes/admin/class-product-migrator.php:585
+#, php-format
+msgid "Skipping section ID: %d (Invalid product mapping found)."
 msgstr ""
 
 #. translators: %d: Section ID
@@ -373,11 +765,6 @@ msgstr ""
 msgid "Skipped article ID: %1$d (already assigned to product ID: %2$d)."
 msgstr ""
 
-#: includes/admin/class-product-migrator.php:575
-#: includes/admin/class-product-migrator.php:579
-msgid "Unknown Product"
-msgstr ""
-
 #. translators: 1: Product name, 2: Product ID, 3: List of articles
 #: includes/admin/class-product-migrator.php:733
 #, php-format
@@ -413,6 +800,12 @@ msgstr ""
 msgid "Deleting top-level section ID: %d."
 msgstr ""
 
+#. translators: 1: Total sections mapped, 2: New products created, 3: Existing products reused, 4: Sub-sections mapped, 5: Articles processed, 6: Sections deleted
+#: includes/admin/class-product-migrator.php:852
+#, php-format
+msgid "Migration Summary: Mapped %1$d top-level sections to products (%2$d new, %3$d existing reused), mapped %4$d sub-sections to products, processed %5$d articles, and deleted %6$d old top-level sections."
+msgstr ""
+
 #: includes/admin/class-product-migrator.php:868
 msgid "Dry run complete! No changes were made."
 msgstr ""
@@ -430,7 +823,7 @@ msgid "Search products"
 msgstr ""
 
 #: includes/admin/class-product-section-selector.php:191
-#: includes/admin/class-product-section-selector.php:672
+#: includes/admin/class-product-section-selector.php:682
 msgid "Search products…"
 msgstr ""
 
@@ -446,40 +839,149 @@ msgstr ""
 msgid "JavaScript is required to manage product-aware sections in the classic editor."
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:665
+#: includes/admin/class-product-section-selector.php:675
 msgid "Knowledge Base Sections"
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:666
+#: includes/admin/class-product-section-selector.php:676
 msgid "Select a product to load its sections."
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:667
+#: includes/admin/class-product-section-selector.php:677
 msgid "No sections match the selected products."
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:668
+#: includes/admin/class-product-section-selector.php:678
 msgid "Loading sections…"
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:669
+#: includes/admin/class-product-section-selector.php:679
 msgid "Sections without a product"
 msgstr ""
 
 #. translators: %s: Product name.
-#: includes/admin/class-product-section-selector.php:671
+#: includes/admin/class-product-section-selector.php:681
 #, php-format
 msgid "%s sections"
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:673
+#: includes/admin/class-product-section-selector.php:683
 msgid "No products match your search."
 msgstr ""
 
 #. translators: 1: shown count. 2: total count.
-#: includes/admin/class-product-section-selector.php:675
+#: includes/admin/class-product-section-selector.php:685
 #, php-format
 msgid "Showing first %1$s products out of %2$s. Refine your search."
+msgstr ""
+
+#: includes/admin/class-sample-content.php:48
+#: includes/admin/class-sample-content.php:110
+msgid "Getting Started"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:50
+msgid "Everything you need to begin."
+msgstr ""
+
+#: includes/admin/class-sample-content.php:54
+msgid "User Guide"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:56
+msgid "Detailed guides for day-to-day use."
+msgstr ""
+
+#: includes/admin/class-sample-content.php:62
+msgid "Welcome and Overview"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:68
+msgid "Installation Guide"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:74
+msgid "Basic Configuration"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:80
+msgid "Advanced Features"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:98
+msgid "Nova"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:100
+msgid "Documentation for Nova users."
+msgstr ""
+
+#: includes/admin/class-sample-content.php:103
+msgid "Nexus"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:105
+msgid "Documentation for Nexus developers."
+msgstr ""
+
+#: includes/admin/class-sample-content.php:112
+msgid "First steps for new users."
+msgstr ""
+
+#: includes/admin/class-sample-content.php:116
+msgid "Account Management"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:118
+msgid "Profile and billing information."
+msgstr ""
+
+#: includes/admin/class-sample-content.php:122
+msgid "API Reference"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:124
+msgid "Endpoints, authentication, and responses."
+msgstr ""
+
+#: includes/admin/class-sample-content.php:128
+msgid "Integration Guides"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:130
+msgid "Step-by-step integration walkthroughs."
+msgstr ""
+
+#: includes/admin/class-sample-content.php:136
+msgid "Welcome to Nova"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:142
+msgid "How to Submit a Support Ticket"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:148
+msgid "Managing Your Profile"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:154
+msgid "Billing and Subscriptions"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:160
+msgid "Authentication"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:166
+msgid "Making API Requests"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:172
+msgid "Quick Start Guide"
+msgstr ""
+
+#: includes/admin/class-sample-content.php:178
+msgid "Webhook Integration"
 msgstr ""
 
 #: includes/admin/class-section-product-meta.php:85
@@ -497,8 +999,25 @@ msgstr ""
 msgid "Knowledge Base Setup"
 msgstr ""
 
+#: includes/admin/class-settings-wizard.php:140
+msgid "Welcome to Knowledge Base! Choose your structure and section display before configuring the rest of the wizard."
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:144
+#: includes/admin/class-settings.php:589
+msgid "Permalinks"
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:145
+msgid "Set the URL slugs for your knowledge base. Flush permalinks after saving if you see 404 errors."
+msgstr ""
+
 #: includes/admin/class-settings-wizard.php:149
 msgid "Display Options"
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:150
+msgid "Customize how the knowledge base looks and which metadata is visible."
 msgstr ""
 
 #: includes/admin/class-settings-wizard.php:154
@@ -507,6 +1026,23 @@ msgstr ""
 
 #: includes/admin/class-settings-wizard.php:155
 msgid "Unlock premium features like ratings and the help widget. Configure the essentials here before diving deeper."
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:159
+msgid "Content Structure"
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:160
+msgid "Create the products and sections that will organise your articles. You can add more and create subsections from the admin after setup."
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:165
+#: includes/admin/class-settings-wizard.php:1192
+msgid "Sample Content"
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:166
+msgid "Import sample sections and articles so you can explore the knowledge base straight away. You can delete this content at any time."
 msgstr ""
 
 #: includes/admin/class-settings-wizard.php:210
@@ -569,6 +1105,49 @@ msgstr ""
 msgid "Run Setup Wizard"
 msgstr ""
 
+#: includes/admin/class-settings-wizard.php:344
+msgid "Imported"
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:345
+msgid "Import failed."
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:346
+msgid "Deleting…"
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:347
+msgid "Deleted"
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:348
+msgid "Delete failed."
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:349
+#: includes/admin/class-settings-wizard.php:695
+#: includes/admin/class-settings-wizard.php:1201
+msgid "Delete Sample Content"
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:350
+msgid "Are you sure you want to delete all sample content? This cannot be undone."
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:351
+msgid "Delete the sample content?"
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:352
+msgid "Delete sample content"
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:354
+#: includes/admin/class-settings-wizard.php:1197
+msgid "Import sample articles and sections via the setup wizard to explore the knowledge base. Use this button to remove them at any time."
+msgstr ""
+
 #: includes/admin/class-settings-wizard.php:506
 #: includes/admin/class-settings-wizard.php:564
 msgid "Existing"
@@ -602,6 +1181,30 @@ msgstr ""
 msgid "Add another section"
 msgstr ""
 
+#: includes/admin/class-settings-wizard.php:604
+msgid "Assign sections to products from Knowledge Base → Sections after the wizard."
+msgstr ""
+
+#. translators: 1: product count 2: section count 3: article count
+#: includes/admin/class-settings-wizard.php:631
+#, php-format
+msgid "Creates %1$d products, %2$d sections (2 per product), and %3$d articles (2 per section)."
+msgstr ""
+
+#. translators: 1: section count 2: article count
+#: includes/admin/class-settings-wizard.php:639
+#, php-format
+msgid "Creates %1$d sections and %2$d articles (2 per section)."
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:648
+msgid "Preview content"
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:691
+msgid "Import Sample Content"
+msgstr ""
+
 #: includes/admin/class-settings-wizard.php:734
 msgid "— New —"
 msgstr ""
@@ -614,19 +1217,22 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
+#. translators: 1: number of articles deleted 2: number of terms deleted
+#: includes/admin/class-settings-wizard.php:1173
+#, php-format
+msgid "Deleted %1$d articles and %2$d sections/products."
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:1195
+msgid "Sample articles, sections, and products created by the setup wizard are present on this site."
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:1224
+msgid "Sample content imported successfully."
+msgstr ""
+
 #: includes/admin/class-settings-wizard.php:1241
 msgid "Permalinks flushed successfully."
-msgstr ""
-
-#: includes/admin/class-admin.php:491
-#: includes/admin/class-plugin-importers.php:396
-#: includes/admin/class-settings-wizard.php:1265
-msgid "Flush Permalinks"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:432
-#: includes/admin/class-settings-wizard.php:1269
-msgid "Visit Knowledge Base"
 msgstr ""
 
 #: includes/admin/class-settings-wizard.php:1275
@@ -663,11 +1269,6 @@ msgstr ""
 
 #: includes/admin/class-settings-wizard.php:1300
 msgid "Add helpful content"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:403
-#: includes/admin/class-settings-wizard.php:1305
-msgid "Configure settings"
 msgstr ""
 
 #: includes/admin/class-settings-wizard.php:1307
@@ -736,16 +1337,6 @@ msgstr ""
 msgid "Knowledge Base Settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:231
-#: includes/admin/class-settings.php:452
-#: includes/admin/class-settings.php:497
-#: includes/admin/class-settings.php:1491
-#: includes/blocks/build/products/index.js:1
-#: includes/blocks/src/products/edit.js:60
-#: includes/blocks/src/products/edit.js:117
-msgid "Settings"
-msgstr ""
-
 #: includes/admin/class-settings.php:454
 msgid "Settings have been reset to their default values. Reload this page to view the updated settings."
 msgstr ""
@@ -767,8 +1358,24 @@ msgstr ""
 msgid "Do you really want to reset all these settings to their default values?"
 msgstr ""
 
+#: includes/admin/class-settings.php:459
+msgid "Reset settings?"
+msgstr ""
+
 #: includes/admin/class-settings.php:462
 msgid "Modified from default setting"
+msgstr ""
+
+#: includes/admin/class-settings.php:463
+msgid "Setting modified from its default value"
+msgstr ""
+
+#: includes/admin/class-settings.php:464
+msgid "Default"
+msgstr ""
+
+#: includes/admin/class-settings.php:465
+msgid "None"
 msgstr ""
 
 #: includes/admin/class-settings.php:466
@@ -777,6 +1384,18 @@ msgstr ""
 
 #: includes/admin/class-settings.php:467
 msgid "Previously saved"
+msgstr ""
+
+#: includes/admin/class-settings.php:468
+msgid "Move item up"
+msgstr ""
+
+#: includes/admin/class-settings.php:469
+msgid "Move item down"
+msgstr ""
+
+#: includes/admin/class-settings.php:470
+msgid "Remove item"
 msgstr ""
 
 #: includes/admin/class-settings.php:513
@@ -796,6 +1415,10 @@ msgstr ""
 msgid "Pro"
 msgstr ""
 
+#: includes/admin/class-settings.php:517
+msgid "GitHub"
+msgstr ""
+
 #: includes/admin/class-settings.php:571
 msgid "Enable Multi-Product Mode"
 msgstr ""
@@ -810,11 +1433,6 @@ msgstr ""
 
 #: includes/admin/class-settings.php:582
 msgid "Enable this option to display the Knowledge Base on the site homepage. The Knowledge Base URL will serve as the homepage, and the Knowledge Base archive URL will redirect to it."
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:144
-#: includes/admin/class-settings.php:589
-msgid "Permalinks"
 msgstr ""
 
 #: includes/admin/class-settings.php:590
@@ -1053,6 +1671,82 @@ msgstr ""
 msgid "Add related articles at the bottom of the knowledge base article. Only works when using the inbuilt template."
 msgstr ""
 
+#: includes/admin/class-settings.php:808
+#: includes/blocks/class-blocks.php:685
+msgid "Search"
+msgstr ""
+
+#: includes/admin/class-settings.php:814
+msgid "Enable live search"
+msgstr ""
+
+#: includes/admin/class-settings.php:815
+msgid "Show real-time search suggestions as the visitor types in the knowledge base search form."
+msgstr ""
+
+#: includes/admin/class-settings.php:821
+#: includes/frontend/class-shortcodes.php:262
+#: includes/frontend/class-toc.php:179
+#: includes/frontend/class-toc.php:255
+msgid "Table of Contents"
+msgstr ""
+
+#: includes/admin/class-settings.php:827
+msgid "Show table of contents"
+msgstr ""
+
+#: includes/admin/class-settings.php:828
+msgid "Auto-generate a table of contents from headings in article content. Only displays when there are sufficient headings."
+msgstr ""
+
+#: includes/admin/class-settings.php:834
+msgid "TOC heading depth"
+msgstr ""
+
+#: includes/admin/class-settings.php:835
+msgid "Maximum heading level to include in the table of contents. 2 includes only H2; 3 includes H2 and H3, and so on."
+msgstr ""
+
+#: includes/admin/class-settings.php:844
+msgid "Minimum headings for TOC"
+msgstr ""
+
+#: includes/admin/class-settings.php:845
+msgid "Minimum number of headings required before the table of contents is displayed."
+msgstr ""
+
+#: includes/admin/class-settings.php:854
+msgid "TOC title"
+msgstr ""
+
+#: includes/admin/class-settings.php:855
+msgid "Title displayed above the table of contents. Leave empty to hide the title."
+msgstr ""
+
+#: includes/admin/class-settings.php:861
+msgid "Show floating table of contents"
+msgstr ""
+
+#: includes/admin/class-settings.php:862
+msgid "Display a sticky/floating TOC panel that follows the reader as they scroll through a KB article. Highlights the active section automatically."
+msgstr ""
+
+#: includes/admin/class-settings.php:869
+msgid "Floating TOC position"
+msgstr ""
+
+#: includes/admin/class-settings.php:870
+msgid "Side of the viewport where the floating TOC panel is anchored."
+msgstr ""
+
+#: includes/admin/class-settings.php:874
+msgid "Right"
+msgstr ""
+
+#: includes/admin/class-settings.php:875
+msgid "Left"
+msgstr ""
+
 #: includes/admin/class-settings.php:904
 msgid "Product archive layout"
 msgstr ""
@@ -1067,6 +1761,14 @@ msgstr ""
 
 #: includes/admin/class-settings.php:909
 msgid "Product cards grid"
+msgstr ""
+
+#: includes/admin/class-settings.php:915
+msgid "Show featured image on archive pages"
+msgstr ""
+
+#: includes/admin/class-settings.php:916
+msgid "Display the term featured image in the header of product and section archive pages."
 msgstr ""
 
 #: includes/admin/class-settings.php:923
@@ -1085,6 +1787,14 @@ msgstr ""
 msgid "Select a visual style for your knowledge base display. Premium styles are available in the Pro version."
 msgstr ""
 
+#: includes/admin/class-settings.php:938
+msgid "Documentation layout"
+msgstr ""
+
+#: includes/admin/class-settings.php:939
+msgid "Display the entire knowledge base as a three-column documentation site: a categorized navigation sidebar, the article content, and an \"On this page\" outline. Works alongside your chosen style."
+msgstr ""
+
 #: includes/admin/class-settings.php:946
 msgid "Number of columns"
 msgstr ""
@@ -1101,6 +1811,199 @@ msgstr ""
 msgid "Enter any custom valid CSS without any wrapping &lt;style&gt; tags"
 msgstr ""
 
+#: includes/admin/class-settings.php:1001
+#: includes/admin/class-settings.php:1573
+msgid "GitHub Integration"
+msgstr ""
+
+#. translators: %s: Webhook URL.
+#: includes/admin/class-settings.php:1004
+#, php-format
+msgid "Configure GitHub webhooks to automatically sync markdown docs to your knowledge base. Your webhook endpoint: %s"
+msgstr ""
+
+#: includes/admin/class-settings.php:1012
+msgid "Webhook Secret"
+msgstr ""
+
+#. translators: %1$s: opening link tag, %2$s: closing link tag.
+#: includes/admin/class-settings.php:1015
+#, php-format
+msgid "An arbitrary secret string you choose and enter in both this field and the \"Secret\" field when %1$sadding a webhook on GitHub%2$s. GitHub signs every payload with this secret via HMAC-SHA256; the plugin rejects any request whose signature does not match."
+msgstr ""
+
+#: includes/admin/class-settings.php:1026
+msgid "GitHub Personal Access Token"
+msgstr ""
+
+#. translators: %1$s: opening strong tag, %2$s: closing strong tag, %3$s: opening link tag, %4$s: closing link tag.
+#: includes/admin/class-settings.php:1029
+#, php-format
+msgid "Used to read files from GitHub. On the %3$sNew fine-grained token%4$s page: set %1$sResource owner%2$s to the account or org that owns your repositories, then under %1$sRepository permissions%2$s set %1$sContents%2$s to %1$sRead-only%2$s for imports, or %1$sRead and write%2$s if push-back is enabled. For organisation repositories, the org must also allow fine-grained tokens under Organisation Settings → Personal access tokens. Can be overridden per repository mapping below."
+msgstr ""
+
+#: includes/admin/class-settings.php:1042
+msgid "Import external media"
+msgstr ""
+
+#: includes/admin/class-settings.php:1043
+msgid "Download external images found in imported Markdown files into the WordPress Media Library and rewrite the URLs to point locally. Already-sideloaded images are reused automatically on re-import."
+msgstr ""
+
+#: includes/admin/class-settings.php:1050
+msgid "Auto-push on save"
+msgstr ""
+
+#: includes/admin/class-settings.php:1051
+msgid "Automatically push a linked article to GitHub whenever it is saved. Skipped during autosaves, revisions, and webhook-triggered imports to prevent loops."
+msgstr ""
+
+#: includes/admin/class-settings.php:1058
+msgid "Repository Mappings"
+msgstr ""
+
+#: includes/admin/class-settings.php:1059
+msgid "Map GitHub repository folders to Knowledge Base products."
+msgstr ""
+
+#: includes/admin/class-settings.php:1062
+#: includes/admin/class-settings.php:1086
+msgid "Repository"
+msgstr ""
+
+#: includes/admin/class-settings.php:1063
+msgid "Add Repository"
+msgstr ""
+
+#: includes/admin/class-settings.php:1071
+msgid "The Knowledge Base product to associate articles with."
+msgstr ""
+
+#: includes/admin/class-settings.php:1076
+msgid "-- Select --"
+msgstr ""
+
+#: includes/admin/class-settings.php:1079
+msgid "Personal Access Token"
+msgstr ""
+
+#: includes/admin/class-settings.php:1080
+msgid "Overrides the global Personal Access Token for this repository only. Useful when repositories belong to different owners or organisations. Leave empty to use the global token. Needs contents: read for import; contents: write is also required when push-back is enabled."
+msgstr ""
+
+#: includes/admin/class-settings.php:1087
+msgid "Begin typing to search repositories accessible with the configured Personal Access Token."
+msgstr ""
+
+#: includes/admin/class-settings.php:1097
+msgid "Folder Path"
+msgstr ""
+
+#: includes/admin/class-settings.php:1098
+msgid "Directory within the repository, e.g. docs/. Leave blank to import all Markdown files from the repository root."
+msgstr ""
+
+#: includes/admin/class-settings.php:1105
+msgid "Branch"
+msgstr ""
+
+#: includes/admin/class-settings.php:1106
+msgid "Branch, tag, or SHA to import from. Leave blank to use the repository default branch."
+msgstr ""
+
+#: includes/admin/class-settings.php:1113
+msgid "Article Status"
+msgstr ""
+
+#: includes/admin/class-settings.php:1114
+msgid "Force all imported articles to this status, overriding any status set in frontmatter. Leave on \"Use frontmatter\" to let each article control its own status."
+msgstr ""
+
+#: includes/admin/class-settings.php:1119
+msgid "Use frontmatter"
+msgstr ""
+
+#: includes/admin/class-settings.php:1120
+msgid "Published"
+msgstr ""
+
+#: includes/admin/class-settings.php:1121
+msgid "Draft"
+msgstr ""
+
+#: includes/admin/class-settings.php:1125
+msgid "Slug Conflict Handling"
+msgstr ""
+
+#: includes/admin/class-settings.php:1126
+msgid "What to do when a GitHub file's slug matches an article that was not imported from GitHub."
+msgstr ""
+
+#: includes/admin/class-settings.php:1131
+msgid "Overwrite the existing article"
+msgstr ""
+
+#: includes/admin/class-settings.php:1132
+msgid "Skip — leave the existing article unchanged"
+msgstr ""
+
+#: includes/admin/class-settings.php:1133
+msgid "Create a new article with a suffixed slug"
+msgstr ""
+
+#: includes/admin/class-settings.php:1137
+msgid "When a File is Deleted"
+msgstr ""
+
+#: includes/admin/class-settings.php:1138
+msgid "What to do with the linked article when its source file is removed from the repository."
+msgstr ""
+
+#: includes/admin/class-settings.php:1143
+msgid "Switch to draft"
+msgstr ""
+
+#: includes/admin/class-settings.php:1144
+msgid "Delete permanently"
+msgstr ""
+
+#: includes/admin/class-settings.php:1148
+msgid "Push-back"
+msgstr ""
+
+#: includes/admin/class-settings.php:1149
+msgid "Push article changes back to GitHub when an article is saved or via the meta box button. Requires the PAT to have contents: write permission."
+msgstr ""
+
+#: includes/admin/class-settings.php:1155
+msgid "Commit author name"
+msgstr ""
+
+#: includes/admin/class-settings.php:1156
+msgid "Optional. Name to attribute the commit to. Leave blank to let GitHub use the PAT owner's profile name."
+msgstr ""
+
+#: includes/admin/class-settings.php:1163
+msgid "Commit author email"
+msgstr ""
+
+#: includes/admin/class-settings.php:1164
+msgid "Optional. Email to attribute the commit to. Leave blank to let GitHub use the PAT owner's public (or noreply) email."
+msgstr ""
+
+#: includes/admin/class-settings.php:1172
+msgid "Enable or disable this mapping. When disabled, the mapping is completely ignored — no imports, no webhook processing, and no push-back."
+msgstr ""
+
+#: includes/admin/class-settings.php:1177
+msgid "Enabled"
+msgstr ""
+
+#: includes/admin/class-settings.php:1178
+#: includes/admin/class-settings.php:1218
+msgid "Disabled"
+msgstr ""
+
 #: includes/admin/class-settings.php:1207
 msgid "Article Rating"
 msgstr ""
@@ -1111,11 +2014,6 @@ msgstr ""
 
 #: includes/admin/class-settings.php:1214
 msgid "Allow visitors to rate the quality of knowledge base articles."
-msgstr ""
-
-#: includes/admin/class-settings.php:1178
-#: includes/admin/class-settings.php:1218
-msgid "Disabled"
 msgstr ""
 
 #: includes/admin/class-settings.php:1219
@@ -1130,6 +2028,12 @@ msgstr ""
 msgid "Vote Tracking Method"
 msgstr ""
 
+#. translators: %1$s: Opening link tag, %2$s: Closing link tag.
+#: includes/admin/class-settings.php:1230
+#, php-format
+msgid "Choose how to prevent duplicate votes only. Optional feedback after a low rating uses separate short-lived server checks—see the note below. Each method has different privacy implications. %1$sLearn more about tracking methods and GDPR compliance%2$s."
+msgstr ""
+
 #: includes/admin/class-settings.php:1237
 msgid "No Tracking (allows multiple votes)"
 msgstr ""
@@ -1142,8 +2046,28 @@ msgstr ""
 msgid "IP Address Only (stores personal data)"
 msgstr ""
 
+#: includes/admin/class-settings.php:1240
+msgid "Cookie + IP Address (either blocks voting)"
+msgstr ""
+
 #: includes/admin/class-settings.php:1241
 msgid "Logged-in Users Only (best for authenticated sites)"
+msgstr ""
+
+#: includes/admin/class-settings.php:1248
+msgid "Vote tracking only controls whether someone can submit another vote (cookie, IP list, logged-in user ID, or none). It does not apply to the optional feedback step after a low rating."
+msgstr ""
+
+#: includes/admin/class-settings.php:1248
+msgid "When a visitor rates an article as not useful (or 1–2 stars) and skips feedback on that first request, the plugin stores a short-lived, one-time server marker so only that visit can add feedback later. Logged-in visitors are keyed by user ID; guests use the same pseudonymised IP hash already used for rate limiting—not the long-term IP lists used when you choose IP vote tracking."
+msgstr ""
+
+#: includes/admin/class-settings.php:1248
+msgid "Cookie-only tracking still does not store visitor IPs in the vote ledger. Saved feedback entries may still include a hashed IP for abuse review, as before."
+msgstr ""
+
+#: includes/admin/class-settings.php:1248
+msgid "Developers can turn the server marker off with the wzkb_rating_feedback_eligibility filter (not recommended on public sites)."
 msgstr ""
 
 #: includes/admin/class-settings.php:1254
@@ -1308,6 +2232,12 @@ msgstr ""
 msgid "Enable Contact Form"
 msgstr ""
 
+#. translators: 1: opening anchor tag, 2: closing anchor tag.
+#: includes/admin/class-settings.php:1406
+#, php-format
+msgid "Allow visitors to send messages through the help widget. Anonymous visitors are rate-limited using a salted hash of their IP address, held only for the hour and never logged. %1$sSuggested privacy policy text%2$s."
+msgstr ""
+
 #: includes/admin/class-settings.php:1416
 msgid "Contact Email"
 msgstr ""
@@ -1397,10 +2327,50 @@ msgstr ""
 msgid "%1$sRead the full settings guide%2$s"
 msgstr ""
 
+#: includes/admin/class-settings.php:1575
+msgid "Automatically sync Markdown files from a GitHub repository into your Knowledge Base. Push events trigger the webhook and import or update articles in real time."
+msgstr ""
+
+#: includes/admin/class-settings.php:1576
+msgid "<strong>Webhook Secret</strong> — a shared secret between GitHub and this site. Set the same value in your GitHub repository webhook settings under \"Secret\". All incoming payloads are verified via HMAC-SHA256."
+msgstr ""
+
+#: includes/admin/class-settings.php:1577
+msgid "<strong>Personal Access Token</strong> — required for private repositories. Create a fine-grained PAT on GitHub with <em>Contents: Read-only</em> permission (add <em>Metadata: Read-only</em> for private repos). Leave empty for public repos."
+msgstr ""
+
+#: includes/admin/class-settings.php:1578
+msgid "<strong>Repository Mappings</strong> — each row maps a GitHub repository (or a subfolder within one) to a Knowledge Base product. Required fields are marked with an asterisk (*). The folder path is relative to the repo root, e.g. <code>docs/</code>. Leave the branch field empty to use the repository's default branch."
+msgstr ""
+
+#: includes/admin/class-settings.php:1579
+msgid "Your webhook endpoint URL is shown in the GitHub section header. Enter this URL in your GitHub repository under Settings → Webhooks, set the content type to <code>application/json</code>, and choose the <em>Push</em> event."
+msgstr ""
+
+#. translators: 1: Opening link tag, 2: Closing link tag.
+#: includes/admin/class-settings.php:1582
+#, php-format
+msgid "%1$sRead the GitHub integration guide%2$s"
+msgstr ""
+
 #. translators: 1: Opening achor tag with Plugin page link, 2: Closing anchor tag, 3: Opening anchor tag with review link.
 #: includes/admin/class-settings.php:1635
 #, php-format
 msgid "Thank you for using %1$sWebberZone Knowledge_Base%2$s! Please %3$srate us%2$s on %3$sWordPress.org%2$s"
+msgstr ""
+
+#: includes/admin/class-settings.php:1710
+#: includes/admin/class-settings.php:1718
+msgid "Verify Token"
+msgstr ""
+
+#: includes/admin/class-settings.php:1712
+#: includes/admin/class-settings.php:1720
+msgid "Refresh Repository List"
+msgstr ""
+
+#: includes/admin/class-settings.php:1855
+msgid "No GitHub Personal Access Token configured. Add a token to this row or the global setting."
 msgstr ""
 
 #: includes/admin/class-settings.php:1961
@@ -1412,6 +2382,34 @@ msgstr ""
 #: includes/admin/class-tools-page.php:58
 #: includes/admin/class-tools-page.php:92
 msgid "Knowledge Base Tools"
+msgstr ""
+
+#. translators: %d: Number of cache entries cleared.
+#: includes/admin/class-tools-page.php:181
+#, php-format
+msgid "%d cache entry cleared."
+msgid_plural "%d cache entries cleared."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-tools-page.php:201
+msgid "Cache"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:203
+msgid "The Knowledge Base caches section output and API responses to improve performance. Use the button below to clear all cached data."
+msgstr ""
+
+#. translators: %d: Number of cache entries.
+#: includes/admin/class-tools-page.php:208
+#, php-format
+msgid "There is currently %d entry in the cache."
+msgid_plural "There are currently %d entries in the cache."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-tools-page.php:216
+msgid "Clear Cache"
 msgstr ""
 
 #. translators: 1: Support link.
@@ -1426,6 +2424,205 @@ msgstr ""
 
 #: includes/admin/class-tools-page.php:250
 msgid "Different features can add their own tool sections to this page."
+msgstr ""
+
+#: includes/admin/class-tools-page.php:280
+msgid "Migrate your existing top-level sections into Products and reassign articles accordingly. This tool is deprecated and will be removed in 3.4.0."
+msgstr ""
+
+#: includes/admin/class-tools-page.php:283
+msgid "Run Migration Wizard"
+msgstr ""
+
+#. translators: %s: comma-separated plugin names
+#: includes/admin/class-tools-page.php:322
+#, php-format
+msgid "Content detected from: %s. Import it into Knowledge Base without losing your original data."
+msgstr ""
+
+#: includes/admin/class-tools-page.php:328
+msgid "Migrate content from BasePress, BetterDocs, or Echo Knowledge Base into this plugin."
+msgstr ""
+
+#: includes/admin/class-tools-page.php:332
+msgid "Go to Importers"
+msgstr ""
+
+#. translators: 1: plugin name
+#: includes/admin/importers/class-base-importer.php:215
+#, php-format
+msgid "%1$s includes the section in article URLs. After import, verify your Knowledge Base permalink settings to ensure article URLs match your original structure."
+msgstr ""
+
+#. translators: 1: plugin name, 2: example URL pattern
+#: includes/admin/importers/class-base-importer.php:222
+#, php-format
+msgid "%1$s includes the section in article URLs. Without a Pro license, articles will be served at %2$s. Upgrade to Knowledge Base Pro to configure custom permalink structures that preserve the original URL depth."
+msgstr ""
+
+#: includes/admin/importers/class-basepress-importer.php:445
+msgid "Deactivate BasePress before running the import to avoid conflicts between the two plugins."
+msgstr ""
+
+#. translators: %d: number of products
+#: includes/admin/importers/class-basepress-importer.php:478
+#, php-format
+msgid "%d product → Knowledge Base product"
+msgid_plural "%d products → Knowledge Base products"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of sections
+#: includes/admin/importers/class-basepress-importer.php:485
+#, php-format
+msgid "%d section → Knowledge Base section"
+msgid_plural "%d sections → Knowledge Base sections"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: page title
+#: includes/admin/importers/class-basepress-importer.php:507
+#, php-format
+msgid "Entry page \"%s\" will be updated to display the Knowledge Base"
+msgstr ""
+
+#. translators: %s: slug value
+#: includes/admin/importers/class-basepress-importer.php:546
+#, php-format
+msgid "KB slug → <code>%s</code> (from entry page path)"
+msgstr ""
+
+#. translators: %s: page title
+#: includes/admin/importers/class-basepress-importer.php:553
+#, php-format
+msgid "Entry page \"%s\" content → <code>[knowledgebase]</code>"
+msgstr ""
+
+#: includes/admin/importers/class-basepress-importer.php:559
+#: includes/admin/importers/class-betterdocs-importer.php:1088
+#: includes/admin/importers/class-echo-kb-importer.php:492
+msgid "Multi-product mode → enabled"
+msgstr ""
+
+#. translators: %s: permalink structure tokens
+#: includes/admin/importers/class-basepress-importer.php:566
+#: includes/admin/importers/class-betterdocs-importer.php:1093
+#: includes/admin/importers/class-echo-kb-importer.php:497
+#, php-format
+msgid "Article permalink → <code>%s</code>"
+msgstr ""
+
+#: includes/admin/importers/class-basepress-importer.php:573
+#: includes/admin/importers/class-betterdocs-importer.php:1100
+#: includes/admin/importers/class-echo-kb-importer.php:504
+msgid "Taxonomy mapping"
+msgstr ""
+
+#: includes/admin/importers/class-basepress-importer.php:577
+#: includes/admin/importers/class-betterdocs-importer.php:1104
+#: includes/admin/importers/class-echo-kb-importer.php:508
+msgid "Article meta"
+msgstr ""
+
+#: includes/admin/importers/class-basepress-importer.php:584
+#: includes/admin/importers/class-betterdocs-importer.php:1110
+#: includes/admin/importers/class-echo-kb-importer.php:514
+msgid "Settings auto-configured after import"
+msgstr ""
+
+#: includes/admin/importers/class-betterdocs-importer.php:600
+msgid "Deactivate BetterDocs before running the import to avoid conflicts between the two plugins."
+msgstr ""
+
+#. translators: %d: number of knowledge bases
+#. translators: %d: number of KB instances
+#: includes/admin/importers/class-betterdocs-importer.php:1021
+#: includes/admin/importers/class-echo-kb-importer.php:417
+#, php-format
+msgid "%d knowledge base → Knowledge Base product"
+msgid_plural "%d knowledge bases → Knowledge Base products"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of categories
+#: includes/admin/importers/class-betterdocs-importer.php:1028
+#: includes/admin/importers/class-echo-kb-importer.php:432
+#, php-format
+msgid "%d category → Knowledge Base section"
+msgid_plural "%d categories → Knowledge Base sections"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of tags
+#: includes/admin/importers/class-betterdocs-importer.php:1035
+#: includes/admin/importers/class-echo-kb-importer.php:439
+#, php-format
+msgid "%d tag → Knowledge Base tag"
+msgid_plural "%d tags → Knowledge Base tags"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/importers/class-betterdocs-importer.php:1043
+msgid "Article reactions (happy/sad) → Knowledge Base ratings"
+msgstr ""
+
+#: includes/admin/importers/class-betterdocs-importer.php:1044
+msgid "Article impressions → Knowledge Base view counts"
+msgstr ""
+
+#. translators: %s: page title
+#: includes/admin/importers/class-betterdocs-importer.php:1052
+#, php-format
+msgid "Docs page \"%s\" will be updated to display the Knowledge Base"
+msgstr ""
+
+#: includes/admin/importers/class-betterdocs-importer.php:1067
+#: includes/admin/importers/class-echo-kb-importer.php:472
+msgid "article menu order"
+msgstr ""
+
+#. translators: %s: slug
+#. translators: %s: slug value
+#: includes/admin/importers/class-betterdocs-importer.php:1077
+#: includes/admin/importers/class-echo-kb-importer.php:481
+#, php-format
+msgid "Knowledge Base slug → <code>%s</code>"
+msgstr ""
+
+#. translators: %s: page title
+#: includes/admin/importers/class-betterdocs-importer.php:1083
+#, php-format
+msgid "Docs page \"%s\" content → <code>[knowledgebase]</code>"
+msgstr ""
+
+#. translators: %d: KB instance ID
+#: includes/admin/importers/class-echo-kb-importer.php:187
+#, php-format
+msgid "KB %d: product term could not be created; its categories were skipped."
+msgstr ""
+
+#: includes/admin/importers/class-echo-kb-importer.php:391
+msgid "Deactivate Echo Knowledge Base before running the import to avoid conflicts between the two plugins."
+msgstr ""
+
+#: includes/admin/importers/class-echo-kb-importer.php:447
+msgid "Article view counts → Knowledge Base view counts"
+msgstr ""
+
+#. translators: %s: page title
+#: includes/admin/importers/class-echo-kb-importer.php:456
+#, php-format
+msgid "Main page \"%s\" will be updated to display the Knowledge Base"
+msgstr ""
+
+#: includes/admin/importers/class-echo-kb-importer.php:471
+msgid "(category ordering)"
+msgstr ""
+
+#. translators: %s: page title
+#: includes/admin/importers/class-echo-kb-importer.php:487
+#, php-format
+msgid "Main page \"%s\" content → <code>[knowledgebase]</code>"
 msgstr ""
 
 #: includes/admin/sidebar.php:19
@@ -1530,9 +2727,48 @@ msgstr ""
 msgid "Search the knowledgebase…"
 msgstr ""
 
-#: includes/admin/class-settings.php:808
-#: includes/blocks/class-blocks.php:685
-msgid "Search"
+#: includes/class-abilities.php:70
+msgid "Abilities provided by WebberZone plugins."
+msgstr ""
+
+#: includes/class-abilities.php:88
+msgid "Search Knowledge Base Articles"
+msgstr ""
+
+#: includes/class-abilities.php:89
+msgid "Search published Knowledge Base articles using a few keywords. Optionally limit results to a section ID or slug. Returns each matching article ID, plain-text title and excerpt, URL, and section terms."
+msgstr ""
+
+#: includes/class-abilities.php:100
+msgid "Keywords or a short phrase to search for."
+msgstr ""
+
+#: includes/class-abilities.php:114
+msgid "Section term ID or slug to limit the search."
+msgstr ""
+
+#: includes/class-abilities.php:121
+msgid "Maximum number of articles to return."
+msgstr ""
+
+#: includes/class-abilities.php:127
+msgid "Matching Knowledge Base articles."
+msgstr ""
+
+#: includes/class-abilities.php:173
+msgid "Get Knowledge Base Sections"
+msgstr ""
+
+#: includes/class-abilities.php:174
+msgid "Get the hierarchical Knowledge Base section tree. Provide a parent section ID to return its children and descendants; omit it to return top-level sections. Each section includes its ID, name, slug, URL, and children."
+msgstr ""
+
+#: includes/class-abilities.php:185
+msgid "Parent section ID. Omit this to return top-level sections."
+msgstr ""
+
+#: includes/class-abilities.php:191
+msgid "Hierarchical Knowledge Base sections."
 msgstr ""
 
 #: includes/class-cpt.php:75
@@ -1784,6 +3020,14 @@ msgstr ""
 msgid "Knowledge Base Product (taxonomy) block template."
 msgstr ""
 
+#: includes/frontend/class-block-template-manager.php:150
+msgid "Knowledge Base Tag"
+msgstr ""
+
+#: includes/frontend/class-block-template-manager.php:151
+msgid "Knowledge Base Tag (taxonomy) block template."
+msgstr ""
+
 #: includes/frontend/class-breadcrumbs.php:140
 msgid "Home"
 msgstr ""
@@ -1810,22 +3054,78 @@ msgstr ""
 msgid "%s is not a valid section ID"
 msgstr ""
 
-#. translators: %d: number of articles
-#. translators: %d: Number of articles within a section.
-#: includes/admin/class-plugin-importers.php:277
-#: includes/frontend/class-display.php:667
-#, php-format
-msgid "%d article"
-msgid_plural "%d articles"
-msgstr[0] ""
-msgstr[1] ""
-
 #: includes/frontend/class-display.php:732
 msgid "Read more articles in "
 msgstr ""
 
 #: includes/frontend/class-display.php:1094
 msgid "View articles"
+msgstr ""
+
+#: includes/frontend/class-live-search.php:82
+#: includes/frontend/templates/archive-wz_knowledgebase.php:37
+#: includes/frontend/templates/wzkb-search.php:102
+msgid "No results found"
+msgstr ""
+
+#: includes/frontend/class-live-search.php:83
+msgid "Searching…"
+msgstr ""
+
+#: includes/frontend/class-live-search.php:84
+msgid "Please enter at least 3 characters to search"
+msgstr ""
+
+#: includes/frontend/class-live-search.php:85
+msgid "Search suggestions closed"
+msgstr ""
+
+#: includes/frontend/class-live-search.php:86
+msgid "Back to search"
+msgstr ""
+
+#: includes/frontend/class-live-search.php:87
+msgid "Back to search input"
+msgstr ""
+
+#: includes/frontend/class-live-search.php:88
+msgid "Error loading search results"
+msgstr ""
+
+#: includes/frontend/class-live-search.php:89
+msgid "No search suggestions found"
+msgstr ""
+
+#. translators: %d: Number of suggestions found.
+#: includes/frontend/class-live-search.php:91
+#, php-format
+msgid "%d search suggestions found. Use up and down arrow keys to navigate."
+msgstr ""
+
+#. translators: %s: Destination being navigated to.
+#: includes/frontend/class-live-search.php:93
+#, php-format
+msgid "Navigating to %s"
+msgstr ""
+
+#: includes/frontend/class-live-search.php:94
+msgid "Submitting search"
+msgstr ""
+
+#. translators: 1: Current result position. 2: Total results.
+#: includes/frontend/class-live-search.php:96
+#, php-format
+msgid "Result %1$d of %2$d"
+msgstr ""
+
+#. translators: %s: Post title.
+#: includes/frontend/class-live-search.php:98
+#, php-format
+msgid "View article: %s"
+msgstr ""
+
+#: includes/frontend/class-live-search.php:99
+msgid "Search suggestions"
 msgstr ""
 
 #: includes/frontend/class-search.php:45
@@ -1864,12 +3164,6 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
-#: includes/frontend/class-live-search.php:62
-#: includes/frontend/templates/archive-wz_knowledgebase.php:37
-#: includes/frontend/templates/wzkb-search.php:102
-msgid "No results found"
-msgstr ""
-
 #: includes/frontend/templates/sidebar-primary.php:18
 msgid "Meta"
 msgstr ""
@@ -1882,6 +3176,10 @@ msgstr ""
 
 #: includes/frontend/templates/single-wz_knowledgebase.php:56
 msgid "Pages:"
+msgstr ""
+
+#: includes/frontend/templates/single-wz_knowledgebase.php:65
+msgid "Tagged"
 msgstr ""
 
 #. translators: %s: Name of current post. Only visible to screen readers.
@@ -1908,6 +3206,10 @@ msgstr ""
 
 #: includes/frontend/templates/taxonomy-wzkb_product.php:61
 msgid "No product found"
+msgstr ""
+
+#: includes/frontend/templates/taxonomy-wzkb_tag.php:95
+msgid "No tag found"
 msgstr ""
 
 #. translators: 1: Search term.
@@ -1970,6 +3272,10 @@ msgstr ""
 msgid "Section filtering is only available when multi-product mode is enabled."
 msgstr ""
 
+#: includes/rest/class-rest-controller.php:407
+msgid "Knowledge Base section not found."
+msgstr ""
+
 #: includes/rest/class-rest-controller.php:562
 #: includes/rest/class-rest-controller.php:662
 msgid "Knowledge Base post not found."
@@ -1981,6 +3287,34 @@ msgstr ""
 
 #: includes/rest/class-rest-controller.php:693
 msgid "Search query must be at least two characters long."
+msgstr ""
+
+#: includes/rest/class-rest-controller.php:807
+msgid "A search query is required."
+msgstr ""
+
+#: includes/rest/class-rest-controller.php:817
+msgid "The search query must contain between two and 500 characters."
+msgstr ""
+
+#: includes/rest/class-rest-controller.php:835
+msgid "The result limit must be an integer."
+msgstr ""
+
+#: includes/rest/class-rest-controller.php:845
+msgid "The result limit must be between one and 50."
+msgstr ""
+
+#: includes/rest/class-rest-controller.php:909
+msgid "Section input must contain a non-negative parent ID."
+msgstr ""
+
+#: includes/rest/class-rest-controller.php:941
+msgid "The supplied section ID or slug does not exist."
+msgstr ""
+
+#: includes/rest/class-rest-controller.php:1012
+msgid "TranslatePress language code to render the response in."
 msgstr ""
 
 #: includes/rest/class-rest-controller.php:1029
@@ -2133,6 +3467,14 @@ msgstr ""
 #: includes/blocks/build/alerts/index.js:1
 #: includes/blocks/src/alerts/edit.js:53
 msgid "Enter the alert text..."
+msgstr ""
+
+#: includes/blocks/build/articles/index.js:1
+#: includes/blocks/build/kb/index.js:1
+#: includes/blocks/build/products/index.js:1
+#: includes/blocks/build/sections/index.js:1
+#: includes/blocks/src/components/section-selector.js:82
+msgid "Error loading categories. Please try again."
 msgstr ""
 
 #: includes/blocks/build/articles/index.js:1
@@ -2326,17 +3668,19 @@ msgstr ""
 msgid "Enter the separator character or Unicode (e.g. »)"
 msgstr ""
 
-#: includes/blocks/build/articles/index.js:1
-#: includes/blocks/build/kb/index.js:1
-#: includes/blocks/build/products/index.js:1
-#: includes/blocks/build/sections/index.js:1
-#: includes/blocks/src/components/section-selector.js:82
-msgid "Error loading categories. Please try again."
-msgstr ""
-
 #: includes/blocks/build/kb/index.js:1
 #: includes/blocks/src/kb/edit.js:155
 msgid "-1 for unlimited articles. After this limit is reached, the footer is displayed with the more link to view the category."
+msgstr ""
+
+#: includes/blocks/build/kb/index.js:1
+#: includes/blocks/src/kb/edit.js:190
+msgid "Section title links to the section page"
+msgstr ""
+
+#: includes/blocks/build/kb/index.js:1
+#: includes/blocks/src/kb/edit.js:194
+msgid "Section title is plain text"
 msgstr ""
 
 #: includes/blocks/build/kb/index.js:1
@@ -2355,16 +3699,6 @@ msgid "Enter other attributes in a URL-style string-query."
 msgstr ""
 
 #: includes/blocks/build/products/index.js:1
-#: includes/blocks/src/products/edit.js:83
-msgid "Knowledge Base Products"
-msgstr ""
-
-#: includes/blocks/build/products/index.js:1
-#: includes/blocks/src/products/edit.js:84
-msgid "Select a product to display its sections."
-msgstr ""
-
-#: includes/blocks/build/products/index.js:1
 #: includes/blocks/build/sections/index.js:1
 #: includes/blocks/src/products/edit.js:149
 #: includes/blocks/src/sections/edit.js:68
@@ -2376,6 +3710,16 @@ msgstr ""
 #: includes/blocks/src/products/edit.js:160
 #: includes/blocks/src/sections/edit.js:81
 msgid "HTML/text to add after each list item"
+msgstr ""
+
+#: includes/blocks/build/products/index.js:1
+#: includes/blocks/src/products/edit.js:83
+msgid "Knowledge Base Products"
+msgstr ""
+
+#: includes/blocks/build/products/index.js:1
+#: includes/blocks/src/products/edit.js:84
+msgid "Select a product to display its sections."
 msgstr ""
 
 #: includes/blocks/build/related/index.js:1
@@ -2474,14 +3818,18 @@ msgctxt "block title"
 msgid "Knowledge Base Alerts"
 msgstr ""
 
-#: includes/blocks/build/articles/block.json
-#: includes/blocks/build/kb/block.json
-#: includes/blocks/build/sections/block.json
-#: includes/blocks/src/articles/block.json
-#: includes/blocks/src/kb/block.json
-#: includes/blocks/src/sections/block.json
+#: includes/blocks/build/alerts/block.json
+#: includes/blocks/build/breadcrumb/block.json
+#: includes/blocks/build/products/block.json
+#: includes/blocks/build/related/block.json
+#: includes/blocks/build/search/block.json
+#: includes/blocks/src/alerts/block.json
+#: includes/blocks/src/breadcrumb/block.json
+#: includes/blocks/src/products/block.json
+#: includes/blocks/src/related/block.json
+#: includes/blocks/src/search/block.json
 msgctxt "block keyword"
-msgid "knowledgbase"
+msgid "knowledgebase"
 msgstr ""
 
 #: includes/blocks/build/alerts/block.json
@@ -2571,6 +3919,16 @@ msgid "Knowledge Base Articles"
 msgstr ""
 
 #: includes/blocks/build/articles/block.json
+#: includes/blocks/build/kb/block.json
+#: includes/blocks/build/sections/block.json
+#: includes/blocks/src/articles/block.json
+#: includes/blocks/src/kb/block.json
+#: includes/blocks/src/sections/block.json
+msgctxt "block keyword"
+msgid "knowledgbase"
+msgstr ""
+
+#: includes/blocks/build/articles/block.json
 #: includes/blocks/build/related/block.json
 #: includes/blocks/src/articles/block.json
 #: includes/blocks/src/related/block.json
@@ -2588,20 +3946,6 @@ msgstr ""
 #: includes/blocks/src/breadcrumb/block.json
 msgctxt "block title"
 msgid "Knowledge Base Breadcrumb"
-msgstr ""
-
-#: includes/blocks/build/alerts/block.json
-#: includes/blocks/build/breadcrumb/block.json
-#: includes/blocks/build/products/block.json
-#: includes/blocks/build/related/block.json
-#: includes/blocks/build/search/block.json
-#: includes/blocks/src/alerts/block.json
-#: includes/blocks/src/breadcrumb/block.json
-#: includes/blocks/src/products/block.json
-#: includes/blocks/src/related/block.json
-#: includes/blocks/src/search/block.json
-msgctxt "block keyword"
-msgid "knowledgebase"
 msgstr ""
 
 #: includes/blocks/build/breadcrumb/block.json
@@ -2710,1348 +4054,4 @@ msgstr ""
 #: includes/blocks/src/sections/block.json
 msgctxt "block description"
 msgid "Display subsections of a selected section or the full knowledge base sections tree if no section is selected"
-msgstr ""
-
-#: includes/blocks/build/kb/index.js:1
-#: includes/blocks/src/kb/edit.js:190
-msgid "Section title links to the section page"
-msgstr ""
-
-#: includes/blocks/build/kb/index.js:1
-#: includes/blocks/src/kb/edit.js:194
-msgid "Section title is plain text"
-msgstr ""
-
-#: includes/admin/class-product-migrator.php:111
-msgid "Starting migration..."
-msgstr ""
-
-#: includes/admin/class-product-migrator.php:112
-msgid "AJAX error"
-msgstr ""
-
-#. translators: 1: Product name, 2: Section ID
-#: includes/admin/class-product-migrator.php:404
-#, php-format
-msgid "Would create product \"%1$s\" for section ID: %2$d."
-msgstr ""
-
-#. translators: 1: Section name, 2: Section ID, 3: Error message
-#: includes/admin/class-product-migrator.php:420
-#, php-format
-msgid "Failed to create product for section \"%1$s\" (ID: %2$d): %3$s"
-msgstr ""
-
-#. translators: %d: Section ID
-#: includes/admin/class-product-migrator.php:585
-#, php-format
-msgid "Skipping section ID: %d (Invalid product mapping found)."
-msgstr ""
-
-#. translators: 1: Total sections mapped, 2: New products created, 3: Existing products reused, 4: Sub-sections mapped, 5: Articles processed, 6: Sections deleted
-#: includes/admin/class-product-migrator.php:852
-#, php-format
-msgid "Migration Summary: Mapped %1$d top-level sections to products (%2$d new, %3$d existing reused), mapped %4$d sub-sections to products, processed %5$d articles, and deleted %6$d old top-level sections."
-msgstr ""
-
-#. translators: %d: Number of cache entries cleared.
-#: includes/admin/class-tools-page.php:181
-#, php-format
-msgid "%d cache entry cleared."
-msgid_plural "%d cache entries cleared."
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/admin/class-tools-page.php:201
-msgid "Cache"
-msgstr ""
-
-#. translators: %d: Number of cache entries.
-#: includes/admin/class-tools-page.php:208
-#, php-format
-msgid "There is currently %d entry in the cache."
-msgid_plural "There are currently %d entries in the cache."
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/admin/class-tools-page.php:216
-msgid "Clear Cache"
-msgstr ""
-
-#: includes/admin/class-settings.php:814
-msgid "Enable live search"
-msgstr ""
-
-#: includes/admin/class-settings.php:815
-msgid "Show real-time search suggestions as the visitor types in the knowledge base search form."
-msgstr ""
-
-#: includes/admin/class-settings.php:821
-#: includes/frontend/class-shortcodes.php:262
-#: includes/frontend/class-toc.php:179
-#: includes/frontend/class-toc.php:255
-msgid "Table of Contents"
-msgstr ""
-
-#: includes/admin/class-settings.php:827
-msgid "Show table of contents"
-msgstr ""
-
-#: includes/admin/class-settings.php:828
-msgid "Auto-generate a table of contents from headings in article content. Only displays when there are sufficient headings."
-msgstr ""
-
-#: includes/admin/class-settings.php:834
-msgid "TOC heading depth"
-msgstr ""
-
-#: includes/admin/class-settings.php:835
-msgid "Maximum heading level to include in the table of contents. 2 includes only H2; 3 includes H2 and H3, and so on."
-msgstr ""
-
-#: includes/admin/class-settings.php:844
-msgid "Minimum headings for TOC"
-msgstr ""
-
-#: includes/admin/class-settings.php:845
-msgid "Minimum number of headings required before the table of contents is displayed."
-msgstr ""
-
-#: includes/admin/class-settings.php:854
-msgid "TOC title"
-msgstr ""
-
-#: includes/admin/class-settings.php:855
-msgid "Title displayed above the table of contents. Leave empty to hide the title."
-msgstr ""
-
-#: includes/admin/class-settings.php:861
-msgid "Show floating table of contents"
-msgstr ""
-
-#: includes/admin/class-settings.php:862
-msgid "Display a sticky/floating TOC panel that follows the reader as they scroll through a KB article. Highlights the active section automatically."
-msgstr ""
-
-#: includes/admin/class-settings.php:869
-msgid "Floating TOC position"
-msgstr ""
-
-#: includes/admin/class-settings.php:870
-msgid "Side of the viewport where the floating TOC panel is anchored."
-msgstr ""
-
-#: includes/admin/class-settings.php:874
-msgid "Right"
-msgstr ""
-
-#: includes/admin/class-settings.php:875
-msgid "Left"
-msgstr ""
-
-#: includes/admin/class-settings.php:1240
-msgid "Cookie + IP Address (either blocks voting)"
-msgstr ""
-
-#: includes/frontend/class-live-search.php:63
-msgid "Searching…"
-msgstr ""
-
-#: includes/frontend/class-live-search.php:64
-msgid "Please enter at least 3 characters to search"
-msgstr ""
-
-#: includes/frontend/class-live-search.php:65
-msgid "Search suggestions closed"
-msgstr ""
-
-#: includes/frontend/class-live-search.php:66
-msgid "Back to search"
-msgstr ""
-
-#: includes/frontend/class-live-search.php:67
-msgid "Back to search input"
-msgstr ""
-
-#: includes/frontend/class-live-search.php:68
-msgid "Error loading search results"
-msgstr ""
-
-#: includes/frontend/class-live-search.php:69
-msgid "No search suggestions found"
-msgstr ""
-
-#. translators: %d: Number of suggestions found.
-#: includes/frontend/class-live-search.php:71
-#, php-format
-msgid "%d search suggestions found. Use up and down arrow keys to navigate."
-msgstr ""
-
-#. translators: %s: Destination being navigated to.
-#: includes/frontend/class-live-search.php:73
-#, php-format
-msgid "Navigating to %s"
-msgstr ""
-
-#: includes/frontend/class-live-search.php:74
-msgid "Submitting search"
-msgstr ""
-
-#. translators: 1: Current result position. 2: Total results.
-#: includes/frontend/class-live-search.php:76
-#, php-format
-msgid "Result %1$d of %2$d"
-msgstr ""
-
-#. translators: %s: Post title.
-#: includes/frontend/class-live-search.php:78
-#, php-format
-msgid "View article: %s"
-msgstr ""
-
-#: includes/frontend/class-live-search.php:79
-msgid "Search suggestions"
-msgstr ""
-
-#: includes/admin/class-admin.php:490
-msgid "Unable to verify token."
-msgstr ""
-
-#: includes/admin/class-admin.php:492
-msgid "Please enter a Personal Access Token first."
-msgstr ""
-
-#: includes/admin/class-admin.php:493
-#: includes/admin/class-settings.php:1948
-msgid "Repository list refreshed."
-msgstr ""
-
-#: includes/admin/class-admin.php:494
-msgid "Unable to refresh."
-msgstr ""
-
-#: includes/admin/class-admin.php:495
-#: includes/admin/class-admin.php:636
-msgid "Token valid."
-msgstr ""
-
-#: includes/admin/class-admin.php:496
-msgid "contents:read"
-msgstr ""
-
-#: includes/admin/class-admin.php:497
-msgid "contents:write"
-msgstr ""
-
-#: includes/admin/class-admin.php:498
-msgid "no accessible repository found to test"
-msgstr ""
-
-#: includes/admin/class-admin.php:595
-msgid "You do not have permission to perform this action."
-msgstr ""
-
-#: includes/admin/class-admin.php:615
-msgid "No GitHub Personal Access Token configured. Save a token first."
-msgstr ""
-
-#. translators: %s: GitHub username.
-#: includes/admin/class-admin.php:633
-#, php-format
-msgid "Token valid — connected as %s"
-msgstr ""
-
-#: includes/admin/class-import-export.php:148
-msgid "Import failed: please upload a valid .json file."
-msgstr ""
-
-#: includes/admin/class-import-export.php:161
-msgid "Import failed: no file was uploaded."
-msgstr ""
-
-#: includes/admin/class-import-export.php:171
-msgid "Import failed: the file does not contain valid JSON settings."
-msgstr ""
-
-#: includes/admin/class-import-export.php:125
-msgid "Settings imported successfully."
-msgstr ""
-
-#: includes/admin/class-import-export.php:259
-msgid "Settings Import / Export"
-msgstr ""
-
-#: includes/admin/class-import-export.php:262
-msgid "Export your Knowledge Base settings as a JSON file, or import a previously exported file to restore them."
-msgstr ""
-
-#: includes/admin/class-import-export.php:263
-msgid "Note: sensitive values such as API keys and webhook secrets are excluded from the export and must be re-entered after import."
-msgstr ""
-
-#: includes/admin/class-import-export.php:269
-msgid "Export Settings"
-msgstr ""
-
-#: includes/admin/class-import-export.php:280
-msgid "Import Settings"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:93
-#: includes/admin/class-plugin-importers.php:186
-#: includes/admin/class-tools-page.php:315
-msgid "Import from Another Plugin"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:94
-#: includes/admin/class-plugin-importers.php:212
-msgid "Import"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:141
-#: includes/admin/class-settings-wizard.php:343
-msgid "Importing…"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:142
-msgid "Importing terms…"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:143
-msgid "Importing articles…"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:144
-msgid "Import complete."
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:145
-msgid "An error occurred. Please try again."
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:146
-msgid "Update Knowledge Base slug to match source plugin? This changes your KB URLs."
-msgstr ""
-
-#. translators: 1: imported article count 2: skipped article count
-#: includes/admin/class-plugin-importers.php:148
-#, php-format
-msgid "%1$d imported, %2$d skipped."
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:187
-msgid "Choose the plugin you are migrating from. Knowledge Base will copy your articles, categories, and tags without removing your original content."
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:192
-msgid "Plugin"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:193
-#: includes/admin/class-settings.php:1171
-msgid "Status"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:204
-msgid "Content found"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:206
-msgid "Not detected"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:216
-msgid "View"
-msgstr ""
-
-#. translators: %s: plugin name
-#: includes/admin/class-plugin-importers.php:246
-#, php-format
-msgid "Import from %s"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:251
-msgid "Back to importers"
-msgstr ""
-
-#. translators: %s: plugin name
-#: includes/admin/class-plugin-importers.php:259
-#, php-format
-msgid "No %s content was found in this database. Make sure the plugin was installed and had content before trying to import."
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:270
-msgid "What will be imported"
-msgstr ""
-
-#. translators: %d: number of terms
-#: includes/admin/class-plugin-importers.php:291
-#, php-format
-msgid "%d category / tag"
-msgid_plural "%d categories and tags"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %s: slug value
-#: includes/admin/class-plugin-importers.php:303
-#, php-format
-msgid "Detected base URL slug: %s"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:328
-msgid "Before you continue:"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:330
-msgid "Back up your database. This operation inserts new posts and terms and cannot be automatically undone."
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:331
-msgid "Your original content will not be deleted — but you should verify the import before removing the source plugin."
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:332
-msgid "Running the importer a second time will skip already-imported articles."
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:344
-msgid "I have backed up my database and understand this will add new Knowledge Base content."
-msgstr ""
-
-#. translators: %s: slug value
-#: includes/admin/class-plugin-importers.php:355
-#, php-format
-msgid "Update the \"%s\" entry page with the Knowledge Base shortcode and set URL slug to match source plugin URLs."
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:372
-msgid "Start Import"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:391
-msgid "What would you like to do next?"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:394
-#: includes/admin/class-settings-wizard.php:1263
-msgid "Error flushing permalinks."
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:398
-msgid "Apply new URL structure"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:405
-msgid "Customize display and URLs"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:410
-msgid "View imported articles"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:412
-msgid "Review your migrated content"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:417
-msgid "View products"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:419
-msgid "Check imported products"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:424
-msgid "View sections"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:426
-msgid "Check imported categories"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:434
-msgid "Preview the front end"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:458
-#: includes/admin/class-plugin-importers.php:482
-msgid "Unauthorized."
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:465
-#: includes/admin/class-plugin-importers.php:494
-msgid "Unknown source plugin."
-msgstr ""
-
-#. translators: 1: imported count 2: skipped count
-#: includes/admin/class-plugin-importers.php:557
-#, php-format
-msgid "Terms — imported: %1$d, skipped: %2$d"
-msgstr ""
-
-#. translators: 1: offset 2: imported count 3: skipped count
-#: includes/admin/class-plugin-importers.php:565
-#, php-format
-msgid "Articles %1$d+ — imported: %2$d, skipped: %3$d"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:48
-#: includes/admin/class-sample-content.php:110
-msgid "Getting Started"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:50
-msgid "Everything you need to begin."
-msgstr ""
-
-#: includes/admin/class-sample-content.php:54
-msgid "User Guide"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:56
-msgid "Detailed guides for day-to-day use."
-msgstr ""
-
-#: includes/admin/class-sample-content.php:62
-msgid "Welcome and Overview"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:68
-msgid "Installation Guide"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:74
-msgid "Basic Configuration"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:80
-msgid "Advanced Features"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:98
-msgid "Nova"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:100
-msgid "Documentation for Nova users."
-msgstr ""
-
-#: includes/admin/class-sample-content.php:103
-msgid "Nexus"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:105
-msgid "Documentation for Nexus developers."
-msgstr ""
-
-#: includes/admin/class-sample-content.php:112
-msgid "First steps for new users."
-msgstr ""
-
-#: includes/admin/class-sample-content.php:116
-msgid "Account Management"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:118
-msgid "Profile and billing information."
-msgstr ""
-
-#: includes/admin/class-sample-content.php:122
-msgid "API Reference"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:124
-msgid "Endpoints, authentication, and responses."
-msgstr ""
-
-#: includes/admin/class-sample-content.php:128
-msgid "Integration Guides"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:130
-msgid "Step-by-step integration walkthroughs."
-msgstr ""
-
-#: includes/admin/class-sample-content.php:136
-msgid "Welcome to Nova"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:142
-msgid "How to Submit a Support Ticket"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:148
-msgid "Managing Your Profile"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:154
-msgid "Billing and Subscriptions"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:160
-msgid "Authentication"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:166
-msgid "Making API Requests"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:172
-msgid "Quick Start Guide"
-msgstr ""
-
-#: includes/admin/class-sample-content.php:178
-msgid "Webhook Integration"
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:140
-msgid "Welcome to Knowledge Base! Choose your structure and section display before configuring the rest of the wizard."
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:145
-msgid "Set the URL slugs for your knowledge base. Flush permalinks after saving if you see 404 errors."
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:150
-msgid "Customize how the knowledge base looks and which metadata is visible."
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:159
-msgid "Content Structure"
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:160
-msgid "Create the products and sections that will organise your articles. You can add more and create subsections from the admin after setup."
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:165
-#: includes/admin/class-settings-wizard.php:1192
-msgid "Sample Content"
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:166
-msgid "Import sample sections and articles so you can explore the knowledge base straight away. You can delete this content at any time."
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:344
-msgid "Imported"
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:345
-msgid "Import failed."
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:346
-msgid "Deleting…"
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:347
-msgid "Deleted"
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:348
-msgid "Delete failed."
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:349
-#: includes/admin/class-settings-wizard.php:695
-#: includes/admin/class-settings-wizard.php:1201
-msgid "Delete Sample Content"
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:350
-msgid "Are you sure you want to delete all sample content? This cannot be undone."
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:354
-#: includes/admin/class-settings-wizard.php:1197
-msgid "Import sample articles and sections via the setup wizard to explore the knowledge base. Use this button to remove them at any time."
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:604
-msgid "Assign sections to products from Knowledge Base → Sections after the wizard."
-msgstr ""
-
-#. translators: 1: product count 2: section count 3: article count
-#: includes/admin/class-settings-wizard.php:631
-#, php-format
-msgid "Creates %1$d products, %2$d sections (2 per product), and %3$d articles (2 per section)."
-msgstr ""
-
-#. translators: 1: section count 2: article count
-#: includes/admin/class-settings-wizard.php:639
-#, php-format
-msgid "Creates %1$d sections and %2$d articles (2 per section)."
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:648
-msgid "Preview content"
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:691
-msgid "Import Sample Content"
-msgstr ""
-
-#. translators: 1: number of articles deleted 2: number of terms deleted
-#: includes/admin/class-settings-wizard.php:1173
-#, php-format
-msgid "Deleted %1$d articles and %2$d sections/products."
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:1195
-msgid "Sample articles, sections, and products created by the setup wizard are present on this site."
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:1224
-msgid "Sample content imported successfully."
-msgstr ""
-
-#: includes/admin/class-settings.php:517
-msgid "GitHub"
-msgstr ""
-
-#: includes/admin/class-settings.php:915
-msgid "Show featured image on archive pages"
-msgstr ""
-
-#: includes/admin/class-settings.php:916
-msgid "Display the term featured image in the header of product and section archive pages."
-msgstr ""
-
-#: includes/admin/class-settings.php:938
-msgid "Documentation layout"
-msgstr ""
-
-#: includes/admin/class-settings.php:939
-msgid "Display the entire knowledge base as a three-column documentation site: a categorized navigation sidebar, the article content, and an \"On this page\" outline. Works alongside your chosen style."
-msgstr ""
-
-#: includes/admin/class-settings.php:1001
-#: includes/admin/class-settings.php:1573
-msgid "GitHub Integration"
-msgstr ""
-
-#. translators: %s: Webhook URL.
-#: includes/admin/class-settings.php:1004
-#, php-format
-msgid "Configure GitHub webhooks to automatically sync markdown docs to your knowledge base. Your webhook endpoint: %s"
-msgstr ""
-
-#: includes/admin/class-settings.php:1012
-msgid "Webhook Secret"
-msgstr ""
-
-#. translators: %1$s: opening link tag, %2$s: closing link tag.
-#: includes/admin/class-settings.php:1015
-#, php-format
-msgid "An arbitrary secret string you choose and enter in both this field and the \"Secret\" field when %1$sadding a webhook on GitHub%2$s. GitHub signs every payload with this secret via HMAC-SHA256; the plugin rejects any request whose signature does not match."
-msgstr ""
-
-#: includes/admin/class-settings.php:1026
-msgid "GitHub Personal Access Token"
-msgstr ""
-
-#. translators: %1$s: opening strong tag, %2$s: closing strong tag, %3$s: opening link tag, %4$s: closing link tag.
-#: includes/admin/class-settings.php:1029
-#, php-format
-msgid "Used to read files from GitHub. On the %3$sNew fine-grained token%4$s page: set %1$sResource owner%2$s to the account or org that owns your repositories, then under %1$sRepository permissions%2$s set %1$sContents%2$s to %1$sRead-only%2$s for imports, or %1$sRead and write%2$s if push-back is enabled. For organisation repositories, the org must also allow fine-grained tokens under Organisation Settings → Personal access tokens. Can be overridden per repository mapping below."
-msgstr ""
-
-#: includes/admin/class-settings.php:1042
-msgid "Import external media"
-msgstr ""
-
-#: includes/admin/class-settings.php:1043
-msgid "Download external images found in imported Markdown files into the WordPress Media Library and rewrite the URLs to point locally. Already-sideloaded images are reused automatically on re-import."
-msgstr ""
-
-#: includes/admin/class-settings.php:1050
-msgid "Auto-push on save"
-msgstr ""
-
-#: includes/admin/class-settings.php:1051
-msgid "Automatically push a linked article to GitHub whenever it is saved. Skipped during autosaves, revisions, and webhook-triggered imports to prevent loops."
-msgstr ""
-
-#: includes/admin/class-settings.php:1058
-msgid "Repository Mappings"
-msgstr ""
-
-#: includes/admin/class-settings.php:1059
-msgid "Map GitHub repository folders to Knowledge Base products."
-msgstr ""
-
-#: includes/admin/class-settings.php:1062
-#: includes/admin/class-settings.php:1086
-msgid "Repository"
-msgstr ""
-
-#: includes/admin/class-settings.php:1063
-msgid "Add Repository"
-msgstr ""
-
-#: includes/admin/class-settings.php:1071
-msgid "The Knowledge Base product to associate articles with."
-msgstr ""
-
-#: includes/admin/class-settings.php:1076
-msgid "-- Select --"
-msgstr ""
-
-#: includes/admin/class-settings.php:1079
-msgid "Personal Access Token"
-msgstr ""
-
-#: includes/admin/class-settings.php:1080
-msgid "Overrides the global Personal Access Token for this repository only. Useful when repositories belong to different owners or organisations. Leave empty to use the global token. Needs contents: read for import; contents: write is also required when push-back is enabled."
-msgstr ""
-
-#: includes/admin/class-settings.php:1087
-msgid "Begin typing to search repositories accessible with the configured Personal Access Token."
-msgstr ""
-
-#: includes/admin/class-settings.php:1097
-msgid "Folder Path"
-msgstr ""
-
-#: includes/admin/class-settings.php:1098
-msgid "Directory within the repository, e.g. docs/. Leave blank to import all Markdown files from the repository root."
-msgstr ""
-
-#: includes/admin/class-settings.php:1105
-msgid "Branch"
-msgstr ""
-
-#: includes/admin/class-settings.php:1106
-msgid "Branch, tag, or SHA to import from. Leave blank to use the repository default branch."
-msgstr ""
-
-#: includes/admin/class-settings.php:1113
-msgid "Article Status"
-msgstr ""
-
-#: includes/admin/class-settings.php:1114
-msgid "Force all imported articles to this status, overriding any status set in frontmatter. Leave on \"Use frontmatter\" to let each article control its own status."
-msgstr ""
-
-#: includes/admin/class-settings.php:1119
-msgid "Use frontmatter"
-msgstr ""
-
-#: includes/admin/class-settings.php:1120
-msgid "Published"
-msgstr ""
-
-#: includes/admin/class-settings.php:1121
-msgid "Draft"
-msgstr ""
-
-#: includes/admin/class-settings.php:1125
-msgid "Slug Conflict Handling"
-msgstr ""
-
-#: includes/admin/class-settings.php:1126
-msgid "What to do when a GitHub file's slug matches an article that was not imported from GitHub."
-msgstr ""
-
-#: includes/admin/class-settings.php:1131
-msgid "Overwrite the existing article"
-msgstr ""
-
-#: includes/admin/class-settings.php:1132
-msgid "Skip — leave the existing article unchanged"
-msgstr ""
-
-#: includes/admin/class-settings.php:1133
-msgid "Create a new article with a suffixed slug"
-msgstr ""
-
-#: includes/admin/class-settings.php:1137
-msgid "When a File is Deleted"
-msgstr ""
-
-#: includes/admin/class-settings.php:1138
-msgid "What to do with the linked article when its source file is removed from the repository."
-msgstr ""
-
-#: includes/admin/class-settings.php:1143
-msgid "Switch to draft"
-msgstr ""
-
-#: includes/admin/class-settings.php:1144
-msgid "Delete permanently"
-msgstr ""
-
-#: includes/admin/class-settings.php:1148
-msgid "Push-back"
-msgstr ""
-
-#: includes/admin/class-settings.php:1149
-msgid "Push article changes back to GitHub when an article is saved or via the meta box button. Requires the PAT to have contents: write permission."
-msgstr ""
-
-#: includes/admin/class-settings.php:1155
-msgid "Commit author name"
-msgstr ""
-
-#: includes/admin/class-settings.php:1156
-msgid "Optional. Name to attribute the commit to. Leave blank to let GitHub use the PAT owner's profile name."
-msgstr ""
-
-#: includes/admin/class-settings.php:1163
-msgid "Commit author email"
-msgstr ""
-
-#: includes/admin/class-settings.php:1164
-msgid "Optional. Email to attribute the commit to. Leave blank to let GitHub use the PAT owner's public (or noreply) email."
-msgstr ""
-
-#: includes/admin/class-settings.php:1172
-msgid "Enable or disable this mapping. When disabled, the mapping is completely ignored — no imports, no webhook processing, and no push-back."
-msgstr ""
-
-#: includes/admin/class-settings.php:1177
-msgid "Enabled"
-msgstr ""
-
-#: includes/admin/class-settings.php:1575
-msgid "Automatically sync Markdown files from a GitHub repository into your Knowledge Base. Push events trigger the webhook and import or update articles in real time."
-msgstr ""
-
-#: includes/admin/class-settings.php:1576
-msgid "<strong>Webhook Secret</strong> — a shared secret between GitHub and this site. Set the same value in your GitHub repository webhook settings under \"Secret\". All incoming payloads are verified via HMAC-SHA256."
-msgstr ""
-
-#: includes/admin/class-settings.php:1577
-msgid "<strong>Personal Access Token</strong> — required for private repositories. Create a fine-grained PAT on GitHub with <em>Contents: Read-only</em> permission (add <em>Metadata: Read-only</em> for private repos). Leave empty for public repos."
-msgstr ""
-
-#: includes/admin/class-settings.php:1578
-msgid "<strong>Repository Mappings</strong> — each row maps a GitHub repository (or a subfolder within one) to a Knowledge Base product. Required fields are marked with an asterisk (*). The folder path is relative to the repo root, e.g. <code>docs/</code>. Leave the branch field empty to use the repository's default branch."
-msgstr ""
-
-#: includes/admin/class-settings.php:1579
-msgid "Your webhook endpoint URL is shown in the GitHub section header. Enter this URL in your GitHub repository under Settings → Webhooks, set the content type to <code>application/json</code>, and choose the <em>Push</em> event."
-msgstr ""
-
-#. translators: 1: Opening link tag, 2: Closing link tag.
-#: includes/admin/class-settings.php:1582
-#, php-format
-msgid "%1$sRead the GitHub integration guide%2$s"
-msgstr ""
-
-#: includes/admin/class-settings.php:1710
-#: includes/admin/class-settings.php:1718
-msgid "Verify Token"
-msgstr ""
-
-#: includes/admin/class-settings.php:1712
-#: includes/admin/class-settings.php:1720
-msgid "Refresh Repository List"
-msgstr ""
-
-#: includes/admin/class-settings.php:1855
-msgid "No GitHub Personal Access Token configured. Add a token to this row or the global setting."
-msgstr ""
-
-#: includes/admin/class-tools-page.php:283
-msgid "Run Migration Wizard"
-msgstr ""
-
-#. translators: %s: comma-separated plugin names
-#: includes/admin/class-tools-page.php:322
-#, php-format
-msgid "Content detected from: %s. Import it into Knowledge Base without losing your original data."
-msgstr ""
-
-#: includes/admin/class-tools-page.php:328
-msgid "Migrate content from BasePress, BetterDocs, or Echo Knowledge Base into this plugin."
-msgstr ""
-
-#: includes/admin/class-tools-page.php:332
-msgid "Go to Importers"
-msgstr ""
-
-#. translators: 1: plugin name
-#: includes/admin/importers/class-base-importer.php:215
-#, php-format
-msgid "%1$s includes the section in article URLs. After import, verify your Knowledge Base permalink settings to ensure article URLs match your original structure."
-msgstr ""
-
-#. translators: 1: plugin name, 2: example URL pattern
-#: includes/admin/importers/class-base-importer.php:222
-#, php-format
-msgid "%1$s includes the section in article URLs. Without a Pro license, articles will be served at %2$s. Upgrade to Knowledge Base Pro to configure custom permalink structures that preserve the original URL depth."
-msgstr ""
-
-#: includes/admin/importers/class-basepress-importer.php:445
-msgid "Deactivate BasePress before running the import to avoid conflicts between the two plugins."
-msgstr ""
-
-#. translators: %d: number of products
-#: includes/admin/importers/class-basepress-importer.php:478
-#, php-format
-msgid "%d product → Knowledge Base product"
-msgid_plural "%d products → Knowledge Base products"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: number of sections
-#: includes/admin/importers/class-basepress-importer.php:485
-#, php-format
-msgid "%d section → Knowledge Base section"
-msgid_plural "%d sections → Knowledge Base sections"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %s: page title
-#: includes/admin/importers/class-basepress-importer.php:507
-#, php-format
-msgid "Entry page \"%s\" will be updated to display the Knowledge Base"
-msgstr ""
-
-#. translators: %s: slug value
-#: includes/admin/importers/class-basepress-importer.php:546
-#, php-format
-msgid "KB slug → <code>%s</code> (from entry page path)"
-msgstr ""
-
-#. translators: %s: page title
-#: includes/admin/importers/class-basepress-importer.php:553
-#, php-format
-msgid "Entry page \"%s\" content → <code>[knowledgebase]</code>"
-msgstr ""
-
-#: includes/admin/importers/class-basepress-importer.php:559
-#: includes/admin/importers/class-betterdocs-importer.php:1088
-#: includes/admin/importers/class-echo-kb-importer.php:492
-msgid "Multi-product mode → enabled"
-msgstr ""
-
-#. translators: %s: permalink structure tokens
-#: includes/admin/importers/class-basepress-importer.php:566
-#: includes/admin/importers/class-betterdocs-importer.php:1093
-#: includes/admin/importers/class-echo-kb-importer.php:497
-#, php-format
-msgid "Article permalink → <code>%s</code>"
-msgstr ""
-
-#: includes/admin/importers/class-basepress-importer.php:573
-#: includes/admin/importers/class-betterdocs-importer.php:1100
-#: includes/admin/importers/class-echo-kb-importer.php:504
-msgid "Taxonomy mapping"
-msgstr ""
-
-#: includes/admin/importers/class-basepress-importer.php:577
-#: includes/admin/importers/class-betterdocs-importer.php:1104
-#: includes/admin/importers/class-echo-kb-importer.php:508
-msgid "Article meta"
-msgstr ""
-
-#: includes/admin/importers/class-basepress-importer.php:584
-#: includes/admin/importers/class-betterdocs-importer.php:1110
-#: includes/admin/importers/class-echo-kb-importer.php:514
-msgid "Settings auto-configured after import"
-msgstr ""
-
-#: includes/admin/importers/class-betterdocs-importer.php:600
-msgid "Deactivate BetterDocs before running the import to avoid conflicts between the two plugins."
-msgstr ""
-
-#. translators: %d: number of knowledge bases
-#. translators: %d: number of KB instances
-#: includes/admin/importers/class-betterdocs-importer.php:1021
-#: includes/admin/importers/class-echo-kb-importer.php:417
-#, php-format
-msgid "%d knowledge base → Knowledge Base product"
-msgid_plural "%d knowledge bases → Knowledge Base products"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: number of categories
-#: includes/admin/importers/class-betterdocs-importer.php:1028
-#: includes/admin/importers/class-echo-kb-importer.php:432
-#, php-format
-msgid "%d category → Knowledge Base section"
-msgid_plural "%d categories → Knowledge Base sections"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: number of tags
-#: includes/admin/importers/class-betterdocs-importer.php:1035
-#: includes/admin/importers/class-echo-kb-importer.php:439
-#, php-format
-msgid "%d tag → Knowledge Base tag"
-msgid_plural "%d tags → Knowledge Base tags"
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/admin/importers/class-betterdocs-importer.php:1043
-msgid "Article reactions (happy/sad) → Knowledge Base ratings"
-msgstr ""
-
-#: includes/admin/importers/class-betterdocs-importer.php:1044
-msgid "Article impressions → Knowledge Base view counts"
-msgstr ""
-
-#. translators: %s: page title
-#: includes/admin/importers/class-betterdocs-importer.php:1052
-#, php-format
-msgid "Docs page \"%s\" will be updated to display the Knowledge Base"
-msgstr ""
-
-#: includes/admin/importers/class-betterdocs-importer.php:1067
-#: includes/admin/importers/class-echo-kb-importer.php:472
-msgid "article menu order"
-msgstr ""
-
-#. translators: %s: slug
-#. translators: %s: slug value
-#: includes/admin/importers/class-betterdocs-importer.php:1077
-#: includes/admin/importers/class-echo-kb-importer.php:481
-#, php-format
-msgid "Knowledge Base slug → <code>%s</code>"
-msgstr ""
-
-#. translators: %s: page title
-#: includes/admin/importers/class-betterdocs-importer.php:1083
-#, php-format
-msgid "Docs page \"%s\" content → <code>[knowledgebase]</code>"
-msgstr ""
-
-#. translators: %d: KB instance ID
-#: includes/admin/importers/class-echo-kb-importer.php:187
-#, php-format
-msgid "KB %d: product term could not be created; its categories were skipped."
-msgstr ""
-
-#: includes/admin/importers/class-echo-kb-importer.php:391
-msgid "Deactivate Echo Knowledge Base before running the import to avoid conflicts between the two plugins."
-msgstr ""
-
-#: includes/admin/importers/class-echo-kb-importer.php:447
-msgid "Article view counts → Knowledge Base view counts"
-msgstr ""
-
-#. translators: %s: page title
-#: includes/admin/importers/class-echo-kb-importer.php:456
-#, php-format
-msgid "Main page \"%s\" will be updated to display the Knowledge Base"
-msgstr ""
-
-#: includes/admin/importers/class-echo-kb-importer.php:471
-msgid "(category ordering)"
-msgstr ""
-
-#. translators: %s: page title
-#: includes/admin/importers/class-echo-kb-importer.php:487
-#, php-format
-msgid "Main page \"%s\" content → <code>[knowledgebase]</code>"
-msgstr ""
-
-#: includes/frontend/class-block-template-manager.php:150
-msgid "Knowledge Base Tag"
-msgstr ""
-
-#: includes/frontend/class-block-template-manager.php:151
-msgid "Knowledge Base Tag (taxonomy) block template."
-msgstr ""
-
-#: includes/frontend/templates/single-wz_knowledgebase.php:65
-msgid "Tagged"
-msgstr ""
-
-#: includes/frontend/templates/taxonomy-wzkb_tag.php:95
-msgid "No tag found"
-msgstr ""
-
-#: includes/admin/class-settings.php:463
-msgid "Setting modified from its default value"
-msgstr ""
-
-#: includes/admin/class-settings.php:464
-msgid "Default"
-msgstr ""
-
-#: includes/admin/class-settings.php:465
-msgid "None"
-msgstr ""
-
-#: includes/rest/class-rest-controller.php:1012
-msgid "TranslatePress language code to render the response in."
-msgstr ""
-
-#: includes/admin/class-settings.php:468
-msgid "Move item up"
-msgstr ""
-
-#: includes/admin/class-settings.php:469
-msgid "Move item down"
-msgstr ""
-
-#: includes/admin/class-settings.php:470
-msgid "Remove item"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:203
-msgid "The Knowledge Base caches section output and API responses to improve performance. Use the button below to clear all cached data."
-msgstr ""
-
-#: includes/class-abilities.php:70
-msgid "Abilities provided by WebberZone plugins."
-msgstr ""
-
-#: includes/class-abilities.php:88
-msgid "Search Knowledge Base Articles"
-msgstr ""
-
-#: includes/class-abilities.php:89
-msgid "Search published Knowledge Base articles using a few keywords. Optionally limit results to a section ID or slug. Returns each matching article ID, plain-text title and excerpt, URL, and section terms."
-msgstr ""
-
-#: includes/class-abilities.php:100
-msgid "Keywords or a short phrase to search for."
-msgstr ""
-
-#: includes/class-abilities.php:114
-msgid "Section term ID or slug to limit the search."
-msgstr ""
-
-#: includes/class-abilities.php:121
-msgid "Maximum number of articles to return."
-msgstr ""
-
-#: includes/class-abilities.php:127
-msgid "Matching Knowledge Base articles."
-msgstr ""
-
-#: includes/class-abilities.php:173
-msgid "Get Knowledge Base Sections"
-msgstr ""
-
-#: includes/class-abilities.php:174
-msgid "Get the hierarchical Knowledge Base section tree. Provide a parent section ID to return its children and descendants; omit it to return top-level sections. Each section includes its ID, name, slug, URL, and children."
-msgstr ""
-
-#: includes/class-abilities.php:185
-msgid "Parent section ID. Omit this to return top-level sections."
-msgstr ""
-
-#: includes/class-abilities.php:191
-msgid "Hierarchical Knowledge Base sections."
-msgstr ""
-
-#: includes/rest/class-rest-controller.php:407
-msgid "Knowledge Base section not found."
-msgstr ""
-
-#: includes/rest/class-rest-controller.php:807
-msgid "A search query is required."
-msgstr ""
-
-#: includes/rest/class-rest-controller.php:817
-msgid "The search query must contain between two and 500 characters."
-msgstr ""
-
-#: includes/rest/class-rest-controller.php:835
-msgid "The result limit must be an integer."
-msgstr ""
-
-#: includes/rest/class-rest-controller.php:845
-msgid "The result limit must be between one and 50."
-msgstr ""
-
-#: includes/rest/class-rest-controller.php:909
-msgid "Section input must contain a non-negative parent ID."
-msgstr ""
-
-#: includes/rest/class-rest-controller.php:941
-msgid "The supplied section ID or slug does not exist."
-msgstr ""
-
-#: includes/admin/class-product-migrator.php:134
-msgid "The Product Migration Wizard is deprecated and will be removed in Knowledge Base 3.4.0."
-msgstr ""
-
-#: includes/admin/class-tools-page.php:280
-msgid "Migrate your existing top-level sections into Products and reassign articles accordingly. This tool is deprecated and will be removed in 3.4.0."
-msgstr ""
-
-#: includes/admin/class-import-export.php:107
-msgid "Settings can only be imported from the Tools page."
-msgstr ""
-
-#. translators: %1$s: Opening link tag, %2$s: Closing link tag.
-#: includes/admin/class-settings.php:1230
-#, php-format
-msgid "Choose how to prevent duplicate votes only. Optional feedback after a low rating uses separate short-lived server checks—see the note below. Each method has different privacy implications. %1$sLearn more about tracking methods and GDPR compliance%2$s."
-msgstr ""
-
-#: includes/admin/class-settings.php:1248
-msgid "Vote tracking only controls whether someone can submit another vote (cookie, IP list, logged-in user ID, or none). It does not apply to the optional feedback step after a low rating."
-msgstr ""
-
-#: includes/admin/class-settings.php:1248
-msgid "When a visitor rates an article as not useful (or 1–2 stars) and skips feedback on that first request, the plugin stores a short-lived, one-time server marker so only that visit can add feedback later. Logged-in visitors are keyed by user ID; guests use the same pseudonymised IP hash already used for rate limiting—not the long-term IP lists used when you choose IP vote tracking."
-msgstr ""
-
-#: includes/admin/class-settings.php:1248
-msgid "Cookie-only tracking still does not store visitor IPs in the vote ledger. Saved feedback entries may still include a hashed IP for abuse review, as before."
-msgstr ""
-
-#: includes/admin/class-settings.php:1248
-msgid "Developers can turn the server marker off with the wzkb_rating_feedback_eligibility filter (not recommended on public sites)."
-msgstr ""
-
-#. translators: 1: opening anchor tag, 2: closing anchor tag.
-#: includes/admin/class-settings.php:1406
-#, php-format
-msgid "Allow visitors to send messages through the help widget. Anonymous visitors are rate-limited using a salted hash of their IP address, held only for the hour and never logged. %1$sSuggested privacy policy text%2$s."
-msgstr ""
-
-#: includes/admin/class-admin.php:480
-msgid "Clear the cache?"
-msgstr ""
-
-#: includes/admin/class-admin.php:481
-msgid "Clear cache"
-msgstr ""
-
-#: includes/admin/class-admin.php:482
-#: includes/admin/class-settings-wizard.php:353
-msgid "Cancel"
-msgstr ""
-
-#: includes/admin/class-admin.php:486
-msgid "Action complete"
-msgstr ""
-
-#: includes/admin/class-admin.php:487
-msgid "The action could not be completed"
-msgstr ""
-
-#: includes/admin/class-admin.php:488
-msgid "Close"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:394
-#: includes/admin/class-settings-wizard.php:1263
-msgid "Permalinks flushed"
-msgstr ""
-
-#: includes/admin/class-plugin-importers.php:394
-#: includes/admin/class-settings-wizard.php:1263
-msgid "Permalink flush failed"
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:351
-msgid "Delete the sample content?"
-msgstr ""
-
-#: includes/admin/class-settings-wizard.php:352
-msgid "Delete sample content"
-msgstr ""
-
-#: includes/admin/class-settings.php:459
-msgid "Reset settings?"
 msgstr ""
