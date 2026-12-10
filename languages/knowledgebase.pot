@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T06:33:44+00:00\n"
-"Project-Id-Version: WebberZone Knowledge Base 3.3.4\n"
+"POT-Creation-Date: 2026-12-10T03:56:44+00:00\n"
+"Project-Id-Version: WebberZone Knowledge Base 3.3.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/knowledgebase\n"
 "X-Domain: knowledgebase\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -380,7 +380,7 @@ msgstr ""
 #. translators: %d: number of articles
 #. translators: %d: Number of articles within a section.
 #: includes/admin/class-plugin-importers.php:277
-#: includes/frontend/class-display.php:667
+#: includes/frontend/class-display.php:666
 #, php-format
 msgid "%d article"
 msgid_plural "%d articles"
@@ -3039,21 +3039,21 @@ msgstr ""
 msgid "Invalid product ID."
 msgstr ""
 
-#: includes/frontend/class-display.php:287
+#: includes/frontend/class-display.php:284
 msgid "No sections found for this product."
 msgstr ""
 
 #. translators: %s: Term ID
-#: includes/frontend/class-display.php:475
+#: includes/frontend/class-display.php:474
 #, php-format
 msgid "%s is not a valid section ID"
 msgstr ""
 
-#: includes/frontend/class-display.php:732
+#: includes/frontend/class-display.php:731
 msgid "Read more articles in "
 msgstr ""
 
-#: includes/frontend/class-display.php:1094
+#: includes/frontend/class-display.php:1093
 msgid "View articles"
 msgstr ""
 

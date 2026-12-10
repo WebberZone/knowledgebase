@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: WebberZone\n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-06T06:33:46+00:00\n"
+"PO-Revision-Date: 2026-12-10T03:56:46+00:00\n"
 "POT-Creation-Date: 2026-03-24T14:18:45+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Knowledgebase\n"
@@ -385,7 +385,7 @@ msgstr ""
 #. translators: %d: number of articles
 #. translators: %d: Number of articles within a section.
 #: includes/admin/class-plugin-importers.php:277
-#: includes/frontend/class-display.php:667
+#: includes/frontend/class-display.php:666
 #, php-format
 msgid "%d article"
 msgid_plural "%d articles"
@@ -3044,21 +3044,21 @@ msgstr ""
 msgid "Invalid product ID."
 msgstr ""
 
-#: includes/frontend/class-display.php:287
+#: includes/frontend/class-display.php:284
 msgid "No sections found for this product."
 msgstr ""
 
 #. translators: %s: Term ID
-#: includes/frontend/class-display.php:475
+#: includes/frontend/class-display.php:474
 #, php-format
 msgid "%s is not a valid section ID"
 msgstr ""
 
-#: includes/frontend/class-display.php:732
+#: includes/frontend/class-display.php:731
 msgid "Read more articles in "
 msgstr ""
 
-#: includes/frontend/class-display.php:1094
+#: includes/frontend/class-display.php:1093
 msgid "View articles"
 msgstr ""
 
