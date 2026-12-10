@@ -263,7 +263,7 @@ class Display {
 	}
 
 	/**
-	 * Render all top-level sections for a given product term ID.
+	 * Render direct articles and top-level sections for a product.
 	 *
 	 * @since 3.0.0
 	 *
@@ -277,24 +277,18 @@ class Display {
 			return '<p>' . esc_html__( 'Invalid product ID.', 'knowledgebase' ) . '</p>';
 		}
 
-		$result = self::render_product_sections_only( $product_id, $args );
+		$result   = self::render_product_sections_only( $product_id, $args );
+		$articles = self::render_direct_product_articles( $product, $product_id, $args, $result['section_ids'] );
 
-		if ( '' === $result['output'] ) {
-			// Fallback to product articles if no sections found.
-			$product_articles_output = self::render_product_articles_fallback( $product, $product_id, $args, $result['section_ids'] );
-
-			if ( '' === $product_articles_output ) {
-				return '<p>' . esc_html__( 'No sections found for this product.', 'knowledgebase' ) . '</p>';
-			}
-
-			return $product_articles_output;
+		if ( '' === $result['output'] && '' === $articles ) {
+			return '<p>' . esc_html__( 'No sections found for this product.', 'knowledgebase' ) . '</p>';
 		}
 
-		return $result['output'];
+		return $articles . $result['output'];
 	}
 
 	/**
-	 * Render only the sections for a product, without fallback logic.
+	 * Render the sections for a product and collect their term IDs.
 	 *
 	 * @since 3.0.0
 	 *
@@ -363,7 +357,7 @@ class Display {
 	}
 
 	/**
-	 * Render articles directly tagged to a product as a fallback when no sections exist.
+	 * Render product articles that do not belong to one of its sections.
 	 *
 	 * @param \WP_Term $product    Product term object.
 	 * @param int      $product_id Product term ID.
@@ -371,7 +365,7 @@ class Display {
 	 * @param array    $section_ids Section term IDs associated with the product.
 	 * @return string             HTML output.
 	 */
-	private static function render_product_articles_fallback( $product, $product_id, $args, $section_ids = array() ) {
+	private static function render_direct_product_articles( $product, $product_id, $args, $section_ids = array() ) {
 		$tax_query = array(
 			'relation' => 'AND',
 			array(
@@ -393,9 +387,9 @@ class Display {
 		$product_articles = new \WP_Query(
 			array(
 				'post_type'           => 'wz_knowledgebase',
+				'post_status'         => 'publish',
 				'posts_per_page'      => -1,
 				'ignore_sticky_posts' => true,
-				'no_found_rows'       => true,
 				'tax_query'           => $tax_query, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
 			)
 		);
@@ -403,6 +397,11 @@ class Display {
 		if ( ! $product_articles->have_posts() ) {
 			wp_reset_postdata();
 			return '';
+		}
+
+		// The product archive is the destination for truncated lists in the KB overview.
+		if ( is_tax( 'wzkb_product', $product_id ) ) {
+			$args['limit'] = 0;
 		}
 
 		$output  = '<div class="wzkb-product-articles">';
