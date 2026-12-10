@@ -183,6 +183,14 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 3.3.5 =
+
+Release date: 10 December 2026
+
+**Fixed**
+
+* Articles assigned directly to a product disappeared from the Knowledge Base and product pages when sections were present.
+
 = 3.3.4 =
 
 Release date: 6 December 2026
