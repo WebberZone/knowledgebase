@@ -183,6 +183,12 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 3.3.6 =
+
+**Fixed**
+
+* Direct product articles now use the full archive width when the product has no sections.
+
 = 3.3.5 =
 
 Release date: 10 December 2026

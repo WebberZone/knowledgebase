@@ -161,6 +161,7 @@ class Styles_Handler {
 		// User column count on :root so preset @media rules can override .wzkb on small screens.
 		// Setting --wzkb-columns directly on .wzkb here previously beat every mobile breakpoint in the stylesheets.
 		$columns_css = sprintf(
+			'.wzkb-product-articles--full-width { grid-column: 1 / -1; }' . PHP_EOL .
 			':root { --wzkb-columns-user: %1$d; }' . PHP_EOL .
 			'.wzkb, .wzkb-product-grid { --wzkb-columns: var(--wzkb-columns-user, %1$d); }' . PHP_EOL .
 			'@media (max-width: 1024px) {' . PHP_EOL .

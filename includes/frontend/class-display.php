@@ -278,7 +278,7 @@ class Display {
 		}
 
 		$result   = self::render_product_sections_only( $product_id, $args );
-		$articles = self::render_direct_product_articles( $product, $product_id, $args, $result['section_ids'] );
+		$articles = self::render_direct_product_articles( $product, $product_id, $args, $result['section_ids'], '' === $result['output'] );
 
 		if ( '' === $result['output'] && '' === $articles ) {
 			return '<p>' . esc_html__( 'No sections found for this product.', 'knowledgebase' ) . '</p>';
@@ -363,9 +363,10 @@ class Display {
 	 * @param int      $product_id Product term ID.
 	 * @param array    $args       Display arguments.
 	 * @param array    $section_ids Section term IDs associated with the product.
+	 * @param bool     $full_width Whether the article list should span the full grid width.
 	 * @return string             HTML output.
 	 */
-	private static function render_direct_product_articles( $product, $product_id, $args, $section_ids = array() ) {
+	private static function render_direct_product_articles( $product, $product_id, $args, $section_ids = array(), $full_width = false ) {
 		$tax_query = array(
 			'relation' => 'AND',
 			array(
@@ -404,7 +405,12 @@ class Display {
 			$args['limit'] = 0;
 		}
 
-		$output  = '<div class="wzkb-product-articles">';
+		$articles_class = 'wzkb-product-articles';
+		if ( $full_width ) {
+			$articles_class .= ' wzkb-product-articles--full-width';
+		}
+
+		$output  = '<div class="' . esc_attr( $articles_class ) . '">';
 		$output .= self::get_articles_loop( $product, 1, $product_articles, $args );
 		$output .= self::get_article_footer( $product, 1, $product_articles, $args );
 		$output .= '</div>';
