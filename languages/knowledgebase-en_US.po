@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: WebberZone\n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-06T06:33:46+00:00\n"
+"PO-Revision-Date: 2026-12-12T17:41:44+00:00\n"
 "POT-Creation-Date: 2026-03-24T14:18:45+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Knowledgebase\n"
@@ -50,7 +50,7 @@ msgstr ""
 #: includes/admin/class-section-product-meta.php:83
 #: includes/admin/class-section-product-meta.php:133
 #: includes/admin/class-settings-wizard.php:569
-#: includes/admin/class-settings.php:1070
+#: includes/admin/class-settings.php:1071
 #: includes/blocks/build/products/index.js:1
 #: includes/blocks/src/products/edit.js:49
 #: includes/blocks/src/products/edit.js:91
@@ -94,7 +94,7 @@ msgstr ""
 #: includes/admin/class-admin.php:231
 #: includes/admin/class-settings.php:452
 #: includes/admin/class-settings.php:497
-#: includes/admin/class-settings.php:1491
+#: includes/admin/class-settings.php:1492
 #: includes/blocks/build/products/index.js:1
 #: includes/blocks/src/products/edit.js:60
 #: includes/blocks/src/products/edit.js:117
@@ -204,7 +204,7 @@ msgid "Please enter a Personal Access Token first."
 msgstr ""
 
 #: includes/admin/class-admin.php:493
-#: includes/admin/class-settings.php:1948
+#: includes/admin/class-settings.php:1949
 msgid "Repository list refreshed."
 msgstr ""
 
@@ -346,7 +346,7 @@ msgid "Plugin"
 msgstr ""
 
 #: includes/admin/class-plugin-importers.php:193
-#: includes/admin/class-settings.php:1171
+#: includes/admin/class-settings.php:1172
 msgid "Status"
 msgstr ""
 
@@ -385,7 +385,7 @@ msgstr ""
 #. translators: %d: number of articles
 #. translators: %d: Number of articles within a section.
 #: includes/admin/class-plugin-importers.php:277
-#: includes/frontend/class-display.php:667
+#: includes/frontend/class-display.php:683
 #, php-format
 msgid "%d article"
 msgid_plural "%d articles"
@@ -620,7 +620,7 @@ msgstr ""
 #: includes/admin/class-settings-wizard.php:1118
 #: includes/admin/class-settings-wizard.php:1219
 #: includes/admin/class-settings-wizard.php:1236
-#: includes/admin/class-settings.php:1934
+#: includes/admin/class-settings.php:1935
 msgid "Insufficient permissions."
 msgstr ""
 
@@ -1331,7 +1331,7 @@ msgstr ""
 #: includes/admin/class-settings.php:451
 #: includes/admin/class-settings.php:453
 #: includes/admin/class-settings.php:496
-#: includes/admin/class-settings.php:1557
+#: includes/admin/class-settings.php:1558
 #: includes/blocks/build/kb/index.js:1
 #: includes/blocks/src/kb/edit.js:134
 msgid "Knowledge Base Settings"
@@ -1685,7 +1685,7 @@ msgid "Show real-time search suggestions as the visitor types in the knowledge b
 msgstr ""
 
 #: includes/admin/class-settings.php:821
-#: includes/frontend/class-shortcodes.php:262
+#: includes/frontend/class-shortcodes.php:265
 #: includes/frontend/class-toc.php:179
 #: includes/frontend/class-toc.php:255
 msgid "Table of Contents"
@@ -1752,7 +1752,7 @@ msgid "Product archive layout"
 msgstr ""
 
 #: includes/admin/class-settings.php:905
-msgid "Choose how products are displayed on the main Knowledge Base archive when Multi-Product Mode is enabled. “Sections list” shows each product with its sections listed below. The “Product cards grid” displays products as a grid of cards, allowing visitors to click through to a product page."
+msgid "Choose how products are displayed on the main Knowledge Base archive when Multi-Product Mode is enabled. “Sections list” shows each product with its sections listed below. “Product cards grid” links to product pages, and “Product grid with articles” displays articles and sections inside each product card."
 msgstr ""
 
 #: includes/admin/class-settings.php:908
@@ -1763,619 +1763,623 @@ msgstr ""
 msgid "Product cards grid"
 msgstr ""
 
-#: includes/admin/class-settings.php:915
-msgid "Show featured image on archive pages"
+#: includes/admin/class-settings.php:910
+msgid "Product grid with articles"
 msgstr ""
 
 #: includes/admin/class-settings.php:916
+msgid "Show featured image on archive pages"
+msgstr ""
+
+#: includes/admin/class-settings.php:917
 msgid "Display the term featured image in the header of product and section archive pages."
 msgstr ""
 
-#: includes/admin/class-settings.php:923
+#: includes/admin/class-settings.php:924
 msgid "Include inbuilt styles"
 msgstr ""
 
-#: includes/admin/class-settings.php:924
+#: includes/admin/class-settings.php:925
 msgid "Uncheck this to disable this plugin from adding the inbuilt styles. You will need to add your own CSS styles if you disable this option"
 msgstr ""
 
-#: includes/admin/class-settings.php:930
+#: includes/admin/class-settings.php:931
 msgid "Knowledge Base Style"
 msgstr ""
 
-#: includes/admin/class-settings.php:931
+#: includes/admin/class-settings.php:932
 msgid "Select a visual style for your knowledge base display. Premium styles are available in the Pro version."
 msgstr ""
 
-#: includes/admin/class-settings.php:938
+#: includes/admin/class-settings.php:939
 msgid "Documentation layout"
 msgstr ""
 
-#: includes/admin/class-settings.php:939
+#: includes/admin/class-settings.php:940
 msgid "Display the entire knowledge base as a three-column documentation site: a categorized navigation sidebar, the article content, and an \"On this page\" outline. Works alongside your chosen style."
 msgstr ""
 
-#: includes/admin/class-settings.php:946
+#: includes/admin/class-settings.php:947
 msgid "Number of columns"
 msgstr ""
 
-#: includes/admin/class-settings.php:947
+#: includes/admin/class-settings.php:948
 msgid "Set the number of columns to display the knowledge base archives. This will be overridden on smaller screens to optimize display."
 msgstr ""
 
-#: includes/admin/class-settings.php:956
+#: includes/admin/class-settings.php:957
 msgid "Custom CSS"
 msgstr ""
 
-#: includes/admin/class-settings.php:957
+#: includes/admin/class-settings.php:958
 msgid "Enter any custom valid CSS without any wrapping &lt;style&gt; tags"
 msgstr ""
 
-#: includes/admin/class-settings.php:1001
-#: includes/admin/class-settings.php:1573
+#: includes/admin/class-settings.php:1002
+#: includes/admin/class-settings.php:1574
 msgid "GitHub Integration"
 msgstr ""
 
 #. translators: %s: Webhook URL.
-#: includes/admin/class-settings.php:1004
+#: includes/admin/class-settings.php:1005
 #, php-format
 msgid "Configure GitHub webhooks to automatically sync markdown docs to your knowledge base. Your webhook endpoint: %s"
 msgstr ""
 
-#: includes/admin/class-settings.php:1012
+#: includes/admin/class-settings.php:1013
 msgid "Webhook Secret"
 msgstr ""
 
 #. translators: %1$s: opening link tag, %2$s: closing link tag.
-#: includes/admin/class-settings.php:1015
+#: includes/admin/class-settings.php:1016
 #, php-format
 msgid "An arbitrary secret string you choose and enter in both this field and the \"Secret\" field when %1$sadding a webhook on GitHub%2$s. GitHub signs every payload with this secret via HMAC-SHA256; the plugin rejects any request whose signature does not match."
 msgstr ""
 
-#: includes/admin/class-settings.php:1026
+#: includes/admin/class-settings.php:1027
 msgid "GitHub Personal Access Token"
 msgstr ""
 
 #. translators: %1$s: opening strong tag, %2$s: closing strong tag, %3$s: opening link tag, %4$s: closing link tag.
-#: includes/admin/class-settings.php:1029
+#: includes/admin/class-settings.php:1030
 #, php-format
 msgid "Used to read files from GitHub. On the %3$sNew fine-grained token%4$s page: set %1$sResource owner%2$s to the account or org that owns your repositories, then under %1$sRepository permissions%2$s set %1$sContents%2$s to %1$sRead-only%2$s for imports, or %1$sRead and write%2$s if push-back is enabled. For organisation repositories, the org must also allow fine-grained tokens under Organisation Settings → Personal access tokens. Can be overridden per repository mapping below."
 msgstr ""
 
-#: includes/admin/class-settings.php:1042
+#: includes/admin/class-settings.php:1043
 msgid "Import external media"
 msgstr ""
 
-#: includes/admin/class-settings.php:1043
+#: includes/admin/class-settings.php:1044
 msgid "Download external images found in imported Markdown files into the WordPress Media Library and rewrite the URLs to point locally. Already-sideloaded images are reused automatically on re-import."
 msgstr ""
 
-#: includes/admin/class-settings.php:1050
+#: includes/admin/class-settings.php:1051
 msgid "Auto-push on save"
 msgstr ""
 
-#: includes/admin/class-settings.php:1051
+#: includes/admin/class-settings.php:1052
 msgid "Automatically push a linked article to GitHub whenever it is saved. Skipped during autosaves, revisions, and webhook-triggered imports to prevent loops."
 msgstr ""
 
-#: includes/admin/class-settings.php:1058
+#: includes/admin/class-settings.php:1059
 msgid "Repository Mappings"
 msgstr ""
 
-#: includes/admin/class-settings.php:1059
+#: includes/admin/class-settings.php:1060
 msgid "Map GitHub repository folders to Knowledge Base products."
 msgstr ""
 
-#: includes/admin/class-settings.php:1062
-#: includes/admin/class-settings.php:1086
+#: includes/admin/class-settings.php:1063
+#: includes/admin/class-settings.php:1087
 msgid "Repository"
 msgstr ""
 
-#: includes/admin/class-settings.php:1063
+#: includes/admin/class-settings.php:1064
 msgid "Add Repository"
 msgstr ""
 
-#: includes/admin/class-settings.php:1071
+#: includes/admin/class-settings.php:1072
 msgid "The Knowledge Base product to associate articles with."
 msgstr ""
 
-#: includes/admin/class-settings.php:1076
+#: includes/admin/class-settings.php:1077
 msgid "-- Select --"
 msgstr ""
 
-#: includes/admin/class-settings.php:1079
+#: includes/admin/class-settings.php:1080
 msgid "Personal Access Token"
 msgstr ""
 
-#: includes/admin/class-settings.php:1080
+#: includes/admin/class-settings.php:1081
 msgid "Overrides the global Personal Access Token for this repository only. Useful when repositories belong to different owners or organisations. Leave empty to use the global token. Needs contents: read for import; contents: write is also required when push-back is enabled."
 msgstr ""
 
-#: includes/admin/class-settings.php:1087
+#: includes/admin/class-settings.php:1088
 msgid "Begin typing to search repositories accessible with the configured Personal Access Token."
 msgstr ""
 
-#: includes/admin/class-settings.php:1097
+#: includes/admin/class-settings.php:1098
 msgid "Folder Path"
 msgstr ""
 
-#: includes/admin/class-settings.php:1098
+#: includes/admin/class-settings.php:1099
 msgid "Directory within the repository, e.g. docs/. Leave blank to import all Markdown files from the repository root."
 msgstr ""
 
-#: includes/admin/class-settings.php:1105
+#: includes/admin/class-settings.php:1106
 msgid "Branch"
 msgstr ""
 
-#: includes/admin/class-settings.php:1106
+#: includes/admin/class-settings.php:1107
 msgid "Branch, tag, or SHA to import from. Leave blank to use the repository default branch."
 msgstr ""
 
-#: includes/admin/class-settings.php:1113
+#: includes/admin/class-settings.php:1114
 msgid "Article Status"
 msgstr ""
 
-#: includes/admin/class-settings.php:1114
+#: includes/admin/class-settings.php:1115
 msgid "Force all imported articles to this status, overriding any status set in frontmatter. Leave on \"Use frontmatter\" to let each article control its own status."
 msgstr ""
 
-#: includes/admin/class-settings.php:1119
+#: includes/admin/class-settings.php:1120
 msgid "Use frontmatter"
 msgstr ""
 
-#: includes/admin/class-settings.php:1120
+#: includes/admin/class-settings.php:1121
 msgid "Published"
 msgstr ""
 
-#: includes/admin/class-settings.php:1121
+#: includes/admin/class-settings.php:1122
 msgid "Draft"
 msgstr ""
 
-#: includes/admin/class-settings.php:1125
+#: includes/admin/class-settings.php:1126
 msgid "Slug Conflict Handling"
 msgstr ""
 
-#: includes/admin/class-settings.php:1126
+#: includes/admin/class-settings.php:1127
 msgid "What to do when a GitHub file's slug matches an article that was not imported from GitHub."
 msgstr ""
 
-#: includes/admin/class-settings.php:1131
+#: includes/admin/class-settings.php:1132
 msgid "Overwrite the existing article"
 msgstr ""
 
-#: includes/admin/class-settings.php:1132
+#: includes/admin/class-settings.php:1133
 msgid "Skip — leave the existing article unchanged"
 msgstr ""
 
-#: includes/admin/class-settings.php:1133
+#: includes/admin/class-settings.php:1134
 msgid "Create a new article with a suffixed slug"
 msgstr ""
 
-#: includes/admin/class-settings.php:1137
+#: includes/admin/class-settings.php:1138
 msgid "When a File is Deleted"
 msgstr ""
 
-#: includes/admin/class-settings.php:1138
+#: includes/admin/class-settings.php:1139
 msgid "What to do with the linked article when its source file is removed from the repository."
 msgstr ""
 
-#: includes/admin/class-settings.php:1143
+#: includes/admin/class-settings.php:1144
 msgid "Switch to draft"
 msgstr ""
 
-#: includes/admin/class-settings.php:1144
+#: includes/admin/class-settings.php:1145
 msgid "Delete permanently"
 msgstr ""
 
-#: includes/admin/class-settings.php:1148
+#: includes/admin/class-settings.php:1149
 msgid "Push-back"
 msgstr ""
 
-#: includes/admin/class-settings.php:1149
+#: includes/admin/class-settings.php:1150
 msgid "Push article changes back to GitHub when an article is saved or via the meta box button. Requires the PAT to have contents: write permission."
 msgstr ""
 
-#: includes/admin/class-settings.php:1155
+#: includes/admin/class-settings.php:1156
 msgid "Commit author name"
 msgstr ""
 
-#: includes/admin/class-settings.php:1156
+#: includes/admin/class-settings.php:1157
 msgid "Optional. Name to attribute the commit to. Leave blank to let GitHub use the PAT owner's profile name."
 msgstr ""
 
-#: includes/admin/class-settings.php:1163
+#: includes/admin/class-settings.php:1164
 msgid "Commit author email"
 msgstr ""
 
-#: includes/admin/class-settings.php:1164
+#: includes/admin/class-settings.php:1165
 msgid "Optional. Email to attribute the commit to. Leave blank to let GitHub use the PAT owner's public (or noreply) email."
 msgstr ""
 
-#: includes/admin/class-settings.php:1172
+#: includes/admin/class-settings.php:1173
 msgid "Enable or disable this mapping. When disabled, the mapping is completely ignored — no imports, no webhook processing, and no push-back."
 msgstr ""
 
-#: includes/admin/class-settings.php:1177
+#: includes/admin/class-settings.php:1178
 msgid "Enabled"
 msgstr ""
 
-#: includes/admin/class-settings.php:1178
-#: includes/admin/class-settings.php:1218
+#: includes/admin/class-settings.php:1179
+#: includes/admin/class-settings.php:1219
 msgid "Disabled"
 msgstr ""
 
-#: includes/admin/class-settings.php:1207
+#: includes/admin/class-settings.php:1208
 msgid "Article Rating"
 msgstr ""
 
-#: includes/admin/class-settings.php:1213
+#: includes/admin/class-settings.php:1214
 msgid "Enable Rating System"
 msgstr ""
 
-#: includes/admin/class-settings.php:1214
+#: includes/admin/class-settings.php:1215
 msgid "Allow visitors to rate the quality of knowledge base articles."
 msgstr ""
 
-#: includes/admin/class-settings.php:1219
+#: includes/admin/class-settings.php:1220
 msgid "Useful / Not Useful"
 msgstr ""
 
-#: includes/admin/class-settings.php:1220
+#: includes/admin/class-settings.php:1221
 msgid "1-5 Star Rating"
 msgstr ""
 
-#: includes/admin/class-settings.php:1226
+#: includes/admin/class-settings.php:1227
 msgid "Vote Tracking Method"
 msgstr ""
 
 #. translators: %1$s: Opening link tag, %2$s: Closing link tag.
-#: includes/admin/class-settings.php:1230
+#: includes/admin/class-settings.php:1231
 #, php-format
 msgid "Choose how to prevent duplicate votes only. Optional feedback after a low rating uses separate short-lived server checks—see the note below. Each method has different privacy implications. %1$sLearn more about tracking methods and GDPR compliance%2$s."
 msgstr ""
 
-#: includes/admin/class-settings.php:1237
+#: includes/admin/class-settings.php:1238
 msgid "No Tracking (allows multiple votes)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1238
+#: includes/admin/class-settings.php:1239
 msgid "Cookie Only (requires consent)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1239
+#: includes/admin/class-settings.php:1240
 msgid "IP Address Only (stores personal data)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1240
+#: includes/admin/class-settings.php:1241
 msgid "Cookie + IP Address (either blocks voting)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1241
+#: includes/admin/class-settings.php:1242
 msgid "Logged-in Users Only (best for authenticated sites)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1248
+#: includes/admin/class-settings.php:1249
 msgid "Vote tracking only controls whether someone can submit another vote (cookie, IP list, logged-in user ID, or none). It does not apply to the optional feedback step after a low rating."
 msgstr ""
 
-#: includes/admin/class-settings.php:1248
+#: includes/admin/class-settings.php:1249
 msgid "When a visitor rates an article as not useful (or 1–2 stars) and skips feedback on that first request, the plugin stores a short-lived, one-time server marker so only that visit can add feedback later. Logged-in visitors are keyed by user ID; guests use the same pseudonymised IP hash already used for rate limiting—not the long-term IP lists used when you choose IP vote tracking."
 msgstr ""
 
-#: includes/admin/class-settings.php:1248
+#: includes/admin/class-settings.php:1249
 msgid "Cookie-only tracking still does not store visitor IPs in the vote ledger. Saved feedback entries may still include a hashed IP for abuse review, as before."
 msgstr ""
 
-#: includes/admin/class-settings.php:1248
+#: includes/admin/class-settings.php:1249
 msgid "Developers can turn the server marker off with the wzkb_rating_feedback_eligibility filter (not recommended on public sites)."
 msgstr ""
 
-#: includes/admin/class-settings.php:1254
+#: includes/admin/class-settings.php:1255
 msgid "Show Rating Statistics"
 msgstr ""
 
-#: includes/admin/class-settings.php:1255
+#: includes/admin/class-settings.php:1256
 msgid "Display the average rating and vote count below the rating buttons."
 msgstr ""
 
-#: includes/admin/class-settings.php:1262
+#: includes/admin/class-settings.php:1263
 msgid "Help Widget"
 msgstr ""
 
-#: includes/admin/class-settings.php:1263
+#: includes/admin/class-settings.php:1264
 msgid "A floating help widget that provides self-service support with search, suggested articles, and contact form."
 msgstr ""
 
-#: includes/admin/class-settings.php:1268
+#: includes/admin/class-settings.php:1269
 msgid "Enable Help Widget"
 msgstr ""
 
-#: includes/admin/class-settings.php:1269
+#: includes/admin/class-settings.php:1270
 msgid "Display a floating help widget on your site for self-service support."
 msgstr ""
 
-#: includes/admin/class-settings.php:1276
+#: includes/admin/class-settings.php:1277
 msgid "Display Location"
 msgstr ""
 
-#: includes/admin/class-settings.php:1277
+#: includes/admin/class-settings.php:1278
 msgid "Choose where the help widget appears on your site."
 msgstr ""
 
-#: includes/admin/class-settings.php:1281
+#: includes/admin/class-settings.php:1282
 msgid "Knowledge Base Only"
 msgstr ""
 
-#: includes/admin/class-settings.php:1282
+#: includes/admin/class-settings.php:1283
 msgid "Entire Site"
 msgstr ""
 
-#: includes/admin/class-settings.php:1288
+#: includes/admin/class-settings.php:1289
 msgid "Button Position"
 msgstr ""
 
-#: includes/admin/class-settings.php:1289
+#: includes/admin/class-settings.php:1290
 msgid "Choose where the help widget button appears on the screen."
 msgstr ""
 
-#: includes/admin/class-settings.php:1293
+#: includes/admin/class-settings.php:1294
 msgid "Bottom Right"
 msgstr ""
 
-#: includes/admin/class-settings.php:1294
+#: includes/admin/class-settings.php:1295
 msgid "Bottom Left"
 msgstr ""
 
-#: includes/admin/class-settings.php:1300
+#: includes/admin/class-settings.php:1301
 msgid "Button Style"
 msgstr ""
 
-#: includes/admin/class-settings.php:1301
+#: includes/admin/class-settings.php:1302
 msgid "Choose how the help widget button is displayed."
 msgstr ""
 
-#: includes/admin/class-settings.php:1305
+#: includes/admin/class-settings.php:1306
 msgid "Icon Only"
 msgstr ""
 
-#: includes/admin/class-settings.php:1306
+#: includes/admin/class-settings.php:1307
 msgid "Text Only"
 msgstr ""
 
-#: includes/admin/class-settings.php:1307
+#: includes/admin/class-settings.php:1308
 msgid "Icon and Text"
 msgstr ""
 
-#: includes/admin/class-settings.php:1313
+#: includes/admin/class-settings.php:1314
 #: includes/blocks/build/search/index.js:1
 #: includes/blocks/src/search/edit.js:53
 msgid "Button Text"
 msgstr ""
 
-#: includes/admin/class-settings.php:1314
+#: includes/admin/class-settings.php:1315
 msgid "Text to display on the help widget button (when text style is selected)."
 msgstr ""
 
-#: includes/admin/class-settings.php:1322
+#: includes/admin/class-settings.php:1323
 msgid "Help Widget Color"
 msgstr ""
 
-#: includes/admin/class-settings.php:1323
+#: includes/admin/class-settings.php:1324
 msgid "Primary color for the help widget button and interface elements."
 msgstr ""
 
-#: includes/admin/class-settings.php:1331
+#: includes/admin/class-settings.php:1332
 msgid "Help Widget Hover Color"
 msgstr ""
 
-#: includes/admin/class-settings.php:1332
+#: includes/admin/class-settings.php:1333
 msgid "Hover color for buttons and interactive elements."
 msgstr ""
 
-#: includes/admin/class-settings.php:1340
+#: includes/admin/class-settings.php:1341
 msgid "Help Widget Text Color"
 msgstr ""
 
-#: includes/admin/class-settings.php:1341
+#: includes/admin/class-settings.php:1342
 msgid "Text color for the help widget button and interface elements."
 msgstr ""
 
-#: includes/admin/class-settings.php:1349
+#: includes/admin/class-settings.php:1350
 msgid "Help Widget Hover Text Color"
 msgstr ""
 
-#: includes/admin/class-settings.php:1350
+#: includes/admin/class-settings.php:1351
 msgid "Text color for the help widget button on hover."
 msgstr ""
 
-#: includes/admin/class-settings.php:1358
+#: includes/admin/class-settings.php:1359
 msgid "Panel Background Color"
 msgstr ""
 
-#: includes/admin/class-settings.php:1359
+#: includes/admin/class-settings.php:1360
 msgid "Background color for the help widget panel."
 msgstr ""
 
-#: includes/admin/class-settings.php:1367
+#: includes/admin/class-settings.php:1368
 msgid "Panel Text Color"
 msgstr ""
 
-#: includes/admin/class-settings.php:1368
+#: includes/admin/class-settings.php:1369
 msgid "Default text color within the help widget panel."
 msgstr ""
 
-#: includes/admin/class-settings.php:1376
+#: includes/admin/class-settings.php:1377
 msgid "Link Hover Background"
 msgstr ""
 
-#: includes/admin/class-settings.php:1377
+#: includes/admin/class-settings.php:1378
 msgid "Background color when hovering over help widget links and list items."
 msgstr ""
 
-#: includes/admin/class-settings.php:1385
+#: includes/admin/class-settings.php:1386
 msgid "Greeting Message"
 msgstr ""
 
-#: includes/admin/class-settings.php:1386
+#: includes/admin/class-settings.php:1387
 msgid "Welcome message shown when the help widget opens."
 msgstr ""
 
-#: includes/admin/class-settings.php:1394
+#: includes/admin/class-settings.php:1395
 msgid "Search Placeholder"
 msgstr ""
 
-#: includes/admin/class-settings.php:1395
+#: includes/admin/class-settings.php:1396
 msgid "Placeholder text for the search input field."
 msgstr ""
 
-#: includes/admin/class-settings.php:1403
+#: includes/admin/class-settings.php:1404
 msgid "Enable Contact Form"
 msgstr ""
 
 #. translators: 1: opening anchor tag, 2: closing anchor tag.
-#: includes/admin/class-settings.php:1406
+#: includes/admin/class-settings.php:1407
 #, php-format
 msgid "Allow visitors to send messages through the help widget. Anonymous visitors are rate-limited using a salted hash of their IP address, held only for the hour and never logged. %1$sSuggested privacy policy text%2$s."
 msgstr ""
 
-#: includes/admin/class-settings.php:1416
+#: includes/admin/class-settings.php:1417
 msgid "Contact Email"
 msgstr ""
 
-#: includes/admin/class-settings.php:1417
+#: includes/admin/class-settings.php:1418
 msgid "Email address where help widget contact form submissions will be sent."
 msgstr ""
 
-#: includes/admin/class-settings.php:1425
+#: includes/admin/class-settings.php:1426
 msgid "Show on Mobile"
 msgstr ""
 
-#: includes/admin/class-settings.php:1426
+#: includes/admin/class-settings.php:1427
 msgid "Display the help widget on mobile devices."
 msgstr ""
 
-#: includes/admin/class-settings.php:1433
+#: includes/admin/class-settings.php:1434
 msgid "Enable button pulse"
 msgstr ""
 
-#: includes/admin/class-settings.php:1434
+#: includes/admin/class-settings.php:1435
 msgid "Enable a subtle pulsing animation on the help widget button to draw attention. Disable to keep the button static."
 msgstr ""
 
-#: includes/admin/class-settings.php:1463
+#: includes/admin/class-settings.php:1464
 msgid "Classic"
 msgstr ""
 
-#: includes/admin/class-settings.php:1464
+#: includes/admin/class-settings.php:1465
 msgid "Vibrant"
 msgstr ""
 
-#: includes/admin/class-settings.php:1510
+#: includes/admin/class-settings.php:1511
 #: includes/admin/sidebar.php:34
 msgid "Support"
 msgstr ""
 
-#: includes/admin/class-settings.php:1511
+#: includes/admin/class-settings.php:1512
 msgid "Donate"
 msgstr ""
 
-#: includes/admin/class-settings.php:1512
+#: includes/admin/class-settings.php:1513
 msgid "Contribute"
 msgstr ""
 
 #. translators: 1: Plugin support site link.
-#: includes/admin/class-settings.php:1528
+#: includes/admin/class-settings.php:1529
 #, php-format
 msgid "For more information or how to get support visit the <a href=\"%s\">support site</a>."
 msgstr ""
 
 #. translators: 1: WordPress.org support forums link.
-#: includes/admin/class-settings.php:1530
+#: includes/admin/class-settings.php:1531
 #, php-format
 msgid "Please report bugs, contribute or request features on <a href=\"%s\">GitHub</a>."
 msgstr ""
 
 #. translators: 1: Github issues link, 2: Github plugin page link.
-#: includes/admin/class-settings.php:1533
+#: includes/admin/class-settings.php:1534
 #, php-format
 msgid "<a href=\"%1$s\">Post an issue</a> on <a href=\"%2$s\">GitHub</a> (bug reports only)."
 msgstr ""
 
-#: includes/admin/class-settings.php:1559
+#: includes/admin/class-settings.php:1560
 msgid "Configure every part of your docs experience from this screen. Use the sections on the left to move between General, Output, Styles, and Pro options."
 msgstr ""
 
-#: includes/admin/class-settings.php:1560
+#: includes/admin/class-settings.php:1561
 msgid "<strong>General</strong> covers Multi-Product Mode, URL slugs, caching, uninstall cleanup, and feed behaviour so links stay consistent and data is removed safely when required."
 msgstr ""
 
-#: includes/admin/class-settings.php:1561
+#: includes/admin/class-settings.php:1562
 msgid "<strong>Output</strong> controls how archives render—titles, hierarchy depth, article counts, excerpts, limits per section, sidebars, and related articles."
 msgstr ""
 
-#: includes/admin/class-settings.php:1562
+#: includes/admin/class-settings.php:1563
 msgid "<strong>Styles</strong> lets you switch layouts, set columns, and add custom CSS. Disable inbuilt styles if your theme already provides the styling you need."
 msgstr ""
 
-#: includes/admin/class-settings.php:1563
+#: includes/admin/class-settings.php:1564
 msgid "<strong>Pro features</strong> unlock article ratings, the floating help widget, and advanced layouts."
 msgstr ""
 
 #. translators: 1: Opening link tag, 2: Closing link tag.
-#: includes/admin/class-settings.php:1566
+#: includes/admin/class-settings.php:1567
 #, php-format
 msgid "%1$sRead the full settings guide%2$s"
 msgstr ""
 
-#: includes/admin/class-settings.php:1575
+#: includes/admin/class-settings.php:1576
 msgid "Automatically sync Markdown files from a GitHub repository into your Knowledge Base. Push events trigger the webhook and import or update articles in real time."
 msgstr ""
 
-#: includes/admin/class-settings.php:1576
+#: includes/admin/class-settings.php:1577
 msgid "<strong>Webhook Secret</strong> — a shared secret between GitHub and this site. Set the same value in your GitHub repository webhook settings under \"Secret\". All incoming payloads are verified via HMAC-SHA256."
 msgstr ""
 
-#: includes/admin/class-settings.php:1577
+#: includes/admin/class-settings.php:1578
 msgid "<strong>Personal Access Token</strong> — required for private repositories. Create a fine-grained PAT on GitHub with <em>Contents: Read-only</em> permission (add <em>Metadata: Read-only</em> for private repos). Leave empty for public repos."
 msgstr ""
 
-#: includes/admin/class-settings.php:1578
+#: includes/admin/class-settings.php:1579
 msgid "<strong>Repository Mappings</strong> — each row maps a GitHub repository (or a subfolder within one) to a Knowledge Base product. Required fields are marked with an asterisk (*). The folder path is relative to the repo root, e.g. <code>docs/</code>. Leave the branch field empty to use the repository's default branch."
 msgstr ""
 
-#: includes/admin/class-settings.php:1579
+#: includes/admin/class-settings.php:1580
 msgid "Your webhook endpoint URL is shown in the GitHub section header. Enter this URL in your GitHub repository under Settings → Webhooks, set the content type to <code>application/json</code>, and choose the <em>Push</em> event."
 msgstr ""
 
 #. translators: 1: Opening link tag, 2: Closing link tag.
-#: includes/admin/class-settings.php:1582
+#: includes/admin/class-settings.php:1583
 #, php-format
 msgid "%1$sRead the GitHub integration guide%2$s"
 msgstr ""
 
 #. translators: 1: Opening achor tag with Plugin page link, 2: Closing anchor tag, 3: Opening anchor tag with review link.
-#: includes/admin/class-settings.php:1635
+#: includes/admin/class-settings.php:1636
 #, php-format
 msgid "Thank you for using %1$sWebberZone Knowledge_Base%2$s! Please %3$srate us%2$s on %3$sWordPress.org%2$s"
 msgstr ""
 
-#: includes/admin/class-settings.php:1710
-#: includes/admin/class-settings.php:1718
+#: includes/admin/class-settings.php:1711
+#: includes/admin/class-settings.php:1719
 msgid "Verify Token"
 msgstr ""
 
-#: includes/admin/class-settings.php:1712
-#: includes/admin/class-settings.php:1720
+#: includes/admin/class-settings.php:1713
+#: includes/admin/class-settings.php:1721
 msgid "Refresh Repository List"
 msgstr ""
 
-#: includes/admin/class-settings.php:1855
+#: includes/admin/class-settings.php:1856
 msgid "No GitHub Personal Access Token configured. Add a token to this row or the global setting."
 msgstr ""
 
-#: includes/admin/class-settings.php:1961
-#: includes/admin/class-settings.php:1971
+#: includes/admin/class-settings.php:1962
 #: includes/admin/class-settings.php:1972
+#: includes/admin/class-settings.php:1973
 msgid "Start Settings Wizard"
 msgstr ""
 
@@ -2715,7 +2719,7 @@ msgstr ""
 
 #: includes/blocks/class-blocks.php:627
 #: includes/frontend/class-related.php:255
-#: includes/frontend/class-shortcodes.php:216
+#: includes/frontend/class-shortcodes.php:219
 msgid "Related Articles"
 msgstr ""
 
@@ -3044,21 +3048,29 @@ msgstr ""
 msgid "Invalid product ID."
 msgstr ""
 
-#: includes/frontend/class-display.php:287
+#: includes/frontend/class-display.php:295
 msgid "No sections found for this product."
 msgstr ""
 
 #. translators: %s: Term ID
-#: includes/frontend/class-display.php:475
+#: includes/frontend/class-display.php:491
 #, php-format
 msgid "%s is not a valid section ID"
 msgstr ""
 
-#: includes/frontend/class-display.php:732
+#: includes/frontend/class-display.php:748
 msgid "Read more articles in "
 msgstr ""
 
+#. translators: %s: Number of articles in a product.
 #: includes/frontend/class-display.php:1094
+#, php-format
+msgid "%s article"
+msgid_plural "%s articles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/frontend/class-display.php:1196
 msgid "View articles"
 msgstr ""
 
