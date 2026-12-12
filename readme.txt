@@ -183,6 +183,18 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 3.3.6 =
+
+**Added**
+
+* Product grid with articles for displaying products side by side with article counts, articles, and sections.
+
+**Fixed**
+
+* Direct product articles now use the full archive width when the product has no sections.
+* Product and section article counts now align in the product grid.
+* Switching between Settings tabs no longer leaves the page scrolled down.
+
 = 3.3.5 =
 
 Release date: 10 December 2026
