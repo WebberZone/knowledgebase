@@ -208,23 +208,24 @@ class Styles_Handler {
 .wzkb .wzkb-product-article-card .wzkb-product-title {
 	font-size: 1.35rem;
 	margin: 0 0 0.75rem;
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
 	align-items: center;
-	gap: 0.375rem 0.75rem;
+	gap: 0.75rem;
 }
-.wzkb .wzkb-product-count {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-inline-size: 1.8em;
-	padding: 0.2em 0.55em;
-	border-radius: 999px;
-	background: #edf2f6;
-	color: #22374b;
-	font-size: 0.72em;
-	line-height: 1.25;
-	font-variant-numeric: tabular-nums;
+.wzkb .wzkb-product-article-card .wzkb-product-count {
+	grid-column: 2;
+	grid-row: 1;
+	justify-self: end;
+	align-self: center;
+	margin: 0;
+}
+@media (max-width: 782px) {
+	.wzkb .wzkb-product-article-card .wzkb-product-count {
+		font-size: 12px;
+		padding: 4px 10px;
+		min-width: 28px;
+	}
 }
 .wzkb .wzkb-product-article-card .wzkb-product-description {
 	font-size: 1rem;

@@ -1085,14 +1085,14 @@ class Display {
 			if ( ! empty( $args['clickable_section'] ) && ! is_wp_error( $link ) ) {
 				$output .= '<a href="' . esc_url( $link ) . '">' . $title . '</a>';
 			} else {
-				$output .= $title;
+				$output .= '<span>' . $title . '</span>';
 			}
 			if ( ! empty( $args['show_article_count'] ) ) {
 				$count  = self::count_product_articles( $product->term_id, $sections['section_ids'] );
 				$number = number_format_i18n( $count );
 				/* translators: %s: Number of articles in a product. */
 				$label   = sprintf( _n( '%s article', '%s articles', $count, 'knowledgebase' ), $number );
-				$output .= '<span class="wzkb-product-count"><span aria-hidden="true">' . esc_html( $number ) . '</span><span class="screen-reader-text">' . esc_html( $label ) . '</span></span>';
+				$output .= '<span class="wzkb-section-count wzkb-product-count"><span aria-hidden="true">' . esc_html( $number ) . '</span><span class="screen-reader-text">' . esc_html( $label ) . '</span></span>';
 			}
 			$output .= '</h2>';
 
