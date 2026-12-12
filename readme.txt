@@ -185,6 +185,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 3.3.6 =
 
+**Added**
+
+* Product grid with articles for displaying products side by side with article counts, articles, and sections.
+
 **Fixed**
 
 * Direct product articles now use the full archive width when the product has no sections.
