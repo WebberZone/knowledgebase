@@ -902,11 +902,12 @@ class Settings {
 			'product_archive_layout' => array(
 				'id'      => 'product_archive_layout',
 				'name'    => esc_html__( 'Product archive layout', 'knowledgebase' ),
-				'desc'    => esc_html__( 'Choose how products are displayed on the main Knowledge Base archive when Multi-Product Mode is enabled. “Sections list” shows each product with its sections listed below. The “Product cards grid” displays products as a grid of cards, allowing visitors to click through to a product page.', 'knowledgebase' ),
+				'desc'    => esc_html__( 'Choose how products are displayed on the main Knowledge Base archive when Multi-Product Mode is enabled. “Sections list” shows each product with its sections listed below. “Product cards grid” links to product pages, and “Product grid with articles” displays articles and sections inside each product card.', 'knowledgebase' ),
 				'type'    => 'select',
 				'options' => array(
-					'sections' => esc_html__( 'Sections list (current behavior)', 'knowledgebase' ),
-					'grid'     => esc_html__( 'Product cards grid', 'knowledgebase' ),
+					'sections'      => esc_html__( 'Sections list (current behavior)', 'knowledgebase' ),
+					'grid'          => esc_html__( 'Product cards grid', 'knowledgebase' ),
+					'grid_articles' => esc_html__( 'Product grid with articles', 'knowledgebase' ),
 				),
 				'default' => $defaults['product_archive_layout'],
 			),

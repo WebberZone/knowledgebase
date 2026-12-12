@@ -117,7 +117,7 @@ class Display {
 		$args['limit']   = isset( $args['limit'] ) ? \intval( $args['limit'] ) : self::get_cached_option( 'limit' );
 		$args['columns'] = isset( $args['columns'] ) ? \absint( $args['columns'] ) : self::get_cached_option( 'columns' );
 
-		$args['product_archive_layout'] = in_array( $args['product_archive_layout'], array( 'sections', 'grid' ), true ) ? $args['product_archive_layout'] : 'sections';
+		$args['product_archive_layout'] = in_array( $args['product_archive_layout'], array( 'sections', 'grid', 'grid_articles' ), true ) ? $args['product_archive_layout'] : 'sections';
 
 		// Set default classes.
 		$div_classes = self::build_wrapper_classes( $args );
@@ -277,8 +277,19 @@ class Display {
 			return '<p>' . esc_html__( 'Invalid product ID.', 'knowledgebase' ) . '</p>';
 		}
 
-		$result   = self::render_product_sections_only( $product_id, $args );
-		$articles = self::render_direct_product_articles( $product, $product_id, $args, $result['section_ids'], '' === $result['output'] );
+		return self::render_product_content( $product, $args, self::render_product_sections_only( $product_id, $args ) );
+	}
+
+	/**
+	 * Render a product's direct articles alongside its prepared sections.
+	 *
+	 * @param \WP_Term $product Product term.
+	 * @param array    $args    Display arguments.
+	 * @param array    $result  Rendered sections and their term IDs.
+	 * @return string
+	 */
+	private static function render_product_content( \WP_Term $product, array $args, array $result ): string {
+		$articles = self::render_direct_product_articles( $product, $product->term_id, $args, $result['section_ids'], '' === $result['output'] );
 
 		if ( '' === $result['output'] && '' === $articles ) {
 			return '<p>' . esc_html__( 'No sections found for this product.', 'knowledgebase' ) . '</p>';
@@ -1020,6 +1031,8 @@ class Display {
 
 		if ( 'grid' === $args['product_archive_layout'] ) {
 			$output .= self::render_product_archive_grid( $products );
+		} elseif ( 'grid_articles' === $args['product_archive_layout'] ) {
+			$output .= self::render_product_article_grid( $products, $args );
 		} else {
 			foreach ( $products as $product_term ) {
 				$output .= '<div class="wzkb-product wzkb-product-' . esc_attr( $product_term->term_id ) . '">';
@@ -1049,6 +1062,90 @@ class Display {
 		}
 
 		return $output;
+	}
+
+	/**
+	 * Render products with their articles and sections inside each grid item.
+	 *
+	 * @param \WP_Term[] $products Product terms.
+	 * @param array      $args     Display arguments.
+	 * @return string
+	 */
+	private static function render_product_article_grid( $products, $args ): string {
+		$args['columns'] = 1;
+		$output          = '<div class="wzkb-product-article-grid">';
+
+		foreach ( $products as $product ) {
+			$link     = get_term_link( $product );
+			$title    = esc_html( $product->name );
+			$sections = self::render_product_sections_only( $product->term_id, $args );
+			$output  .= '<article class="wzkb-product-article-card">';
+			$output  .= '<h2 class="wzkb-product-title">';
+
+			if ( ! empty( $args['clickable_section'] ) && ! is_wp_error( $link ) ) {
+				$output .= '<a href="' . esc_url( $link ) . '">' . $title . '</a>';
+			} else {
+				$output .= $title;
+			}
+			if ( ! empty( $args['show_article_count'] ) ) {
+				$count  = self::count_product_articles( $product->term_id, $sections['section_ids'] );
+				$number = number_format_i18n( $count );
+				/* translators: %s: Number of articles in a product. */
+				$label   = sprintf( _n( '%s article', '%s articles', $count, 'knowledgebase' ), $number );
+				$output .= '<span class="wzkb-product-count"><span aria-hidden="true">' . esc_html( $number ) . '</span><span class="screen-reader-text">' . esc_html( $label ) . '</span></span>';
+			}
+			$output .= '</h2>';
+
+			if ( $product->description ) {
+				$output .= '<p class="wzkb-product-description">' . esc_html( $product->description ) . '</p>';
+			}
+
+			$output .= self::render_product_content( $product, $args, $sections );
+			$output .= '</article>';
+		}
+
+		return $output . '</div>';
+	}
+
+	/**
+	 * Count published articles assigned to the product or one of its sections.
+	 *
+	 * @param int   $product_id  Product term ID.
+	 * @param int[] $section_ids Section and descendant term IDs.
+	 * @return int
+	 */
+	private static function count_product_articles( int $product_id, array $section_ids ): int {
+		$tax_query = array(
+			'relation' => 'OR',
+			array(
+				'taxonomy' => 'wzkb_product',
+				'field'    => 'term_id',
+				'terms'    => $product_id,
+			),
+		);
+
+		if ( $section_ids ) {
+			$tax_query[] = array(
+				'taxonomy'         => 'wzkb_category',
+				'field'            => 'term_id',
+				'terms'            => $section_ids,
+				'include_children' => false,
+			);
+		}
+
+		$query = new \WP_Query(
+			array(
+				'post_type'           => 'wz_knowledgebase',
+				'post_status'         => 'publish',
+				'posts_per_page'      => 1,
+				'fields'              => 'ids',
+				'orderby'             => 'none',
+				'ignore_sticky_posts' => true,
+				'tax_query'           => $tax_query, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+			)
+		);
+
+		return (int) $query->found_posts;
 	}
 
 	/**

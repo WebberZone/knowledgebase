@@ -21,6 +21,13 @@ if ( ! defined( 'WPINC' ) ) {
 class Styles_Handler {
 
 	/**
+	 * Handles that already have the product grid inline CSS in this request.
+	 *
+	 * @var array<string, bool>
+	 */
+	private static array $article_grid_styles_added = array();
+
+	/**
 	 * Constructor class.
 	 *
 	 * @since 2.3.0
@@ -50,8 +57,11 @@ class Styles_Handler {
 
 		// Check if styles should be enqueued.
 		if ( is_singular() ) {
-			$id = get_the_ID();
-			if ( has_block( 'knowledgebase/knowledgebase', $id ) && wzkb_get_option( 'include_styles' ) ) {
+			$id                 = get_the_ID();
+			$has_kb_block       = has_block( 'knowledgebase/knowledgebase', $id );
+			$has_grid_shortcode = 'grid_articles' === wzkb_get_option( 'product_archive_layout', 'sections' )
+				&& has_shortcode( (string) get_post_field( 'post_content', $id ), 'knowledgebase' );
+			if ( ( $has_kb_block || $has_grid_shortcode ) && wzkb_get_option( 'include_styles' ) ) {
 				$should_enqueue = true;
 			}
 		}
@@ -74,7 +84,7 @@ class Styles_Handler {
 
 			// Add body class for selected style.
 			add_filter( 'body_class', array( $this, 'add_style_body_class' ) );
-			$this->add_common_inline_styles( 'wz-knowledgebase-styles' );
+			self::add_common_inline_styles( 'wz-knowledgebase-styles' );
 
 			// Add custom styles for taxonomy archives.
 			if ( is_tax( 'wzkb_category' ) ) {
@@ -105,7 +115,7 @@ class Styles_Handler {
 			$deps,
 			WZKB_VERSION
 		);
-		$this->add_common_inline_styles( 'wz-knowledgebase-styles' );
+		self::add_common_inline_styles( 'wz-knowledgebase-styles' );
 	}
 
 	/**
@@ -145,7 +155,11 @@ class Styles_Handler {
 	 *
 	 * @param string $handle Style handle.
 	 */
-	private function add_common_inline_styles( $handle ) {
+	public static function add_common_inline_styles( $handle ) {
+		$is_article_grid = 'grid_articles' === wzkb_get_option( 'product_archive_layout', 'sections' );
+		if ( $is_article_grid && isset( self::$article_grid_styles_added[ $handle ] ) ) {
+			return;
+		}
 		$custom_css = wzkb_get_option( 'custom_css' );
 		if ( ! empty( $custom_css ) ) {
 			wp_add_inline_style( $handle, esc_html( $custom_css ) );
@@ -174,6 +188,55 @@ class Styles_Handler {
 			$columns
 		);
 		wp_add_inline_style( $handle, $columns_css );
+
+		if ( $is_article_grid ) {
+			$article_grid_css = <<<'CSS'
+.wzkb .wzkb-product-article-grid {
+	display: grid;
+	grid-template-columns: repeat(var(--wzkb-columns, 2), minmax(0, 1fr));
+	grid-column: 1 / -1;
+	gap: 1rem;
+	align-items: start;
+}
+.wzkb .wzkb-product-article-card {
+	min-width: 0;
+	border: 1px solid var(--wzkb-border-light, #ddd);
+	border-radius: 0.75rem;
+	padding: 1.25rem;
+	overflow-wrap: anywhere;
+}
+.wzkb .wzkb-product-article-card .wzkb-product-title {
+	font-size: 1.35rem;
+	margin: 0 0 0.75rem;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.375rem 0.75rem;
+}
+.wzkb .wzkb-product-count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-inline-size: 1.8em;
+	padding: 0.2em 0.55em;
+	border-radius: 999px;
+	background: #edf2f6;
+	color: #22374b;
+	font-size: 0.72em;
+	line-height: 1.25;
+	font-variant-numeric: tabular-nums;
+}
+.wzkb .wzkb-product-article-card .wzkb-product-description {
+	font-size: 1rem;
+}
+.wzkb .wzkb-product-article-card .section.group {
+	grid-template-columns: minmax(0, 1fr);
+}
+CSS;
+			if ( wp_add_inline_style( $handle, $article_grid_css ) ) {
+				self::$article_grid_styles_added[ $handle ] = true;
+			}
+		}
 	}
 
 	/**
