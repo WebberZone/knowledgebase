@@ -157,7 +157,7 @@ Each mapping configures one import/export source. Click **Add Repository** in th
 | **Folder Path** | Subdirectory to restrict imports to, e.g. `docs/`. Leave blank to import the entire repo. The folder is scanned **recursively**, so all `.md` files in its subfolders are included too. |
 | **Branch** | Branch, tag, or SHA to import from. Leave blank to use the repository default branch (wizard) or accept pushes to any branch (webhook). |
 | **Article Status** | Force all imported articles to this status, overriding any `status` set in frontmatter. Leave on **Use frontmatter** to let each article control its own status. |
-| **Slug Conflict Handling** | What to do when a GitHub file's slug matches an article that was not imported from GitHub: **Overwrite the existing article**, **Skip — leave the existing article unchanged**, or **Create a new article with a suffixed slug**. |
+| **Slug Conflict Handling** | What to do when a GitHub file's slug matches an article that was not imported from GitHub: **Overwrite the existing article**, **Skip** to leave the existing article unchanged, or **Create a new article with a suffixed slug**. |
 | **When a File is Deleted** | What to do with the linked article when its source file is removed from the repository: **Switch to draft** or **Delete permanently**. |
 | **Push-back** | Enable pushing article changes back to GitHub (auto-push and the export wizard). Requires the PAT to have **contents: write**. |
 | **Commit author name / email** | Optional. Attribute push commits to this identity. Leave blank to use the PAT owner's profile. |

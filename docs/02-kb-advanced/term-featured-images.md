@@ -11,7 +11,7 @@ toc: true
 
 [toc]
 
-[Knowledge Base Pro](https://webberzone.com/plugins/knowledgebase/) lets you assign a featured image to any Knowledge Base product, section, or tag. Once set, the image appears in the product grid cards and in the header of archive pages.
+[Knowledge Base Pro](https://webberzone.com/plugins/knowledgebase/) lets you assign a featured image to any Knowledge Base product, section, or tag. Product images appear in the **Product cards grid** layout and in product archive headers. Section images appear in section archive headers.
 
 ## Setting a featured image on a term *(Pro only)*
 
@@ -27,9 +27,9 @@ The same **Featured Image** field is also available when creating a new term: fi
 
 ## Where the image appears
 
-### Product grid cards
+### Product cards grid
 
-When a product has a featured image, it is displayed inside its card in the product grid, above the product title. The image is sized to fill the card width with a 16:9 aspect ratio. This works automatically; no setting needs to be changed.
+When a product has a featured image, it appears above the product title in the **Product cards grid** layout. The image fills the card width with a 16:9 aspect ratio. The **Product grid with articles** layout does not display product term images inside its cards.
 
 ### Product and section archive page headers
 

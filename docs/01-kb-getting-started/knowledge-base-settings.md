@@ -236,7 +236,9 @@ Side of the viewport where the floating TOC panel is anchored.
 
 ### Product archive layout
 
-Choose how products are displayed on the main Knowledge Base archive when Multi-Product Mode is enabled. “Sections list” shows each product with its sections listed below. The “Product cards grid” displays products as a grid of cards, allowing visitors to click through to a product page.
+Choose how products appear on the main Knowledge Base archive when Multi-Product Mode is enabled. **Sections list** shows each product with its sections. **Product cards grid** displays products as cards that link to their product pages. **Product grid with articles** displays each product in a card with its articles and sections inside. When article counts are enabled, each card also shows the product's article count.
+
+The **Number of columns** setting controls the number of product cards per row in the **Product grid with articles** layout. The layout adapts to smaller screens. The article lists inside each product card use one column.
 
 ### Show featured image on archive pages *(Pro only)*
 
@@ -280,7 +282,7 @@ Set the number of columns to display the knowledge base archives. *This will be 
 
 **Default:** `2`
 
-**Range:** 1-5
+**Range:** 1 to 5
 
 ### Custom CSS
 

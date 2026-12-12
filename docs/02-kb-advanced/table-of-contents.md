@@ -65,6 +65,12 @@ Example:
 
 You can also insert a TOC using the `[[toc]]` marker in Markdown when importing articles from GitHub: see [Syncing Docs with GitHub](https://webberzone.com/support/knowledgebase/syncing-docs-with-github/).
 
+## Using the TOC block outside Knowledge Base articles *(Pro only)*
+
+The **Knowledge Base TOC** block can also display a TOC on a post, page, or viewable custom post type. Place the block in the main content of a singular page. The block uses that post's headings and adds anchor IDs to them. It only displays on the front end when the content has at least the configured minimum number of headings.
+
+When the block renders on a post outside the Knowledge Base, the plugin loads its styles if **Include inbuilt styles** is enabled. Automatic TOC generation and the floating TOC remain specific to Knowledge Base articles.
+
 For a live insertion marker in your Markdown source, use one opening bracket, `toc`, and one closing bracket on its own line. The escaped form shown in documentation uses two pairs of brackets and does not insert a TOC.
 
 From 3.1.5, the importer accepts both `heading_depth` / `min_headings` and `headingdepth` / `minheadings` on live markers. Prefer the underscored spellings. If both forms are present, the compact spelling takes precedence.
