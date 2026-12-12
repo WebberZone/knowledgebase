@@ -188,6 +188,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 **Fixed**
 
 * Direct product articles now use the full archive width when the product has no sections.
+* Switching between Settings tabs could leave the page scrolled down.
 
 = 3.3.5 =
 
