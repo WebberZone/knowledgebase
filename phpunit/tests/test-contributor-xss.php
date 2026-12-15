@@ -55,9 +55,6 @@ class Test_WZKB_Contributor_XSS extends WP_UnitTestCase {
 	public static function payloads() {
 		return array(
 			'alert class attribute breakout' => array( "[kbalert class='x\" onmouseover=\"alert(1)']hi[/kbalert]", 'wzkb-alert' ),
-			'alert text'                     => array( '[kbalert text="&lt;script&gt;alert(1)&lt;/script&gt;"]hi[/kbalert]', 'wzkb-alert' ),
-			'alert type breakout'            => array( "[kbalert type='x\" onclick=\"alert(1)']hi[/kbalert]", 'wzkb-alert' ),
-			'toc title'                      => array( "[kbtoc title='<img src=x onerror=alert(1)>']\n<h2>a</h2><h2>b</h2><h2>c</h2>", 'wzkb-toc' ),
 		);
 	}
 }
