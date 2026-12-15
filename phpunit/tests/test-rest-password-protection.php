@@ -7,6 +7,8 @@
 
 /**
  * Password protection regression tests.
+ *
+ * @group security
  */
 class Test_WZKB_REST_Password_Protection extends WP_UnitTestCase {
 
