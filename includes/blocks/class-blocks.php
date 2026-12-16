@@ -342,7 +342,8 @@ class Blocks {
 			)
 		);
 
-		$args = wp_parse_args( $attributes['other_attributes'], $args );
+		// Saving without unfiltered_html turns each & into &amp;, which would hide every parameter after the first.
+		$args = wp_parse_args( is_string( $attributes['other_attributes'] ) ? str_replace( '&amp;', '&', $attributes['other_attributes'] ) : $attributes['other_attributes'], $args );
 
 		// Convert category and product to integers if set.
 		if ( isset( $args['category'] ) ) {
