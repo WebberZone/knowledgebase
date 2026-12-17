@@ -5,7 +5,7 @@ Tags: knowledge base, documentation, FAQ, support, wiki
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.3.5
+Stable tag: 3.3.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -182,6 +182,20 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 7. Knowledge Base widgets
 
 == Changelog ==
+
+= 3.3.8 =
+
+**Fixed**
+
+* Network activation now initializes every site and restores the original site context if activation fails. Sites created through WordPress and WP-CLI are initialized once.
+* Contributor-saved block attributes retain every supported parameter after WordPress KSES sanitization.
+
+= 3.3.7 =
+
+**Fixed**
+
+* Block `other_attributes` no longer lose every parameter after the first when the post was saved by a user without the `unfiltered_html` capability.
+* Network activation and deactivation now process every site and restore the original blog context; sites created through WordPress or WP-CLI are initialized.
 
 = 3.3.6 =
 
