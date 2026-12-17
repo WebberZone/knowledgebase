@@ -188,6 +188,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 **Fixed**
 
 * Block `other_attributes` no longer lose every parameter after the first when the post was saved by a user without the `unfiltered_html` capability.
+* Network activation and deactivation now process every site and restore the original blog context; sites created through WordPress or WP-CLI are initialized.
 
 = 3.3.6 =
 

@@ -8,6 +8,7 @@
 namespace WebberZone\Knowledge_Base;
 
 use WebberZone\Knowledge_Base\Admin\Admin;
+use WebberZone\Knowledge_Base\Admin\Activator;
 use WebberZone\Knowledge_Base\Admin\Product_Section_Selector;
 use WebberZone\Knowledge_Base\REST\REST_Controller;
 use WebberZone\Knowledge_Base\Util\Hook_Registry;
@@ -222,6 +223,8 @@ final class Main {
 	 * @since 2.3.0
 	 */
 	private function init() {
+		new Activator();
+
 		$this->cpt              = new CPT();
 		$this->language         = new Frontend\Language_Handler();
 		$this->template_handler = new Frontend\Template_Handler();
