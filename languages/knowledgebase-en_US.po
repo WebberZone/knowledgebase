@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: WebberZone\n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-12T17:41:44+00:00\n"
+"PO-Revision-Date: 2026-12-17T12:21:49+00:00\n"
 "POT-Creation-Date: 2026-03-24T14:18:45+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Knowledgebase\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: knowledgebase.php:13
-#: includes/admin/class-admin.php:219
+#: includes/admin/class-admin.php:210
 msgid "WebberZone Knowledge Base"
 msgstr ""
 
@@ -75,23 +75,23 @@ msgstr ""
 msgid "Search sections..."
 msgstr ""
 
-#: includes/admin/class-admin.php:217
+#: includes/admin/class-admin.php:208
 msgid "Knowledge Base quick links"
 msgstr ""
 
-#: includes/admin/class-admin.php:218
+#: includes/admin/class-admin.php:209
 msgid "Knowledge Base admin shortcuts"
 msgstr ""
 
-#: includes/admin/class-admin.php:220
+#: includes/admin/class-admin.php:211
 msgid "Shape a helpful support hub your users will love."
 msgstr ""
 
-#: includes/admin/class-admin.php:224
+#: includes/admin/class-admin.php:215
 msgid "View Knowledge Base"
 msgstr ""
 
-#: includes/admin/class-admin.php:231
+#: includes/admin/class-admin.php:222
 #: includes/admin/class-settings.php:452
 #: includes/admin/class-settings.php:497
 #: includes/admin/class-settings.php:1492
@@ -101,157 +101,157 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:237
+#: includes/admin/class-admin.php:228
 #: includes/admin/class-settings-wizard.php:601
 msgid "Products"
 msgstr ""
 
-#: includes/admin/class-admin.php:243
+#: includes/admin/class-admin.php:234
 #: includes/admin/class-settings-wizard.php:603
 msgid "Sections"
 msgstr ""
 
-#: includes/admin/class-admin.php:248
+#: includes/admin/class-admin.php:239
 msgid "Tags"
 msgstr ""
 
-#: includes/admin/class-admin.php:253
+#: includes/admin/class-admin.php:244
 #: includes/admin/class-tools-page.php:59
 msgid "Tools"
 msgstr ""
 
-#: includes/admin/class-admin.php:259
+#: includes/admin/class-admin.php:250
 msgid "WebberZone Plugins"
 msgstr ""
 
 #. translators: 1. Link to admin page.
-#: includes/admin/class-admin.php:427
+#: includes/admin/class-admin.php:418
 #, php-format
 msgid "Knowledge Base settings for the slug have not been registered. Please visit the %s to update and save the options."
 msgstr ""
 
-#: includes/admin/class-admin.php:428
+#: includes/admin/class-admin.php:419
 msgid "admin page"
 msgstr ""
 
 #. translators: %s: HTML link to the plugin settings page.
-#: includes/admin/class-admin.php:448
+#: includes/admin/class-admin.php:439
 #, php-format
 msgid "The Products taxonomy is only available in multi-product mode. Please enable multi-product mode in the %s."
 msgstr ""
 
-#: includes/admin/class-admin.php:449
+#: includes/admin/class-admin.php:440
 msgid "plugin settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:479
+#: includes/admin/class-admin.php:470
 msgid "Are you sure you want to clear the cache?"
 msgstr ""
 
-#: includes/admin/class-admin.php:480
+#: includes/admin/class-admin.php:471
 msgid "Clear the cache?"
 msgstr ""
 
-#: includes/admin/class-admin.php:481
+#: includes/admin/class-admin.php:472
 msgid "Clear cache"
 msgstr ""
 
-#: includes/admin/class-admin.php:482
+#: includes/admin/class-admin.php:473
 #: includes/admin/class-settings-wizard.php:353
 msgid "Cancel"
 msgstr ""
 
-#: includes/admin/class-admin.php:483
+#: includes/admin/class-admin.php:474
 msgid "Are you sure you want to flush the permalinks?"
 msgstr ""
 
-#: includes/admin/class-admin.php:484
+#: includes/admin/class-admin.php:475
 msgid "Cache cleared successfully!"
 msgstr ""
 
-#: includes/admin/class-admin.php:485
+#: includes/admin/class-admin.php:476
 msgid "Failed to clear cache. Please try again."
 msgstr ""
 
-#: includes/admin/class-admin.php:486
+#: includes/admin/class-admin.php:477
 msgid "Action complete"
 msgstr ""
 
-#: includes/admin/class-admin.php:487
+#: includes/admin/class-admin.php:478
 msgid "The action could not be completed"
 msgstr ""
 
-#: includes/admin/class-admin.php:488
+#: includes/admin/class-admin.php:479
 msgid "Close"
 msgstr ""
 
-#: includes/admin/class-admin.php:489
+#: includes/admin/class-admin.php:480
 msgid "Request failed: "
 msgstr ""
 
-#: includes/admin/class-admin.php:490
+#: includes/admin/class-admin.php:481
 msgid "Unable to verify token."
 msgstr ""
 
-#: includes/admin/class-admin.php:491
+#: includes/admin/class-admin.php:482
 #: includes/admin/class-plugin-importers.php:396
 #: includes/admin/class-settings-wizard.php:1265
 msgid "Flush Permalinks"
 msgstr ""
 
-#: includes/admin/class-admin.php:492
+#: includes/admin/class-admin.php:483
 msgid "Please enter a Personal Access Token first."
 msgstr ""
 
-#: includes/admin/class-admin.php:493
+#: includes/admin/class-admin.php:484
 #: includes/admin/class-settings.php:1949
 msgid "Repository list refreshed."
 msgstr ""
 
-#: includes/admin/class-admin.php:494
+#: includes/admin/class-admin.php:485
 msgid "Unable to refresh."
 msgstr ""
 
-#: includes/admin/class-admin.php:495
-#: includes/admin/class-admin.php:636
+#: includes/admin/class-admin.php:486
+#: includes/admin/class-admin.php:627
 msgid "Token valid."
 msgstr ""
 
-#: includes/admin/class-admin.php:496
+#: includes/admin/class-admin.php:487
 msgid "contents:read"
 msgstr ""
 
-#: includes/admin/class-admin.php:497
+#: includes/admin/class-admin.php:488
 msgid "contents:write"
 msgstr ""
 
-#: includes/admin/class-admin.php:498
+#: includes/admin/class-admin.php:489
 msgid "no accessible repository found to test"
 msgstr ""
 
 #. translators: 1. Number of articles
-#: includes/admin/class-admin.php:544
+#: includes/admin/class-admin.php:535
 #, php-format
 msgid "%s KB article"
 msgid_plural "%s KB articles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-admin.php:595
+#: includes/admin/class-admin.php:586
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/admin/class-admin.php:615
+#: includes/admin/class-admin.php:606
 msgid "No GitHub Personal Access Token configured. Save a token first."
 msgstr ""
 
 #. translators: %s: GitHub username.
-#: includes/admin/class-admin.php:633
+#: includes/admin/class-admin.php:624
 #, php-format
 msgid "Token valid — connected as %s"
 msgstr ""
 
-#: includes/admin/class-admin.php:824
+#: includes/admin/class-admin.php:815
 msgid "Support the development - Send us a donation today."
 msgstr ""
 
@@ -1672,7 +1672,7 @@ msgid "Add related articles at the bottom of the knowledge base article. Only wo
 msgstr ""
 
 #: includes/admin/class-settings.php:808
-#: includes/blocks/class-blocks.php:685
+#: includes/blocks/class-blocks.php:686
 msgid "Search"
 msgstr ""
 
@@ -2713,21 +2713,21 @@ msgstr ""
 msgid "Invalid section or product selected."
 msgstr ""
 
-#: includes/blocks/class-blocks.php:552
+#: includes/blocks/class-blocks.php:553
 msgid "No sections found. This message is only displayed in the editor and not on the frontend."
 msgstr ""
 
-#: includes/blocks/class-blocks.php:627
+#: includes/blocks/class-blocks.php:628
 #: includes/frontend/class-related.php:255
 #: includes/frontend/class-shortcodes.php:219
 msgid "Related Articles"
 msgstr ""
 
-#: includes/blocks/class-blocks.php:650
+#: includes/blocks/class-blocks.php:651
 msgid "No related articles found. This block displays related articles for the current knowledge base article."
 msgstr ""
 
-#: includes/blocks/class-blocks.php:684
+#: includes/blocks/class-blocks.php:685
 msgid "Search the knowledgebase…"
 msgstr ""
 
