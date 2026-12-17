@@ -183,6 +183,13 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 3.3.8 =
+
+**Fixed**
+
+* Network activation now initializes every site and restores the original site context if activation fails. Sites created through WordPress and WP-CLI are initialized once.
+* Contributor-saved block attributes retain every supported parameter after WordPress KSES sanitization.
+
 = 3.3.6 =
 
 **Added**

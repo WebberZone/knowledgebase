@@ -28,6 +28,7 @@ class Activator {
 	 */
 	public function __construct() {
 		Hook_Registry::add_action( 'wp_initialize_site', array( $this, 'activate_new_site' ) );
+		Hook_Registry::add_action( 'wpmu_new_blog', array( $this, 'activate_new_site_legacy' ) );
 	}
 
 	/**
@@ -47,17 +48,18 @@ class Activator {
 					'archived' => 0,
 					'spam'     => 0,
 					'deleted'  => 0,
+					'number'   => 0,
 				)
 			);
 
 			foreach ( $sites as $site ) {
 				switch_to_blog( (int) $site->blog_id );
-				self::single_activate();
+				try {
+					self::single_activate();
+				} finally {
+					restore_current_blog();
+				}
 			}
-
-			// Switch back to the current blog.
-			restore_current_blog();
-
 		} else {
 			self::single_activate();
 		}
@@ -71,17 +73,36 @@ class Activator {
 	 * @param int|\WP_Site $blog The blog ID.
 	 */
 	public function activate_new_site( $blog ) {
-		if ( ! is_plugin_active_for_network( plugin_basename( WZKB_PLUGIN_FILE ) ) ) {
+		static $initialized_sites = array();
+
+		$network_active_plugins = get_site_option( 'active_sitewide_plugins', array() );
+		$plugin                 = plugin_basename( WZKB_PLUGIN_FILE );
+
+		if ( ! isset( $network_active_plugins[ $plugin ] ) ) {
 			return;
 		}
 
-		if ( ! is_int( $blog ) ) {
-			$blog = $blog->id;
+		$blog_id = $blog instanceof \WP_Site ? (int) $blog->blog_id : absint( $blog );
+		if ( ! $blog_id || isset( $initialized_sites[ $blog_id ] ) ) {
+			return;
 		}
+		$initialized_sites[ $blog_id ] = true;
 
-		switch_to_blog( $blog );
-		self::single_activate();
-		restore_current_blog();
+		switch_to_blog( $blog_id );
+		try {
+			self::single_activate();
+		} finally {
+			restore_current_blog();
+		}
+	}
+
+	/**
+	 * Activates a new site created through the legacy multisite hook.
+	 *
+	 * @param int $blog_id Blog ID.
+	 */
+	public function activate_new_site_legacy( $blog_id ) {
+		$this->activate_new_site( absint( $blog_id ) );
 	}
 
 	/**
@@ -119,15 +140,19 @@ class Activator {
 					'archived' => 0,
 					'spam'     => 0,
 					'deleted'  => 0,
+					'number'   => 0,
 				)
 			);
 
 			foreach ( $sites as $site ) {
 				switch_to_blog( (int) $site->blog_id );
-				global $wp_rewrite;
-				$wp_rewrite->init();
-				flush_rewrite_rules();
-				restore_current_blog();
+				try {
+					global $wp_rewrite;
+					$wp_rewrite->init();
+					flush_rewrite_rules();
+				} finally {
+					restore_current_blog();
+				}
 			}
 		}
 
