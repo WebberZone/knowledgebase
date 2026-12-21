@@ -313,6 +313,7 @@ class Settings {
 			// Output.
 			'kb_title'                       => 'Knowledge Base',
 			'category_level'                 => '2',
+			'use_stored_order'               => 0,
 			'show_article_count'             => 1,
 			'show_excerpt'                   => 0,
 			'clickable_section'              => 1,
@@ -750,6 +751,13 @@ class Settings {
 				'size'    => 'small',
 				'min'     => '1',
 				'max'     => '5',
+			),
+			'use_stored_order'      => array(
+				'id'      => 'use_stored_order',
+				'name'    => esc_html__( 'Use stored order', 'knowledgebase' ),
+				'desc'    => esc_html__( 'Sort articles by menu order and sections and products by their saved positions, lowest first. Articles with the same order sort by title. Sections and products without positions appear last.', 'knowledgebase' ),
+				'type'    => 'checkbox',
+				'default' => $defaults['use_stored_order'],
 			),
 			'show_article_count'    => array(
 				'id'      => 'show_article_count',

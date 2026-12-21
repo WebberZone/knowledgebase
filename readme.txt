@@ -135,7 +135,11 @@ Or .html versions if you are using a block theme.
 
 = How do I change the article or section order? =
 
-Use a plugin like [Intuitive Custom Post Order](https://wordpress.org/plugins/intuitive-custom-post-order/) to easily drag and drop posts, sections or tags to display them in a custom order.
+Enable **Use stored order** under **Knowledge Base → Settings → Output** to use the order saved by an importer or another plugin. Leave it off to keep the existing display order.
+
+Articles use WordPress menu order, lowest first. WordPress gives articles without a custom order a value of zero. Ties are sorted by title, then article ID. Sections and products use their saved positions, with ties sorted by slug. Items without a position appear last.
+
+For drag-and-drop editing, use a plugin such as [Intuitive Custom Post Order](https://wordpress.org/plugins/intuitive-custom-post-order/).
 
 = Can I use this as a help center or wiki? =
 
