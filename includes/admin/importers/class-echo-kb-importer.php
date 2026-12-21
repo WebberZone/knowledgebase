@@ -374,7 +374,7 @@ class Echo_KB_Importer extends Base_Importer {
 		}
 
 		// --- Article permalink (Pro only) -------------------------------------
-		if ( class_exists( 'WebberZone\Knowledge_Base\Pro\Custom_Permalinks' ) ) {
+		if ( $update_slug && class_exists( 'WebberZone\Knowledge_Base\Pro\Custom_Permalinks' ) ) {
 			\WebberZone\Knowledge_Base\Options_API::update_settings(
 				array( 'article_permalink' => $this->build_article_permalink( $settings ) )
 			);
