@@ -51,5 +51,39 @@ class Test_Product_Display extends WP_UnitTestCase {
 		$direct_html = Display::render_product_sections( $direct_product, array( 'limit' => 0 ) );
 
 		$this->assertStringContainsString( 'wzkb-product-articles wzkb-product-articles--full-width', $direct_html );
+
+		add_filter( 'wzkb_get_option_multi_product', '__return_true' );
+		$this->assertStringNotContainsString( 'wzkb_from=', Display::render_product_sections( $product, array( 'limit' => 0 ) ) );
+		$other = self::factory()->term->create( array( 'taxonomy' => 'wzkb_category' ) );
+		update_term_meta( $other, 'product_id', $direct_product );
+		wp_set_object_terms( $nested, array( $direct_product ), 'wzkb_product', true );
+		wp_set_object_terms( $nested, array( $other ), 'wzkb_category', true );
+		delete_term_meta( $child, 'product_id' );
+		$canonical = get_permalink( $nested );
+
+		foreach ( array( $product, $direct_product, $product ) as $origin ) {
+			$listing = Display::render_product_sections( $origin, array( 'limit' => 0 ) );
+			$link    = add_query_arg( 'wzkb_from', $origin, $canonical );
+			$this->assertStringContainsString( esc_url( $link ), $listing );
+			$this->go_to( $link );
+			$this->assertSame( $nested, get_queried_object_id() );
+			$this->assertSame( $canonical, get_permalink( $nested ) );
+			$crumbs = wzkb_get_breadcrumb();
+			$this->assertStringContainsString( get_term( $origin )->name, $crumbs );
+			$this->assertStringContainsString( get_term( $origin === $product ? $child : $other )->name, $crumbs );
+			$this->assertStringNotContainsString( get_term( $origin === $product ? $other : $child )->name, $crumbs );
+		}
+
+		$this->go_to( $canonical );
+		$direct_crumbs = wzkb_get_breadcrumb();
+		$foreign       = self::factory()->term->create( array( 'taxonomy' => 'wzkb_product' ) );
+		foreach ( array( $foreign, -$direct_product, $direct_product . 'x', array( $direct_product ) ) as $invalid ) {
+			$this->go_to( add_query_arg( 'wzkb_from', $invalid, $canonical ) );
+			$this->assertSame( $direct_crumbs, wzkb_get_breadcrumb() );
+		}
+		wp_set_object_terms( $nested, array( $product ), 'wzkb_product' );
+		$this->go_to( add_query_arg( 'wzkb_from', $direct_product, $canonical ) );
+		$this->assertStringContainsString( get_term( $product )->name, wzkb_get_breadcrumb() );
+		$this->assertStringNotContainsString( get_term( $other )->name, wzkb_get_breadcrumb() );
 	}
 }

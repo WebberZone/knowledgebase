@@ -271,6 +271,7 @@ final class Main {
 	 */
 	public function hooks() {
 		Hook_Registry::add_action( 'init', array( $this, 'initiate_plugin' ) );
+		Hook_Registry::add_filter( 'query_vars', array( Frontend\Article_Context::class, 'query_vars' ) );
 		Hook_Registry::add_action( 'widgets_init', array( $this, 'register_widgets' ) );
 	}
 

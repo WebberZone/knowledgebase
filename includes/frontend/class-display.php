@@ -708,7 +708,7 @@ class Display {
 			$query->the_post();
 
 			$output .= '<li class="wzkb-article-name post-' . absint( get_the_ID() ) . '">';
-			$output .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark" title="' . the_title_attribute( array( 'echo' => false ) ) . '">' . get_the_title() . '</a>';
+			$output .= '<a href="' . esc_url( Article_Context::listing_link( $term ) ) . '" rel="bookmark" title="' . the_title_attribute( array( 'echo' => false ) ) . '">' . get_the_title() . '</a>';
 
 			if ( ! empty( $args['show_excerpt'] ) ) {
 				$output .= '<div class="wzkb-article-excerpt post-' . absint( get_the_ID() ) . '">' . wp_kses_post( get_the_excerpt() ) . '</div>';

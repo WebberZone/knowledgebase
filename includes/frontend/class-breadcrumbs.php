@@ -51,22 +51,7 @@ class Breadcrumbs {
 		if ( is_tax( 'wzkb_category' ) || is_tax( 'wzkb_tag' ) ) {
 			$tax = get_queried_object();
 			if ( $tax instanceof \WP_Term ) {
-				$product = wzkb_get_section_product( $tax );
-				if ( $product ) {
-					return $product;
-				}
-			}
-		}
-		if ( is_singular( 'wz_knowledgebase' ) ) {
-			$post  = get_queried_object();
-			$terms = get_the_terms( $post, 'wzkb_category' );
-			if ( is_array( $terms ) && ! empty( $terms ) ) {
-				$primary_term = $terms[0];
-				$ancestor     = $primary_term;
-				while ( $ancestor->parent ) {
-					$ancestor = get_term( $ancestor->parent, $ancestor->taxonomy );
-				}
-				$product = wzkb_get_section_product( $ancestor );
+				$product = 'wzkb_category' === $tax->taxonomy ? Article_Context::section_product( $tax ) : wzkb_get_section_product( $tax );
 				if ( $product ) {
 					return $product;
 				}
@@ -149,8 +134,9 @@ class Breadcrumbs {
 		);
 
 		$position = 3;
+		$product  = null;
 		if ( wzkb_get_option( 'multi_product' ) && ! is_tax( 'wzkb_product' ) ) {
-			$product = self::get_product_for_context();
+			$product = is_singular( 'wz_knowledgebase' ) ? Article_Context::product() : self::get_product_for_context();
 			if ( $product ) {
 				$items[] = array(
 					'url'      => get_term_link( $product ),
@@ -183,10 +169,9 @@ class Breadcrumbs {
 		}
 
 		if ( is_singular( 'wz_knowledgebase' ) ) {
-			$post  = get_queried_object();
-			$terms = get_the_terms( $post, 'wzkb_category' );
-			if ( is_array( $terms ) && ! empty( $terms ) ) {
-				$tax   = $terms[0];
+			$post = get_queried_object();
+			$tax  = Article_Context::section( $post->ID, $product ? (int) $product->term_id : 0 );
+			if ( $tax ) {
 				$trail = self::get_hierarchical_term_trail_array( $tax, $args, $position );
 				foreach ( $trail as $item ) {
 					$items[] = $item;
