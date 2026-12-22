@@ -134,9 +134,9 @@ final class Main {
 	 *
 	 * @since 2.3.0
 	 *
-	 * @var Blocks\Blocks Blocks handler.
+	 * @var Blocks\Blocks|null Blocks handler.
 	 */
-	public Blocks\Blocks $blocks;
+	public ?Blocks\Blocks $blocks = null;
 
 	/**
 	 * REST controller.
@@ -152,9 +152,9 @@ final class Main {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @var Abilities
+	 * @var Abilities|null
 	 */
-	public Abilities $abilities;
+	public ?Abilities $abilities = null;
 
 	/**
 	 * Related articles.
@@ -188,9 +188,9 @@ final class Main {
 	 *
 	 * @since 3.0.0
 	 *
-	 * @var Frontend\Patterns Patterns handler.
+	 * @var Frontend\Patterns|null Patterns handler.
 	 */
-	public Frontend\Patterns $patterns;
+	public ?Frontend\Patterns $patterns = null;
 
 	/**
 	 * Gets the instance of the class.
@@ -236,14 +236,21 @@ final class Main {
 		$this->live_search      = new Frontend\Live_Search();
 		$this->shortcodes       = new Frontend\Shortcodes();
 		$this->feed             = new Frontend\Feed();
-		$this->blocks           = new Blocks\Blocks();
-		$this->patterns         = new Frontend\Patterns();
+		if ( Feature_Manager::is_enabled( 'blocks' ) ) {
+			$this->blocks = new Blocks\Blocks();
+		}
+
+		if ( Feature_Manager::is_enabled( 'patterns' ) ) {
+			$this->patterns = new Frontend\Patterns();
+		}
 
 		$this->hooks();
 
-		// Ensure REST endpoints are always available.
+		// The controller also handles cache invalidation and data for abilities.
 		$this->rest_controller = new REST_Controller();
-		$this->abilities       = new Abilities( $this->rest_controller );
+		if ( Feature_Manager::is_enabled( 'abilities' ) ) {
+			$this->abilities = new Abilities( $this->rest_controller );
+		}
 
 		if ( 0 !== (int) wzkb_get_option( 'multi_product', 0 ) ) {
 			new Product_Section_Selector();
@@ -272,7 +279,10 @@ final class Main {
 	public function hooks() {
 		Hook_Registry::add_action( 'init', array( $this, 'initiate_plugin' ) );
 		Hook_Registry::add_filter( 'query_vars', array( Frontend\Article_Context::class, 'query_vars' ) );
-		Hook_Registry::add_action( 'widgets_init', array( $this, 'register_widgets' ) );
+		if ( Feature_Manager::is_enabled( 'widgets' ) ) {
+			/** Register the optional Knowledge Base widgets on WordPress's widgets_init action. */
+			Hook_Registry::add_action( 'widgets_init', array( $this, 'register_widgets' ) );
+		}
 	}
 
 	/**

@@ -9,9 +9,12 @@
 
 namespace WebberZone\Knowledge_Base\Admin;
 
+use WebberZone\Knowledge_Base\Feature_Manager;
 use WebberZone\Knowledge_Base\Admin\Settings\Settings_API;
 use WebberZone\Knowledge_Base\Util\Cache;
 use WebberZone\Knowledge_Base\Util\Hook_Registry;
+
+use function WebberZone\Knowledge_Base\wzkb;
 
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
@@ -381,7 +384,7 @@ class Admin {
 		Hook_Registry::add_action( 'admin_init', array( $this, 'register_notices' ) );
 		Hook_Registry::add_filter( 'dashboard_glance_items', array( $this, 'dashboard_glance_items' ), 10, 1 );
 		Hook_Registry::add_filter( 'admin_head', array( $this, 'admin_head' ) );
-		if ( class_exists( 'WebberZone\\Knowledge_Base\\Pro\\GitHub\\API' ) ) {
+		if ( Feature_Manager::is_enabled( 'github' ) && wzkb()->is_pro_enabled ) {
 			Hook_Registry::add_action( 'wp_ajax_wzkb_verify_github_pat', array( $this, 'ajax_verify_github_pat' ) );
 		}
 	}

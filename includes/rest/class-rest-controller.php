@@ -7,6 +7,8 @@
 
 namespace WebberZone\Knowledge_Base\REST;
 
+use WebberZone\Knowledge_Base\Feature_Manager;
+
 use WP_Error;
 use WP_Query;
 use WP_REST_Request;
@@ -72,23 +74,16 @@ class REST_Controller {
 	 * Register plugin endpoints.
 	 */
 	public function register_routes() {
-		register_rest_route(
-			self::REST_NAMESPACE,
-			'/sections',
-			array(
-				'methods'             => WP_REST_Server::READABLE,
-				'callback'            => array( $this, 'get_sections_for_products' ),
-				'permission_callback' => $this->get_permission_callback( 'sections', true ),
-				'args'                => array(
-					'products' => array(
-						'description' => __( 'Comma-separated list of product term IDs.', 'knowledgebase' ),
-						'required'    => true,
-						'type'        => 'string',
-					),
-					'lang'     => $this->get_lang_arg(),
-				),
-			)
-		);
+		$public_routes = Feature_Manager::is_enabled( 'rest' );
+
+		// The multi-product editor uses this endpoint to load its taxonomy controls.
+		if ( $public_routes || (bool) wzkb_get_option( 'multi_product', 0 ) ) {
+			$this->register_sections_route( $public_routes );
+		}
+
+		if ( ! $public_routes ) {
+			return;
+		}
 
 		register_rest_route(
 			self::REST_NAMESPACE,
@@ -216,6 +211,36 @@ class REST_Controller {
 							'description' => __( 'Product term slug.', 'knowledgebase' ),
 						),
 					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Register the sections route used by the multi-product editor.
+	 *
+	 * @param bool $public_routes Whether the optional REST API is enabled.
+	 */
+	private function register_sections_route( bool $public_routes ): void {
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/sections',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'get_sections_for_products' ),
+				'permission_callback' => $public_routes
+					? $this->get_permission_callback( 'sections', true )
+					: function (): bool {
+						$post_type = get_post_type_object( 'wz_knowledgebase' );
+						return $post_type && current_user_can( $post_type->cap->edit_posts ) && $this->check_route_permission( 'sections', true );
+					},
+				'args'                => array(
+					'products' => array(
+						'description' => __( 'Comma-separated list of product term IDs.', 'knowledgebase' ),
+						'required'    => true,
+						'type'        => 'string',
+					),
+					'lang'     => $this->get_lang_arg(),
 				),
 			)
 		);

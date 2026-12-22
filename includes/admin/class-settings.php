@@ -9,9 +9,12 @@
 
 namespace WebberZone\Knowledge_Base\Admin;
 
+use WebberZone\Knowledge_Base\Feature_Manager;
 use WebberZone\Knowledge_Base\Admin\Settings\Settings_API;
 use WebberZone\Knowledge_Base\Pro\GitHub\API;
 use WebberZone\Knowledge_Base\Util\Hook_Registry;
+
+use function WebberZone\Knowledge_Base\wzkb;
 
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
@@ -158,7 +161,7 @@ class Settings {
 		Hook_Registry::add_filter( self::$prefix . '_settings_sanitize', array( $this, 'change_settings_on_save' ), 99 );
 		Hook_Registry::add_action( 'init', array( $this, 'flush_rewrite_rules_if_pending' ), 999 );
 		Hook_Registry::add_action( self::$prefix . '_settings_form_buttons', array( $this, 'render_wizard_button' ), 20 );
-		if ( class_exists( 'WebberZone\\Knowledge_Base\\Pro\\GitHub\\API' ) ) {
+		if ( Feature_Manager::is_enabled( 'github' ) && wzkb()->is_pro_enabled ) {
 			Hook_Registry::add_filter( self::$prefix . '_after_setting_output', array( $this, 'add_github_pat_verify_button' ), 10, 2 );
 			Hook_Registry::add_action( 'wp_ajax_wzkb_github_repo_search', array( $this, 'handle_github_repo_search' ) );
 			Hook_Registry::add_action( 'wp_ajax_wzkb_clear_github_repos_cache', array( $this, 'handle_clear_github_repos_cache' ) );
@@ -293,7 +296,7 @@ class Settings {
 	 * @return array Raw default values keyed by option ID.
 	 */
 	public static function get_defaults() {
-		return array(
+		return Feature_Manager::defaults() + array(
 			// General.
 			'multi_product'                  => 0,
 
@@ -437,7 +440,7 @@ class Settings {
 		 *
 		 * @param array $defaults Default settings.
 		 */
-		return apply_filters( self::$prefix . '_settings_defaults', $defaults );
+		return apply_filters( self::$prefix . '_settings_defaults', $defaults + Feature_Manager::defaults() );
 	}
 
 	/**
@@ -511,12 +514,16 @@ class Settings {
 	 */
 	public static function get_settings_sections() {
 		$sections = array(
-			'general' => __( 'General', 'knowledgebase' ),
-			'output'  => __( 'Output', 'knowledgebase' ),
-			'styles'  => __( 'Styles', 'knowledgebase' ),
-			'pro'     => __( 'Pro', 'knowledgebase' ),
-			'github'  => __( 'GitHub', 'knowledgebase' ),
+			'general'  => __( 'General', 'knowledgebase' ),
+			'output'   => __( 'Output', 'knowledgebase' ),
+			'styles'   => __( 'Styles', 'knowledgebase' ),
+			'pro'      => __( 'Pro', 'knowledgebase' ),
+			'features' => __( 'Features', 'knowledgebase' ),
 		);
+
+		if ( Feature_Manager::is_enabled( 'github' ) ) {
+			$sections['github'] = __( 'GitHub', 'knowledgebase' );
+		}
 
 		/**
 		 * Filter the array containing the settings' sections.
@@ -547,6 +554,15 @@ class Settings {
 			}
 		}
 
+		// Keep the field schema (including credential sanitizers) when the tab is hidden.
+		if ( ! isset( $settings['github'] ) ) {
+			$settings['github'] = self::settings_github();
+			foreach ( $settings['github'] as &$field ) {
+				$field['disabled'] = true;
+			}
+			unset( $field );
+		}
+
 		/**
 		 * Filters the settings array
 		 *
@@ -555,6 +571,62 @@ class Settings {
 		 * @param array $Knowledgebase_setings Settings array
 		 */
 		return apply_filters( self::$prefix . '_registered_settings', $settings );
+	}
+
+	/**
+	 * Define the optional module switches.
+	 *
+	 * @return array<string, array<string, mixed>> Feature fields.
+	 */
+	public static function settings_features(): array {
+		$labels = array(
+			'feature_blocks'    => __( 'Blocks', 'knowledgebase' ),
+			'feature_patterns'  => __( 'Block Patterns', 'knowledgebase' ),
+			'feature_widgets'   => __( 'Classic Widgets', 'knowledgebase' ),
+			'feature_rest'      => __( 'Knowledge Base REST API', 'knowledgebase' ),
+			'feature_abilities' => __( 'WordPress Abilities API', 'knowledgebase' ),
+		);
+
+		if ( wzkb()->is_pro_enabled ) {
+			$labels['feature_github'] = __( 'GitHub Integration', 'knowledgebase' );
+			$labels['feature_ai']     = __( 'Ask the Docs', 'knowledgebase' );
+		}
+
+		$descriptions = array(
+			'feature_blocks'   => __( 'Dynamic Knowledge Base blocks will stop rendering when disabled. Their content remains saved.', 'knowledgebase' ),
+			'feature_patterns' => __( 'Hide Knowledge Base patterns from the inserter. Existing copies are unchanged.', 'knowledgebase' ),
+			'feature_widgets'  => __( 'Stop displaying Knowledge Base classic widgets without deleting their settings.', 'knowledgebase' ),
+			'feature_rest'     => __( 'Disable the Knowledge Base REST endpoints used by external clients. The multi-product editor keeps its signed-in sections endpoint. GitHub and Ask the Docs have separate switches.', 'knowledgebase' ),
+			'feature_ai'       => __( 'Unload the Ask the Docs module. It keeps its settings and still requires Enable Ask the Docs to answer questions after you turn the module back on.', 'knowledgebase' ),
+		);
+
+		$settings = array();
+		$defaults = Feature_Manager::defaults();
+
+		$groups = array(
+			'feature_blocks' => __( 'Editor and Display', 'knowledgebase' ),
+			'feature_rest'   => __( 'APIs', 'knowledgebase' ),
+			'feature_github' => __( 'Pro Integrations', 'knowledgebase' ),
+		);
+
+		foreach ( $labels as $key => $label ) {
+			if ( isset( $groups[ $key ] ) ) {
+				$settings[ $key . '_header' ] = array(
+					'id'   => $key . '_header',
+					'name' => $groups[ $key ],
+					'type' => 'header',
+				);
+			}
+			$settings[ $key ] = array(
+				'id'      => $key,
+				'name'    => $label,
+				'desc'    => $descriptions[ $key ] ?? '',
+				'type'    => 'checkbox',
+				'default' => $defaults[ $key ],
+			);
+		}
+
+		return $settings;
 	}
 
 	/**

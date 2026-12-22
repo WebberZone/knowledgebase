@@ -141,6 +141,16 @@ Articles use WordPress menu order, lowest first. WordPress gives articles withou
 
 For drag-and-drop editing, use a plugin such as [Intuitive Custom Post Order](https://wordpress.org/plugins/intuitive-custom-post-order/).
 
+= Can I turn off features I do not use? =
+
+In **Knowledge Base → Settings → Features**, turn off optional modules. Existing sites keep all modules enabled until you change a switch. Disabling a module does not delete its settings or content.
+
+* **Blocks and Classic Widgets:** Dynamic Knowledge Base blocks and classic widgets stop displaying until you re-enable the relevant module. Review pages that use them before disabling either module.
+* **Block Patterns:** Removes Knowledge Base patterns from the inserter. This does not edit content you inserted from a pattern.
+* **Knowledge Base REST API and WordPress Abilities API:** Turn off the customer-facing REST endpoints and WordPress abilities separately. The multi-product editor retains its signed-in sections endpoint. The standard WordPress endpoints and regular Knowledge Base search still work.
+* **GitHub Integration (Pro):** Stops GitHub sync, webhook processing, and push and pull operations. Downloadable Markdown ZIP import and export are separate and remain available.
+* **Ask the Docs (Pro):** Unloads its settings, answer tools, report, and scheduled cleanup. Existing settings and logs remain saved. Turn it back on to resume cleanup, or clear the logs before disabling it. The separate Enable Ask the Docs setting still controls whether it answers questions.
+
 = Can I use this as a help center or wiki? =
 
 Yes! Knowledge Base works equally well as a help center, wiki, FAQ site, or documentation portal. Use sections to organize topics and products to separate different areas of your documentation.
