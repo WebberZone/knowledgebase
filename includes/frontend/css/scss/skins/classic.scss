@@ -1,0 +1,11 @@
+/*! Generated Classic preset; source: ../scss/skins/classic.scss. */
+@use "../tokens/classic";
+@use "../base/layout-archive";
+@use "classic/headings";
+@use "../base/layout-articles";
+@use "classic/lists";
+@use "../base/layout-sidebar";
+@use "classic/chrome";
+@use "../base/layout-responsive";
+
+@include layout-responsive.layout();

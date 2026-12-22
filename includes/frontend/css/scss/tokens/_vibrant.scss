@@ -1,0 +1,68 @@
+:root {
+    /* Accent: bright borders; fill uses darker tone for WCAG AAA with white text */
+    --wzkb-color-accent: #f59e0b;
+    --wzkb-color-accent-dark: #d97706;
+    --wzkb-fill-accent: #9a3412;
+    --wzkb-fill-accent-hover: #7c2d12;
+    --wzkb-color-on-accent: #ffffff;
+
+    /* Primary colours — filled UI and links (contrast-safe on white) */
+    --wzkb-color-primary: var(--wzkb-fill-accent);
+    --wzkb-color-primary-dark: var(--wzkb-fill-accent-hover);
+    --wzkb-color-primary-light: #c2410c;
+    --wzkb-color-text: #1f2937;
+    --wzkb-color-text-medium: #6b7280;
+    --wzkb-color-text-light: #9ca3af;
+    --wzkb-color-white: #ffffff;
+    --wzkb-color-success: #10b981;
+
+    /* Background colours */
+    --wzkb-bg-white: #ffffff;
+    --wzkb-bg-light: #f9fafb;
+    --wzkb-bg-lighter: #f3f4f6;
+    --wzkb-bg-section: #fefefe;
+
+    /* Border colours */
+    --wzkb-border-light: #e5e7eb;
+    --wzkb-border-medium: #d1d5db;
+    --wzkb-border-accent: #fbbf24;
+
+    /* Shadows */
+    --wzkb-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --wzkb-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --wzkb-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --wzkb-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+    /* Breadcrumb colours */
+    --wzkb-breadcrumb-bg: var(--wzkb-bg-lighter);
+    --wzkb-breadcrumb-text: var(--wzkb-color-text);
+    --wzkb-breadcrumb-link: var(--wzkb-color-primary);
+    --wzkb-breadcrumb-separator: var(--wzkb-color-text-light);
+    --wzkb-breadcrumb-border: var(--wzkb-border-light);
+
+    /* Interactive surfaces */
+    --wzkb-search-submit-bg: var(--wzkb-fill-accent);
+    --wzkb-search-submit-bg-hover: var(--wzkb-fill-accent-hover);
+    --wzkb-search-submit-focus-ring: var(--wzkb-fill-accent);
+    --wzkb-search-submit-color: var(--wzkb-color-on-accent);
+    --wzkb-badge-bg: var(--wzkb-fill-accent);
+    --wzkb-badge-color: var(--wzkb-color-on-accent);
+    --wzkb-product-grid-bg-start: color-mix(in srgb, var(--wzkb-color-accent) 14%, var(--wzkb-bg-white));
+    --wzkb-product-grid-bg-mid: color-mix(in srgb, var(--wzkb-color-accent) 8%, var(--wzkb-bg-lighter));
+    --wzkb-product-grid-bg-end: color-mix(in srgb, var(--wzkb-color-accent) 14%, var(--wzkb-bg-white));
+    --wzkb-primary-alpha-10: color-mix(in srgb, var(--wzkb-color-primary) 10%, transparent);
+    --wzkb-primary-alpha-20: color-mix(in srgb, var(--wzkb-color-primary) 20%, transparent);
+    --wzkb-primary-alpha-08: color-mix(in srgb, var(--wzkb-color-primary) 8%, transparent);
+
+    /* Layout variables */
+    --wzkb-wrapper-max-width: 1280px;
+    --wzkb-border-radius-sm: 6px;
+    --wzkb-border-radius-md: 10px;
+    --wzkb-border-radius-lg: 16px;
+    --wzkb-border-radius-xl: 20px;
+
+    /* Transitions */
+    --wzkb-transition-fast: 150ms;
+    --wzkb-transition-base: 250ms;
+    --wzkb-transition-slow: 350ms;
+}

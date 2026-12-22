@@ -1,12 +1,4 @@
-/**
- * Classic Style for Knowledge Base - Modern CSS Grid Implementation
- * 
- * Modern, clean design using CSS Grid and Flexbox for responsive layouts.
- * This is the default style with contemporary CSS standards.
- *
- * @package WebberZone\Knowledge_Base
- */
-
+/*! Generated Classic preset; source: ../scss/skins/classic.scss. */
 /* CSS Variables for Classic Style - Customization */
 :root {
 	/* Primary colors (links, pagination); orange for badges + search */
@@ -21,16 +13,13 @@
 	--wzkb-color-text: #333;
 	--wzkb-color-text-medium: #666;
 	--wzkb-color-white: #fff;
-
 	/* Background colors */
 	--wzkb-bg-white: #fff;
 	--wzkb-bg-light: #f8f9fa;
 	--wzkb-bg-ghostwhite: #f8f8ff;
-
 	/* Border colors */
 	--wzkb-border-light: #e0e0e0;
 	--wzkb-border-medium: #ddd;
-
 	/* Breadcrumb colors */
 	--wzkb-breadcrumb-bg: #f8f9fa;
 	--wzkb-breadcrumb-text: #2d3748;
@@ -38,13 +27,10 @@
 	--wzkb-breadcrumb-separator: var(--wzkb-color-dark);
 	--wzkb-breadcrumb-separator-color: var(--wzkb-color-dark);
 	--wzkb-breadcrumb-border: #e0e0e0;
-
 	/* Layout variables */
 	--wzkb-wrapper-max-width: 1280px;
-
 	/* List bullet */
 	--wzkb-list-bullet: "›";
-
 	/* Additional variables */
 	--wzkb-gradient-begin: var(--wzkb-color-primary);
 	--wzkb-gradient-end: #1a3a52;
@@ -57,7 +43,6 @@
 	--wzkb-color-text-dark: #202a44;
 	--wzkb-color-accent: #2457ff;
 	--wzkb-color-dark: #1a3a52;
-
 	/* Interactive surfaces (orange matches section count badges) */
 	--wzkb-search-submit-bg: var(--wzkb-fill-accent);
 	--wzkb-search-submit-bg-hover: var(--wzkb-fill-accent-hover);
@@ -107,35 +92,30 @@
 		--wzkb-columns: 2;
 	}
 }
-
 @media (max-width: 768px) {
 	.wzkb,
 	.wzkb-product-grid {
 		--wzkb-columns: 1;
 	}
-
 	.wzkb-product-grid {
 		grid-template-columns: 1fr;
 		gap: 1.5rem;
 	}
-
 	.wzkb-product-grid-wrapper {
 		padding: 30px 20px;
 	}
-
 	body.wzkb-sidebar-enabled .wzkb-wrap {
 		grid-template-columns: 1fr !important;
 		margin: 0 20px;
 	}
 }
-
 .wzkb-master-section,
 .section {
 	display: contents;
 }
 
 .wzkb-product {
-	grid-column: 1 / -1;
+	grid-column: 1/-1;
 	clear: both;
 	display: block;
 	margin-bottom: 30px;
@@ -162,7 +142,7 @@
 	font-weight: 800;
 	margin: 0 0 20px 0;
 	padding: 0;
-	grid-column: 1 / -1;
+	grid-column: 1/-1;
 	color: var(--wzkb-color-text);
 }
 
@@ -209,7 +189,7 @@
 	background-color: transparent;
 	margin-top: 24px;
 	margin-bottom: 0;
-	grid-column: 1 / -1;
+	grid-column: 1/-1;
 }
 
 .wzkb .wzkb-section-name-level-0,
@@ -241,7 +221,6 @@
 		grid-template-columns: 1fr;
 	}
 }
-
 .wzkb-search-results-grid > li {
 	list-style: none;
 	padding: 0;
@@ -430,7 +409,6 @@
 }
 
 /* Responsive adjustments - handled in main media query above */
-
 /* Archive styles */
 .wrap.wzkb-wrap {
 	width: 100%;
@@ -456,7 +434,6 @@ body.wzkb-sidebar-enabled .wzkb-wrap {
 		max-width: none;
 	}
 }
-
 body.wzkb-sidebar-enabled #wzkb-content-primary {
 	width: 100%;
 	max-width: none;
@@ -707,7 +684,7 @@ nav.pagination {
 }
 
 .wzkb_breadcrumb-item:not(:last-child)::after {
-	content: "\00BB";
+	content: "»";
 	margin: 0 10px;
 	color: var(--wzkb-breadcrumb-separator);
 	font-weight: normal;
@@ -727,7 +704,7 @@ nav.pagination {
 	margin-top: 24px;
 	display: block !important;
 	width: 100% !important;
-	grid-column: 1 / -1 !important;
+	grid-column: 1/-1 !important;
 }
 
 .wzkb-product-grid {
@@ -792,7 +769,7 @@ nav.pagination {
 	margin-bottom: 20px;
 	overflow: hidden;
 	border-radius: 6px;
-	aspect-ratio: 16 / 9;
+	aspect-ratio: 16/9;
 }
 
 .wzkb-product-card-image img {
@@ -807,7 +784,7 @@ nav.pagination {
 	margin: 16px 0;
 	overflow: hidden;
 	border-radius: 8px;
-	aspect-ratio: 16 / 9;
+	aspect-ratio: 16/9;
 }
 
 .wzkb-section-thumbnail img {
@@ -877,12 +854,10 @@ nav.pagination {
 	.wzkb-product-grid-wrapper {
 		padding: 20px;
 	}
-
 	.wzkb-product-card {
 		padding: 20px;
 	}
 }
-
 /* Heading spacing in block templates */
 .wp-block-term-title,
 .wp-block-query-title {
@@ -904,13 +879,11 @@ nav.pagination {
 		grid-template-columns: repeat(2, 1fr);
 	}
 }
-
 @media (max-width: 600px) {
 	.wzkb-search-results-grid {
 		grid-template-columns: 1fr;
 	}
 }
-
 /* Card */
 .wzkb-search-result-card {
 	background: var(--wzkb-bg-white);
@@ -976,7 +949,7 @@ nav.pagination {
 /* Excerpt: full width below image and title */
 .wzkb-search-result-card:has(.wzkb-search-result-thumb-link)
 	.wzkb-article-excerpt {
-	grid-column: 1 / -1;
+	grid-column: 1/-1;
 	grid-row: 2;
 }
 
@@ -1195,19 +1168,16 @@ figure.wzkb-search-result-thumb-link {
 		--wzkb-space-header-gap: var(--wzkb-space-md);
 		--wzkb-space-section-gap: var(--wzkb-space-md);
 	}
-
 	.wzkb_breadcrumb {
 		margin-block: var(--wzkb-space-md) 0;
 		padding: 10px 14px;
 		font-size: 14px;
 	}
-
 	.wzkb-search-form {
 		margin-block-start: var(--wzkb-space-lg);
 		margin-block-end: var(--wzkb-space-lg);
 		font-size: 1rem;
 	}
-
 	.wzkb-search-form input[type="search"].wzkb-search-field,
 	.wzkb-search-form .wzkb-search-field,
 	.wzkb-search-form input[type="submit"].wzkb-search-submit,
@@ -1215,76 +1185,62 @@ figure.wzkb-search-result-thumb-link {
 		font-size: 16px;
 		padding-block: 12px;
 	}
-
 	.wzkb-search-form input[type="search"].wzkb-search-field,
 	.wzkb-search-form .wzkb-search-field {
 		padding-inline: 44px 14px;
 		background-size: 20px 20px;
 		background-position: 12px center;
 	}
-
 	.wzkb-search-form input[type="submit"].wzkb-search-submit,
 	.wzkb-search-form .wzkb-search-submit {
 		padding-inline: 14px;
 	}
-
 	.wzkb-wrap .page-header {
 		margin: 0 0 var(--wzkb-space-lg);
 	}
-
 	.wzkb-wrap .page-title {
 		margin: 0;
 		line-height: 1.25;
 	}
-
 	.wzkb {
 		margin-block-start: 0;
 		gap: var(--wzkb-space-section-gap);
 	}
-
 	.wzkb .wzkb-section-name-level-1:first-child {
 		margin-top: 0;
 	}
-
 	.wzkb-section-wrapper > .wzkb-section {
 		margin-block-start: 0;
 	}
-
 	.wzkb .wzkb-section-name {
 		grid-template-columns: 1fr;
 		align-items: start;
 		margin-block-end: var(--wzkb-space-md);
 	}
-
 	.wzkb .wzkb-section-name > a,
 	.wzkb .wzkb-section-title-text {
 		grid-column: 1;
 	}
-
 	.wzkb-section-count {
 		grid-column: 1;
 		grid-row: 2;
 		justify-self: start;
 		margin-block-start: var(--wzkb-space-xs);
 	}
-
 	/* Archive section headers: title | badge on one row (incl. nested). */
 	.wzkb .wzkb-section-name.wzkb-section-name-level-1,
 	.wzkb .wzkb-section-name.wzkb-section-name-level-2 {
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: center;
 	}
-
 	.wzkb .wzkb-section-name.wzkb-section-name-level-1 {
 		font-size: 1.125rem;
 		line-height: 1.3;
 	}
-
 	.wzkb .wzkb-section-name.wzkb-section-name-level-2 {
 		font-size: 1.0625rem;
 		padding-bottom: 6px;
 	}
-
 	.wzkb .wzkb-section-name.wzkb-section-name-level-1 .wzkb-section-title-text,
 	.wzkb .wzkb-section-name.wzkb-section-name-level-1 > a,
 	.wzkb .wzkb-section-name.wzkb-section-name-level-2 .wzkb-section-title-text,
@@ -1292,7 +1248,6 @@ figure.wzkb-search-result-thumb-link {
 		grid-column: 1;
 		grid-row: 1;
 	}
-
 	.wzkb .wzkb-section-name.wzkb-section-name-level-1 .wzkb-section-count,
 	.wzkb .wzkb-section-name.wzkb-section-name-level-2 .wzkb-section-count {
 		grid-column: 2;
@@ -1304,7 +1259,6 @@ figure.wzkb-search-result-thumb-link {
 		padding: 4px 10px;
 		min-width: 28px;
 	}
-
 	.wzkb-category-archive .wzkb-section-wrapper .wzkb-section {
 		margin-bottom: 0;
 	}
@@ -1336,12 +1290,12 @@ body.wzkb-sidebar-enabled:has(#wzkb-sidebar-primary) .wzkb-wrap {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
 }
+
 /* Tablet: stack KB sidebar and use one archive column when the sidebar is on @since 3.3.1 */
 @media (max-width: 1024px) {
 	body.wzkb-sidebar-enabled:has(#wzkb-sidebar-primary) .wzkb-wrap {
 		grid-template-columns: 1fr;
 	}
-
 	body.wzkb-sidebar-enabled .wzkb,
 	body.wzkb-sidebar-enabled .wzkb-product-grid {
 		--wzkb-columns: 1;

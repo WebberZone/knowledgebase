@@ -1,0 +1,59 @@
+/* CSS Variables for Classic Style - Customization */
+:root {
+	/* Primary colors (links, pagination); orange for badges + search */
+	--wzkb-color-primary: #4c51bf;
+	--wzkb-color-primary-dark: #3f46a8;
+	/* Orange: bright for accents; darker fill meets WCAG AAA with white text */
+	--wzkb-color-orange: #f97316;
+	--wzkb-color-orange-dark: #c2410c;
+	--wzkb-fill-accent: #9a3412;
+	--wzkb-fill-accent-hover: #7c2d12;
+	--wzkb-color-on-accent: #ffffff;
+	--wzkb-color-text: #333;
+	--wzkb-color-text-medium: #666;
+	--wzkb-color-white: #fff;
+
+	/* Background colors */
+	--wzkb-bg-white: #fff;
+	--wzkb-bg-light: #f8f9fa;
+	--wzkb-bg-ghostwhite: #f8f8ff;
+
+	/* Border colors */
+	--wzkb-border-light: #e0e0e0;
+	--wzkb-border-medium: #ddd;
+
+	/* Breadcrumb colors */
+	--wzkb-breadcrumb-bg: #f8f9fa;
+	--wzkb-breadcrumb-text: #2d3748;
+	--wzkb-breadcrumb-link: #1630a2;
+	--wzkb-breadcrumb-separator: var(--wzkb-color-dark);
+	--wzkb-breadcrumb-separator-color: var(--wzkb-color-dark);
+	--wzkb-breadcrumb-border: #e0e0e0;
+
+	/* Layout variables */
+	--wzkb-wrapper-max-width: 1280px;
+
+	/* List bullet */
+	--wzkb-list-bullet: "›";
+
+	/* Additional variables */
+	--wzkb-gradient-begin: var(--wzkb-color-primary);
+	--wzkb-gradient-end: #1a3a52;
+	--wzkb-product-border: var(--wzkb-border-subtle);
+	--wzkb-shadow-color: rgba(0, 0, 0, 0.08);
+	--wzkb-shadow-hover: rgba(22, 33, 82, 0.16);
+	--wzkb-shadow-medium: rgba(27, 39, 94, 0.08);
+	--wzkb-shadow-large: rgba(14, 21, 47, 0.12);
+	--wzkb-border-subtle: rgba(91, 107, 174, 0.15);
+	--wzkb-color-text-dark: #202a44;
+	--wzkb-color-accent: #2457ff;
+	--wzkb-color-dark: #1a3a52;
+
+	/* Interactive surfaces (orange matches section count badges) */
+	--wzkb-search-submit-bg: var(--wzkb-fill-accent);
+	--wzkb-search-submit-bg-hover: var(--wzkb-fill-accent-hover);
+	--wzkb-search-submit-focus-ring: var(--wzkb-fill-accent);
+	--wzkb-search-submit-color: var(--wzkb-color-on-accent);
+	--wzkb-badge-bg: var(--wzkb-fill-accent);
+	--wzkb-badge-color: var(--wzkb-color-on-accent);
+}

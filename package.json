@@ -6,7 +6,9 @@
     "license": "GPL-2.0-or-later",
     "main": "index.js",
     "scripts": {
-        "build:assets": "node build-assets.js",
+        "build:styles": "node build-styles.js",
+        "build:assets": "pnpm run build:styles && node build-assets.js",
+        "build:assets:presets": "node build-styles.js --assets",
         "build": "npm run build:free && npm run build:pro",
         "build:alerts": "wp-scripts build --webpack-src-dir=includes/blocks/src/alerts/ --output-path=includes/blocks/build/alerts/",
         "build:kb": "wp-scripts build --webpack-src-dir=includes/blocks/src/kb/ --output-path=includes/blocks/build/kb/",
@@ -50,14 +52,17 @@
         "index.php",
         "uninstall.php",
         "changelog.txt",
-        "readme.txt"
+        "readme.txt",
+        "!includes/frontend/css/scss",
+        "!includes/pro/frontend/css/scss"
     ],
     "devDependencies": {
         "@wordpress/prettier-config": "^4.57.0",
         "@wordpress/scripts": "^34.2.0",
         "clean-css-cli": "^5.6.3",
         "rtlcss": "^4.3.0",
-        "terser": "^5.51.4"
+        "terser": "^5.51.4",
+        "sass": "1.108.2"
     },
     "dependencies": {
         "clsx": "^2.1.1",

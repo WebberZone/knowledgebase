@@ -1,13 +1,4 @@
-/**
- * Vibrant Style for Knowledge Base
- * 
- * Contemporary design with bold typography, vibrant accents, and smooth interactions.
- * Emphasises clarity, scanability, and visual hierarchy.
- *
- * @package WebberZone\Knowledge_Base
- */
-
-/* CSS Variables for Vibrant Style */
+/*! Generated Vibrant preset; source: ../scss/skins/vibrant.scss. */
 :root {
 	/* Accent: bright borders; fill uses darker tone for WCAG AAA with white text */
 	--wzkb-color-accent: #f59e0b;
@@ -15,7 +6,6 @@
 	--wzkb-fill-accent: #9a3412;
 	--wzkb-fill-accent-hover: #7c2d12;
 	--wzkb-color-on-accent: #ffffff;
-
 	/* Primary colours — filled UI and links (contrast-safe on white) */
 	--wzkb-color-primary: var(--wzkb-fill-accent);
 	--wzkb-color-primary-dark: var(--wzkb-fill-accent-hover);
@@ -25,34 +15,30 @@
 	--wzkb-color-text-light: #9ca3af;
 	--wzkb-color-white: #ffffff;
 	--wzkb-color-success: #10b981;
-
 	/* Background colours */
 	--wzkb-bg-white: #ffffff;
 	--wzkb-bg-light: #f9fafb;
 	--wzkb-bg-lighter: #f3f4f6;
 	--wzkb-bg-section: #fefefe;
-
 	/* Border colours */
 	--wzkb-border-light: #e5e7eb;
 	--wzkb-border-medium: #d1d5db;
 	--wzkb-border-accent: #fbbf24;
-
 	/* Shadows */
 	--wzkb-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-	--wzkb-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
-		0 2px 4px -1px rgba(0, 0, 0, 0.06);
-	--wzkb-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
-		0 4px 6px -2px rgba(0, 0, 0, 0.05);
-	--wzkb-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+	--wzkb-shadow-md:
+		0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+	--wzkb-shadow-lg:
+		0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+	--wzkb-shadow-xl:
+		0 20px 25px -5px rgba(0, 0, 0, 0.1),
 		0 10px 10px -5px rgba(0, 0, 0, 0.04);
-
 	/* Breadcrumb colours */
 	--wzkb-breadcrumb-bg: var(--wzkb-bg-lighter);
 	--wzkb-breadcrumb-text: var(--wzkb-color-text);
 	--wzkb-breadcrumb-link: var(--wzkb-color-primary);
 	--wzkb-breadcrumb-separator: var(--wzkb-color-text-light);
 	--wzkb-breadcrumb-border: var(--wzkb-border-light);
-
 	/* Interactive surfaces */
 	--wzkb-search-submit-bg: var(--wzkb-fill-accent);
 	--wzkb-search-submit-bg-hover: var(--wzkb-fill-accent-hover);
@@ -90,20 +76,27 @@
 		var(--wzkb-color-primary) 8%,
 		transparent
 	);
-
 	/* Layout variables */
 	--wzkb-wrapper-max-width: 1280px;
 	--wzkb-border-radius-sm: 6px;
 	--wzkb-border-radius-md: 10px;
 	--wzkb-border-radius-lg: 16px;
 	--wzkb-border-radius-xl: 20px;
-
 	/* Transitions */
 	--wzkb-transition-fast: 150ms;
 	--wzkb-transition-base: 250ms;
 	--wzkb-transition-slow: 350ms;
 }
 
+/**
+ * Vibrant Style for Knowledge Base
+ *
+ * Contemporary design with bold typography, vibrant accents, and smooth interactions.
+ * Emphasises clarity, scanability, and visual hierarchy.
+ *
+ * @package WebberZone\Knowledge_Base
+ */
+/* CSS Variables for Vibrant Style */
 /* Category archive - single section view */
 .wzkb-category-archive.wzkb {
 	display: block;
@@ -143,28 +136,23 @@
 		--wzkb-columns: 2;
 	}
 }
-
 @media (max-width: 768px) {
 	.wzkb,
 	.wzkb-product-grid {
 		--wzkb-columns: 1;
 	}
-
 	.wzkb-product-grid {
 		grid-template-columns: 1fr;
 		gap: 20px;
 	}
-
 	.wzkb-product-grid-wrapper {
 		padding: 24px 16px;
 	}
-
 	body.wzkb-sidebar-enabled .wzkb-wrap {
 		grid-template-columns: 1fr !important;
 		margin: 0 16px;
 	}
 }
-
 .wzkb-master-section,
 .section {
 	display: contents;
@@ -172,7 +160,7 @@
 
 /* Product styling */
 .wzkb-product {
-	grid-column: 1 / -1;
+	grid-column: 1/-1;
 	clear: both;
 	display: block;
 	margin-bottom: 40px;
@@ -201,7 +189,7 @@
 	letter-spacing: -0.025em;
 	margin: 0 0 16px 0;
 	padding: 0;
-	grid-column: 1 / -1;
+	grid-column: 1/-1;
 	color: var(--wzkb-color-text);
 	position: relative;
 	display: inline-block;
@@ -285,7 +273,7 @@
 	padding: 16px 20px;
 	margin-bottom: 24px;
 	border-radius: var(--wzkb-border-radius-md);
-	grid-column: 1 / -1;
+	grid-column: 1/-1;
 }
 
 .wzkb .wzkb-section-name-level-0,
@@ -577,7 +565,6 @@ body.wzkb-sidebar-enabled .wzkb-wrap {
 		max-width: none;
 	}
 }
-
 body.wzkb-sidebar-enabled #wzkb-content-primary {
 	width: 100%;
 	max-width: none;
@@ -644,8 +631,8 @@ body.single-wz_knowledgebase .nav-next {
 input[type="search"].wzkb-search-field {
 	border: none;
 	color: var(--wzkb-color-text);
-	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-		sans-serif;
+	font-family:
+		-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 	font-size: 1em;
 	font-weight: 500;
 	padding: 14px 48px 14px 20px;
@@ -676,8 +663,8 @@ input[type="submit"].wzkb-search-submit {
 	cursor: pointer;
 	transition: all var(--wzkb-transition-base) ease;
 	min-width: 80px;
-	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-		sans-serif;
+	font-family:
+		-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 input[type="submit"].wzkb-search-submit:hover {
@@ -857,7 +844,7 @@ nav.pagination {
 	margin-top: 32px;
 	display: block !important;
 	width: 100% !important;
-	grid-column: 1 / -1 !important;
+	grid-column: 1/-1 !important;
 	position: relative;
 	overflow: hidden;
 }
@@ -964,7 +951,7 @@ nav.pagination {
 	margin-bottom: 20px;
 	overflow: hidden;
 	border-radius: 6px;
-	aspect-ratio: 16 / 9;
+	aspect-ratio: 16/9;
 }
 
 .wzkb-product-card-image img {
@@ -979,7 +966,7 @@ nav.pagination {
 	margin: 16px 0;
 	overflow: hidden;
 	border-radius: 8px;
-	aspect-ratio: 16 / 9;
+	aspect-ratio: 16/9;
 }
 
 .wzkb-section-thumbnail img {
@@ -1033,13 +1020,11 @@ nav.pagination {
 		grid-template-columns: repeat(2, 1fr);
 	}
 }
-
 @media (max-width: 600px) {
 	.wzkb-search-results-grid {
 		grid-template-columns: 1fr;
 	}
 }
-
 /* Card */
 .wzkb-search-result-card {
 	background: var(--wzkb-bg-white);
@@ -1105,7 +1090,7 @@ nav.pagination {
 /* Excerpt: full width below image and title */
 .wzkb-search-result-card:has(.wzkb-search-result-thumb-link)
 	.wzkb-article-excerpt {
-	grid-column: 1 / -1;
+	grid-column: 1/-1;
 	grid-row: 2;
 }
 
@@ -1320,19 +1305,16 @@ figure.wzkb-search-result-thumb-link {
 		--wzkb-space-header-gap: var(--wzkb-space-md);
 		--wzkb-space-section-gap: var(--wzkb-space-md);
 	}
-
 	.wzkb_breadcrumb {
 		margin-block: var(--wzkb-space-md) 0;
 		padding: 10px 14px;
 		font-size: 14px;
 	}
-
 	.wzkb-search-form {
 		margin-block-start: var(--wzkb-space-lg);
 		margin-block-end: var(--wzkb-space-lg);
 		font-size: 1rem;
 	}
-
 	.wzkb-search-form input[type="search"].wzkb-search-field,
 	.wzkb-search-form .wzkb-search-field,
 	.wzkb-search-form input[type="submit"].wzkb-search-submit,
@@ -1340,78 +1322,64 @@ figure.wzkb-search-result-thumb-link {
 		font-size: 16px;
 		padding-block: 12px;
 	}
-
 	.wzkb-search-form input[type="search"].wzkb-search-field,
 	.wzkb-search-form .wzkb-search-field {
 		padding-inline: 44px 14px;
 		background-size: 20px 20px;
 		background-position: 12px center;
 	}
-
 	.wzkb-search-form input[type="submit"].wzkb-search-submit,
 	.wzkb-search-form .wzkb-search-submit {
 		padding-inline: 14px;
 	}
-
 	.wzkb-wrap .page-header {
 		margin: 0 0 var(--wzkb-space-lg);
 	}
-
 	.wzkb-wrap .page-title {
 		margin: 0;
 		line-height: 1.25;
 	}
-
 	.wzkb {
 		margin-block-start: 0;
 		gap: var(--wzkb-space-section-gap);
 	}
-
 	.wzkb .wzkb-section-name-level-1:first-child {
 		margin-top: 0;
 	}
-
 	.wzkb-section-wrapper > .wzkb-section {
 		margin-block-start: 0;
 	}
-
 	.wzkb .wzkb-section-name {
 		grid-template-columns: 1fr;
 		align-items: start;
 		margin-block-end: var(--wzkb-space-md);
 	}
-
 	.wzkb .wzkb-section-name > a,
 	.wzkb .wzkb-section-title-text {
 		grid-column: 1;
 	}
-
 	.wzkb-section-count {
 		grid-column: 1;
 		grid-row: 2;
 		justify-self: start;
 		margin-block-start: var(--wzkb-space-xs);
 	}
-
 	/* Archive section headers: title | badge on one row (incl. nested). */
 	.wzkb .wzkb-section-name.wzkb-section-name-level-1,
 	.wzkb .wzkb-section-name.wzkb-section-name-level-2 {
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: center;
 	}
-
 	.wzkb .wzkb-section-name.wzkb-section-name-level-1 {
 		margin-block-end: 0;
 		font-size: 1.125rem;
 		line-height: 1.3;
 		padding: 10px 12px;
 	}
-
 	.wzkb .wzkb-section-name.wzkb-section-name-level-2 {
 		font-size: 1.0625rem;
 		padding-bottom: 6px;
 	}
-
 	.wzkb .wzkb-section-name.wzkb-section-name-level-1 .wzkb-section-title-text,
 	.wzkb .wzkb-section-name.wzkb-section-name-level-1 > a,
 	.wzkb .wzkb-section-name.wzkb-section-name-level-2 .wzkb-section-title-text,
@@ -1419,7 +1387,6 @@ figure.wzkb-search-result-thumb-link {
 		grid-column: 1;
 		grid-row: 1;
 	}
-
 	.wzkb .wzkb-section-name.wzkb-section-name-level-1 .wzkb-section-count,
 	.wzkb .wzkb-section-name.wzkb-section-name-level-2 .wzkb-section-count {
 		grid-column: 2;
@@ -1431,7 +1398,6 @@ figure.wzkb-search-result-thumb-link {
 		padding: 4px 10px;
 		min-width: 28px;
 	}
-
 	.wzkb-category-archive .wzkb-section-wrapper .wzkb-section {
 		margin-bottom: 0;
 	}
@@ -1463,12 +1429,12 @@ body.wzkb-sidebar-enabled:has(#wzkb-sidebar-primary) .wzkb-wrap {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
 }
+
 /* Tablet: stack KB sidebar and use one archive column when the sidebar is on @since 3.3.1 */
 @media (max-width: 1024px) {
 	body.wzkb-sidebar-enabled:has(#wzkb-sidebar-primary) .wzkb-wrap {
 		grid-template-columns: 1fr;
 	}
-
 	body.wzkb-sidebar-enabled .wzkb,
 	body.wzkb-sidebar-enabled .wzkb-product-grid {
 		--wzkb-columns: 1;
