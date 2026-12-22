@@ -27,7 +27,7 @@ final class Article_List {
 	/**
 	 * Build an article list and its default title.
 	 *
-	 * @param bool $popular      Prefer the Top 10 ranking.
+	 * @param bool $popular      Use the Top 10 ranking rather than recent articles.
 	 * @param int  $limit        Number of articles.
 	 * @param bool $show_excerpt Whether to display excerpts.
 	 * @return array{title: string, html: string}
@@ -71,8 +71,7 @@ final class Article_List {
 			}
 		}
 
-		$is_ranked = ! empty( $posts );
-		if ( ! $is_ranked ) {
+		if ( ! $popular ) {
 			$query = new \WP_Query(
 				$args + array(
 					'orderby' => array(
@@ -97,7 +96,7 @@ final class Article_List {
 		}
 
 		return array(
-			'title' => $is_ranked ? __( 'Popular Articles', 'knowledgebase' ) : __( 'Recent Articles', 'knowledgebase' ),
+			'title' => $popular ? __( 'Popular Articles', 'knowledgebase' ) : __( 'Recent Articles', 'knowledgebase' ),
 			'html'  => '' !== $items ? '<ul class="wzkb-article-list">' . $items . '</ul>' : '',
 		);
 	}

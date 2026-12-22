@@ -41,6 +41,9 @@ class Recent_Articles_Widget extends \WP_Widget {
 	 */
 	public function form( $instance ) {
 		?>
+		<?php if ( static::POPULAR && ! class_exists( '\Top_Ten_Query' ) ) : ?>
+			<p><?php esc_html_e( 'Activate Top 10 to display Popular Articles.', 'knowledgebase' ); ?></p>
+		<?php endif; ?>
 		<p>
 			<label>
 				<?php esc_html_e( 'Title (optional)', 'knowledgebase' ); ?>

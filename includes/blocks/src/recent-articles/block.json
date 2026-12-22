@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "knowledgebase/recent-articles",
+	"title": "Recent Articles",
+	"category": "knowledgebase",
+	"icon": "list-view",
+	"description": "Display the latest published Knowledge Base articles.",
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"limit": {
+			"type": "number",
+			"default": 5
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"default": false
+		},
+		"showHeading": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"textdomain": "knowledgebase",
+	"editorScript": "file:./index.js"
+}

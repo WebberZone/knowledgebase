@@ -2,43 +2,28 @@ import { registerBlockType } from '@wordpress/blocks';
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import {
 	Disabled,
+	Notice,
 	PanelBody,
 	RangeControl,
-	SelectControl,
 	TextControl,
 	ToggleControl,
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import ServerSideRender from '@wordpress/server-side-render';
-import metadata from './block.json';
 
-const modes = [
-	{ value: 'recent', label: __( 'Recent Articles', 'knowledgebase' ) },
-	{ value: 'popular', label: __( 'Popular Articles', 'knowledgebase' ) },
-];
+export function articleListEdit( blockName ) {
+	const popular = blockName === 'knowledgebase/popular-articles';
+	const emptyPreview = popular ? () => (
+		<Notice status="info" isDismissible={ false }>
+			{ __( 'Popular Articles requires Top 10 and recorded article views.', 'knowledgebase' ) }
+		</Notice>
+	) : undefined;
 
-registerBlockType( metadata.name, {
-	...metadata,
-	variations: modes.map( ( { value, label } ) => ( {
-		name: value,
-		title: label,
-		attributes: { mode: value },
-		isActive: [ 'mode' ],
-		isDefault: value === 'recent',
-		scope: [ 'inserter' ],
-	} ) ),
-	edit( { attributes, setAttributes } ) {
+	return function ArticleListEdit( { attributes, setAttributes } ) {
 		return (
 			<div { ...useBlockProps() }>
 				<InspectorControls>
 					<PanelBody title={ __( 'Article List Settings', 'knowledgebase' ) }>
-						<SelectControl
-							label={ __( 'Display', 'knowledgebase' ) }
-							value={ attributes.mode }
-							options={ modes }
-							onChange={ ( mode ) => setAttributes( { mode } ) }
-							help={ attributes.mode === 'popular' ? __( 'Uses Top 10 view counts when available. Otherwise shows recent articles.', 'knowledgebase' ) : undefined }
-						/>
 						<RangeControl
 							label={ __( 'Number of articles', 'knowledgebase' ) }
 							min={ 1 }
@@ -66,9 +51,9 @@ registerBlockType( metadata.name, {
 					</PanelBody>
 				</InspectorControls>
 				<Disabled>
-					<ServerSideRender block={ metadata.name } attributes={ attributes } />
+					<ServerSideRender block={ blockName } attributes={ attributes } EmptyResponsePlaceholder={ emptyPreview } />
 				</Disabled>
 			</div>
 		);
-	},
-} );
+	};
+}

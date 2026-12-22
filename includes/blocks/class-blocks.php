@@ -83,15 +83,16 @@ class Blocks {
 	 */
 	public function register_blocks() {
 		$blocks = array(
-			'kb'           => 'render_kb_block',
-			'alerts'       => 'render_alerts_block',
-			'articles'     => 'render_articles_block',
-			'article-list' => 'render_article_list_block',
-			'breadcrumb'   => 'render_breadcrumb_block',
-			'sections'     => 'render_sections_block',
-			'products'     => 'render_products_block',
-			'related'      => 'render_related_block',
-			'search'       => 'render_search_block',
+			'kb'               => 'render_kb_block',
+			'alerts'           => 'render_alerts_block',
+			'articles'         => 'render_articles_block',
+			'recent-articles'  => 'render_article_list_block',
+			'popular-articles' => 'render_article_list_block',
+			'breadcrumb'       => 'render_breadcrumb_block',
+			'sections'         => 'render_sections_block',
+			'products'         => 'render_products_block',
+			'related'          => 'render_related_block',
+			'search'           => 'render_search_block',
 		);
 
 		/**
@@ -458,12 +459,14 @@ class Blocks {
 	/**
 	 * Render the popular or recent article list.
 	 *
-	 * @param array $attributes Block attributes.
+	 * @param array     $attributes Block attributes.
+	 * @param string    $content    Saved block content.
+	 * @param \WP_Block $block      Block instance.
 	 * @return string
 	 */
-	public function render_article_list_block( $attributes ): string {
+	public function render_article_list_block( $attributes, $content, $block ): string {
 		$list = \WebberZone\Knowledge_Base\Frontend\Article_List::render(
-			'popular' === ( $attributes['mode'] ?? 'recent' ),
+			'knowledgebase/popular-articles' === $block->name,
 			(int) ( $attributes['limit'] ?? 5 ),
 			! empty( $attributes['showExcerpt'] )
 		);

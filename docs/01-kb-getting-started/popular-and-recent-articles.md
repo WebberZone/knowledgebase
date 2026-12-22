@@ -18,6 +18,6 @@ Use **Popular Articles** or **Recent Articles** to show a list of published Know
 
 ## How Popular Articles works
 
-**Popular Articles** ranks published Knowledge Base articles by their recorded [Top 10](https://wordpress.org/plugins/top-10/) views on the current site. Top 10 can be Free or Pro. When Top 10 is inactive or has no counts for published articles, the list shows recent articles and the default heading changes to **Recent Articles**. A custom title remains unchanged.
+**Popular Articles** ranks published Knowledge Base articles by their recorded [Top 10](https://wordpress.org/plugins/top-10/) views on the current site. Top 10 can be Free or Pro. When Top 10 is inactive or has no recorded article views, the Popular Articles block and widget do not appear on the public site. The block editor explains the requirement.
 
 **Recent Articles** sorts by publication date, newest first, and does not require Top 10. Both lists exclude password-protected articles.
