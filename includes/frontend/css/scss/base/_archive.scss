@@ -1,3 +1,8 @@
+// Optional visual insets for bordered article rows; the list grid stays shared.
+$article-row-inset: 0 !default;
+$article-marker-size: 20px !default;
+$center-article-marker: false !default;
+
 :root {
 	--wzkb-wrapper-max-width: 1280px;
 }
@@ -92,17 +97,23 @@
 }
 .wzkb-articles-list li {
 	margin: 0;
-	padding: 0;
+	padding: $article-row-inset;
 	position: relative;
 	display: grid;
-	grid-template-columns: 20px minmax(0, 1fr);
+	grid-template-columns: $article-marker-size minmax(0, 1fr);
 	column-gap: 10px;
 	list-style-type: none !important;
 }
 .wzkb-articles-list li:before {
-	display: inline-block;
-	width: 20px;
-	height: 20px;
+	@if $center-article-marker {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	} @else {
+		display: inline-block;
+	}
+	width: $article-marker-size;
+	height: $article-marker-size;
 	grid-column: 1;
 	grid-row: 1;
 	vertical-align: top;

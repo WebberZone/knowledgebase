@@ -1,5 +1,5 @@
 // The one geometry entry point used by every preset.
-@use "archive";
+@forward "archive" show $article-row-inset, $article-marker-size, $center-article-marker;
 @use "components";
 @use "search";
 @use "layout-responsive";
