@@ -21,11 +21,11 @@ if ( ! defined( 'WPINC' ) ) {
 class Styles_Handler {
 
 	/**
-	 * Handles that already have the product grid inline CSS in this request.
+	 * Handles that already have the saved style settings in this request.
 	 *
 	 * @var array<string, bool>
 	 */
-	private static array $article_grid_styles_added = array();
+	private static array $inline_styles_added = array();
 
 	/**
 	 * Constructor class.
@@ -156,88 +156,19 @@ class Styles_Handler {
 	 * @param string $handle Style handle.
 	 */
 	public static function add_common_inline_styles( $handle ) {
-		$is_article_grid = 'grid_articles' === wzkb_get_option( 'product_archive_layout', 'sections' );
-		if ( $is_article_grid && isset( self::$article_grid_styles_added[ $handle ] ) ) {
+		if ( isset( self::$inline_styles_added[ $handle ] ) ) {
 			return;
 		}
+
+		$columns = max( 1, min( 4, absint( wzkb_get_option( 'columns', 2 ) ) ) );
+		wp_add_inline_style( $handle, sprintf( ':root { --wzkb-columns-user: %d; }', $columns ) );
+
 		$custom_css = wzkb_get_option( 'custom_css' );
 		if ( ! empty( $custom_css ) ) {
 			wp_add_inline_style( $handle, esc_html( $custom_css ) );
 		}
 
-		$columns = absint( wzkb_get_option( 'columns', 2 ) );
-		if ( $columns < 1 ) {
-			$columns = 1;
-		} elseif ( $columns > 4 ) {
-			$columns = 4;
-		}
-
-		// User column count on :root so preset @media rules can override .wzkb on small screens.
-		// Setting --wzkb-columns directly on .wzkb here previously beat every mobile breakpoint in the stylesheets.
-		$columns_css = sprintf(
-			'.wzkb-product-articles--full-width { grid-column: 1 / -1; }' . PHP_EOL .
-			':root { --wzkb-columns-user: %1$d; }' . PHP_EOL .
-			'.wzkb, .wzkb-product-grid { --wzkb-columns: var(--wzkb-columns-user, %1$d); }' . PHP_EOL .
-			'@media (max-width: 1024px) {' . PHP_EOL .
-			'	body.wzkb-sidebar-enabled .wzkb,' . PHP_EOL .
-			'	body.wzkb-sidebar-enabled .wzkb-product-grid { --wzkb-columns: 1; }' . PHP_EOL .
-			'}' . PHP_EOL .
-			'@media (max-width: 782px) {' . PHP_EOL .
-			'	.wzkb, .wzkb-product-grid { --wzkb-columns: 1; }' . PHP_EOL .
-			'}',
-			$columns
-		);
-		wp_add_inline_style( $handle, $columns_css );
-
-		if ( $is_article_grid ) {
-			$article_grid_css = <<<'CSS'
-.wzkb .wzkb-product-article-grid {
-	display: grid;
-	grid-template-columns: repeat(var(--wzkb-columns, 2), minmax(0, 1fr));
-	grid-column: 1 / -1;
-	gap: 1rem;
-	align-items: start;
-}
-.wzkb .wzkb-product-article-card {
-	min-width: 0;
-	border: 1px solid var(--wzkb-border-light, #ddd);
-	border-radius: 0.75rem;
-	padding: 1.25rem;
-	overflow-wrap: anywhere;
-}
-.wzkb .wzkb-product-article-card .wzkb-product-title {
-	font-size: 1.35rem;
-	margin: 0 0 0.75rem;
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto;
-	align-items: center;
-	gap: 0.75rem;
-}
-.wzkb .wzkb-product-article-card .wzkb-product-count {
-	grid-column: 2;
-	grid-row: 1;
-	justify-self: end;
-	align-self: center;
-	margin: 0;
-}
-@media (max-width: 782px) {
-	.wzkb .wzkb-product-article-card .wzkb-product-count {
-		font-size: 12px;
-		padding: 4px 10px;
-		min-width: 28px;
-	}
-}
-.wzkb .wzkb-product-article-card .wzkb-product-description {
-	font-size: 1rem;
-}
-.wzkb .wzkb-product-article-card .section.group {
-	grid-template-columns: minmax(0, 1fr);
-}
-CSS;
-			if ( wp_add_inline_style( $handle, $article_grid_css ) ) {
-				self::$article_grid_styles_added[ $handle ] = true;
-			}
-		}
+		self::$inline_styles_added[ $handle ] = true;
 	}
 
 	/**

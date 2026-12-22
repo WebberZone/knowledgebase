@@ -72,7 +72,7 @@ ncu -u && pnpm install   # Update dependencies to latest and reinstall
 
 Individual block builds: `pnpm run build:[kb|articles|sections|products|search|breadcrumb|related|alerts|rating|toc|section-tree]`
 
-> **Archive presets:** Edit `includes/frontend/css/scss/` or `includes/pro/frontend/css/scss/`, not generated files under `css/styles/`. Run `pnpm run build:assets:presets` and commit the generated CSS, minified CSS and both RTL variants.
+> **Knowledge Base presets:** Follow the [shared layout and skin rules in AGENTS.md](AGENTS.md#javascript--blocks).
 >
 > **After editing any non-block JS or CSS** (files in `includes/admin/js/`, `includes/admin/css/`, `includes/admin/settings/js/`, `includes/frontend/css/`, `includes/pro/frontend/css/`, etc.), run `node build-assets.js` to regenerate `.min.js`, `.min.css`, and `-rtl` variants. Never hand-edit minified or RTL files directly.
 >

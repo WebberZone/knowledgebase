@@ -1,6 +1,4 @@
 /*! Generated Vibrant preset; source: ../scss/skins/vibrant.scss. */
 @use "../tokens/vibrant";
-@use "vibrant-chrome";
-@use "../base/layout-responsive";
-
-@include layout-responsive.layout($bar-header: true);
+@use "../base/layout";
+@use "vibrant-appearance";
