@@ -83,14 +83,15 @@ class Blocks {
 	 */
 	public function register_blocks() {
 		$blocks = array(
-			'kb'         => 'render_kb_block',
-			'alerts'     => 'render_alerts_block',
-			'articles'   => 'render_articles_block',
-			'breadcrumb' => 'render_breadcrumb_block',
-			'sections'   => 'render_sections_block',
-			'products'   => 'render_products_block',
-			'related'    => 'render_related_block',
-			'search'     => 'render_search_block',
+			'kb'           => 'render_kb_block',
+			'alerts'       => 'render_alerts_block',
+			'articles'     => 'render_articles_block',
+			'article-list' => 'render_article_list_block',
+			'breadcrumb'   => 'render_breadcrumb_block',
+			'sections'     => 'render_sections_block',
+			'products'     => 'render_products_block',
+			'related'      => 'render_related_block',
+			'search'       => 'render_search_block',
 		);
 
 		/**
@@ -452,6 +453,28 @@ class Blocks {
 	 */
 	public function render_alerts_block( $attributes, $content ) {
 		return wp_kses_post( $content );
+	}
+
+	/**
+	 * Render the popular or recent article list.
+	 *
+	 * @param array $attributes Block attributes.
+	 * @return string
+	 */
+	public function render_article_list_block( $attributes ): string {
+		$list = \WebberZone\Knowledge_Base\Frontend\Article_List::render(
+			'popular' === ( $attributes['mode'] ?? 'recent' ),
+			(int) ( $attributes['limit'] ?? 5 ),
+			! empty( $attributes['showExcerpt'] )
+		);
+		if ( '' === $list['html'] ) {
+			return '';
+		}
+
+		$title   = '' !== ( $attributes['title'] ?? '' ) ? $attributes['title'] : $list['title'];
+		$heading = ( $attributes['showHeading'] ?? true ) ? '<h2>' . esc_html( $title ) . '</h2>' : '';
+
+		return '<div ' . get_block_wrapper_attributes() . '>' . $heading . $list['html'] . '</div>';
 	}
 
 	/**

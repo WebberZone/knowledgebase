@@ -301,6 +301,8 @@ final class Main {
 	 */
 	public function register_widgets() {
 		register_widget( '\WebberZone\Knowledge_Base\Widgets\Articles_Widget' );
+		register_widget( Widgets\Recent_Articles_Widget::class );
+		register_widget( Widgets\Popular_Articles_Widget::class );
 		register_widget( '\WebberZone\Knowledge_Base\Widgets\Sections_Widget' );
 		register_widget( '\WebberZone\Knowledge_Base\Widgets\Breadcrumb_Widget' );
 		register_widget( '\WebberZone\Knowledge_Base\Widgets\Products_Widget' );

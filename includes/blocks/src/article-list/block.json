@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "knowledgebase/article-list",
+	"title": "Knowledge Base Article List",
+	"category": "knowledgebase",
+	"icon": "list-view",
+	"description": "Display popular or recent Knowledge Base articles.",
+	"supports": { "html": false },
+	"attributes": {
+		"mode": { "type": "string", "enum": ["recent", "popular"], "default": "recent" },
+		"limit": { "type": "number", "default": 5 },
+		"title": { "type": "string", "default": "" },
+		"showExcerpt": { "type": "boolean", "default": false },
+		"showHeading": { "type": "boolean", "default": true }
+	},
+	"textdomain": "knowledgebase",
+	"editorScript": "file:./index.js"
+}
