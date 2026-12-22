@@ -15,7 +15,7 @@ The **Help Widget** in [Knowledge Base Pro](https://webberzone.com/plugins/knowl
 
 ## Set up the Help Widget
 
-Go to **Knowledge Base → Settings → Pro** and turn on **Enable Help Widget** in the **Help Widget** section. From there you can:
+Go to **Knowledge Base → Settings → Help Widget** and turn on **Enable Help Widget**. From there you can:
 
 - show it on the **Entire Site** or **Knowledge Base Only**;
 - place the button at the bottom right or bottom left, as an icon, text or both;
