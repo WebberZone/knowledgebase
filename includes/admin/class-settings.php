@@ -620,7 +620,7 @@ class Settings {
 			if ( isset( $groups[ $key ] ) ) {
 				$settings[ $key . '_header' ] = array(
 					'id'   => $key . '_header',
-					'name' => $groups[ $key ],
+					'name' => '<h3>' . esc_html( $groups[ $key ] ) . '</h3>',
 					'type' => 'header',
 				);
 			}
