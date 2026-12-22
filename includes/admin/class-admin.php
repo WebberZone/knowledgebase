@@ -65,15 +65,6 @@ class Admin {
 	public Admin_Columns $admin_columns;
 
 	/**
-	 * Product Migrator class.
-	 *
-	 * @since 3.0.0
-	 *
-	 * @var Product_Migrator Product Migrator class.
-	 */
-	public Product_Migrator $product_migrator;
-
-	/**
 	 * Admin Notices API.
 	 *
 	 * @since 4.1.0
@@ -140,7 +131,6 @@ class Admin {
 		$this->cache                = new Cache();
 		$this->admin_columns        = new Admin_Columns();
 		$this->section_product_meta = new Section_Product_Meta();
-		$this->product_migrator     = new Product_Migrator();
 		$this->admin_notices_api    = new Admin_Notices_API();
 		$this->settings_wizard      = new Settings_Wizard();
 		$this->tools_page           = new Tools_Page();
@@ -183,8 +173,6 @@ class Admin {
 				'knowledgebase_page_wzkb-ratings',
 				'wz_knowledgebase_page_wzkb-content-gaps',
 				'knowledgebase_page_wzkb-content-gaps',
-				'wz_knowledgebase_page_wzkb-product-migration',
-				'knowledgebase_page_wzkb-product-migration',
 				'wz_knowledgebase_page_wzkb-plugin-importers',
 				'knowledgebase_page_wzkb-plugin-importers',
 				'wz_knowledgebase_page_wzkb_wizard',
@@ -202,7 +190,6 @@ class Admin {
 				'wzkb-github',
 				'wzkb-ratings',
 				'wzkb-content-gaps',
-				'wzkb-product-migration',
 				'wzkb-plugin-importers',
 				'wzkb_wizard',
 			),
@@ -291,7 +278,7 @@ class Admin {
 
 		if ( '' !== $page_param && in_array(
 			$page_param,
-			array( 'wzkb-settings', 'wzkb_tools_page', 'wzkb-github', 'wzkb-ratings', 'wzkb-product-migration', 'wzkb-plugin-importers', 'wzkb_wizard' ),
+			array( 'wzkb-settings', 'wzkb_tools_page', 'wzkb-github', 'wzkb-ratings', 'wzkb-plugin-importers', 'wzkb_wizard' ),
 			true
 		) ) {
 			return true;

@@ -197,6 +197,12 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 3.4.0 =
+
+**Removed**
+
+* The deprecated Product Migration Wizard. Existing products and article assignments are unchanged.
+
 = 3.3.8 =
 
 **Fixed**
