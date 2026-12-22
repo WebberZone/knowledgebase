@@ -14,9 +14,7 @@ namespace WebberZone\Knowledge_Base\Admin;
 use WebberZone\Knowledge_Base\Util\Hook_Registry;
 use WebberZone\Knowledge_Base\Admin\Settings\Settings_Wizard_API;
 use WebberZone\Knowledge_Base\Admin\Settings;
-
 use function WebberZone\Knowledge_Base\wzkb;
-use function WebberZone\Knowledge_Base\wzkb_current_user_can_manage_settings;
 
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
@@ -1116,7 +1114,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 	public function ajax_delete_sample_content() {
 		check_ajax_referer( 'wzkb_delete_sample_content', 'nonce' );
 
-		if ( ! wzkb_current_user_can_manage_settings() ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => esc_html__( 'Insufficient permissions.', 'knowledgebase' ) ) );
 		}
 
@@ -1217,7 +1215,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 	public function ajax_import_sample_content() {
 		check_ajax_referer( 'wzkb_import_sample_content', 'nonce' );
 
-		if ( ! wzkb_current_user_can_manage_settings() ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => esc_html__( 'Insufficient permissions.', 'knowledgebase' ) ) );
 		}
 
@@ -1234,7 +1232,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 	public function flush_permalinks() {
 		check_ajax_referer( 'wzkb_flush_permalinks', 'nonce' );
 
-		if ( ! wzkb_current_user_can_manage_settings() ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => esc_html__( 'Insufficient permissions.', 'knowledgebase' ) ) );
 		}
 

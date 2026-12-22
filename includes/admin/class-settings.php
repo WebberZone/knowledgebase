@@ -15,8 +15,6 @@ use WebberZone\Knowledge_Base\Pro\GitHub\API;
 use WebberZone\Knowledge_Base\Util\Hook_Registry;
 
 use function WebberZone\Knowledge_Base\wzkb;
-use function WebberZone\Knowledge_Base\wzkb_current_user_can_manage_settings;
-use function WebberZone\Knowledge_Base\wzkb_manage_settings_capability;
 
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
@@ -155,12 +153,10 @@ class Settings {
 		$this->menu_slug    = 'wzkb-settings';
 
 		Hook_Registry::add_action( 'admin_menu', array( $this, 'initialise_settings' ) );
-		Hook_Registry::add_action( 'admin_menu', array( $this, 'register_settings_save_handler' ), 12 );
 		Hook_Registry::add_action( 'admin_head', array( $this, 'admin_head' ), 11 );
 		Hook_Registry::add_filter( 'plugin_row_meta', array( $this, 'plugin_row_meta' ), 11, 2 );
 		Hook_Registry::add_filter( 'plugin_action_links_' . plugin_basename( WZKB_PLUGIN_FILE ), array( $this, 'plugin_actions_links' ) );
 		Hook_Registry::add_filter( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ), 99 );
-		Hook_Registry::add_filter( self::$prefix . '_settings_form_action', array( $this, 'get_settings_form_action' ), 10, 2 );
 
 		Hook_Registry::add_filter( self::$prefix . '_settings_sanitize', array( $this, 'change_settings_on_save' ), 99 );
 		Hook_Registry::add_action( 'init', array( $this, 'flush_rewrite_rules_if_pending' ), 999 );
@@ -286,79 +282,6 @@ class Settings {
 		);
 
 		$this->settings_api = new Settings\Settings_API( $this->settings_key, self::$prefix, $args );
-	}
-
-	/**
-	 * Register the save handler after the settings page has been added to the admin menu.
-	 */
-	public function register_settings_save_handler() {
-		if ( empty( $this->settings_api->settings_page ) || 'manage_options' === wzkb_manage_settings_capability() ) {
-			return;
-		}
-
-		Hook_Registry::add_action( 'load-' . $this->settings_api->settings_page, array( $this, 'handle_settings_save' ) );
-	}
-
-	/**
-	 * Get the settings form action for filtered-capability settings pages.
-	 *
-	 * @param string $action      Form action.
-	 * @param string $settings_key Settings key.
-	 * @return string Form action.
-	 */
-	public function get_settings_form_action( $action, $settings_key ) {
-		if ( $this->settings_key !== $settings_key || 'manage_options' === wzkb_manage_settings_capability() ) {
-			return $action;
-		}
-
-		return admin_url( 'edit.php?post_type=wz_knowledgebase&page=' . $this->menu_slug );
-	}
-
-	/**
-	 * Save settings submitted through the Knowledge Base settings page.
-	 */
-	public function handle_settings_save() {
-		if ( ! isset( $_SERVER['REQUEST_METHOD'] ) || 'POST' !== $_SERVER['REQUEST_METHOD'] ) {
-			return;
-		}
-
-		if ( ! current_user_can( wzkb_manage_settings_capability() ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to manage these settings.', 'knowledgebase' ), '', array( 'response' => 403 ) );
-		}
-
-		if ( ! isset( $_POST['option_page'], $_POST['action'], $_POST[ $this->settings_key ] ) || ! is_string( $_POST['option_page'] ) || ! is_string( $_POST['action'] ) || ! hash_equals( $this->settings_key, wp_unslash( $_POST['option_page'] ) ) || 'update' !== wp_unslash( $_POST['action'] ) || ! is_array( $_POST[ $this->settings_key ] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- Require exact fixed Settings API fields before mutation.
-			wp_die( esc_html__( 'Invalid settings submission.', 'knowledgebase' ), '', array( 'response' => 400 ) );
-		}
-
-		check_admin_referer( $this->settings_key . '-options' );
-
-		$settings = wp_unslash( $_POST[ $this->settings_key ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- Registered setting sanitizers validate this fixed option.
-		update_option( $this->settings_key, $settings );
-
-		set_transient( 'settings_errors', get_settings_errors(), 30 );
-
-		$tab = 'features';
-		if ( isset( $_POST['_wp_http_referer'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
-			$referer = array();
-			parse_str( sanitize_text_field( wp_unslash( $_POST['_wp_http_referer'] ) ), $referer ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
-			if ( isset( $referer['tab'] ) && is_string( $referer['tab'] ) ) {
-				$referer_tab = sanitize_key( $referer['tab'] );
-				if ( isset( self::get_settings_sections()[ $referer_tab ] ) ) {
-					$tab = $referer_tab;
-				}
-			}
-		}
-
-		$redirect = add_query_arg(
-			array(
-				'tab'              => $tab,
-				'settings-updated' => 'true',
-			),
-			admin_url( 'edit.php?post_type=wz_knowledgebase&page=' . $this->menu_slug )
-		);
-
-		wp_safe_redirect( $redirect );
-		exit;
 	}
 
 	/**
@@ -577,7 +500,6 @@ class Settings {
 			'page_title'    => esc_html__( 'Knowledge Base Settings', 'knowledgebase' ),
 			'menu_title'    => esc_html__( 'Settings', 'knowledgebase' ),
 			'menu_slug'     => $this->menu_slug,
-			'capability'    => wzkb_manage_settings_capability(),
 		);
 
 		return $menus;
@@ -1994,7 +1916,7 @@ class Settings {
 			);
 		}
 
-		if ( ! wzkb_current_user_can_manage_settings() ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error(
 				array(
 					'message' => 'Insufficient permissions.',
@@ -2096,7 +2018,7 @@ class Settings {
 	public function handle_clear_github_repos_cache(): void {
 		check_ajax_referer( 'wzkb-admin', 'nonce' );
 
-		if ( ! wzkb_current_user_can_manage_settings() ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => esc_html__( 'Insufficient permissions.', 'knowledgebase' ) ) );
 		}
 
