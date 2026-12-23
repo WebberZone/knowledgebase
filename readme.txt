@@ -210,6 +210,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 **Fixed**
 
 * Cached term queries refresh when a section moves between products without accumulating versioned transient keys.
+* Article editors with custom post type permissions can save product and section assignments.
 
 **Removed**
 

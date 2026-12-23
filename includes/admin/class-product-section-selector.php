@@ -79,8 +79,8 @@ class Product_Section_Selector {
 						),
 					),
 				),
-				'auth_callback'     => static function () {
-					return current_user_can( 'edit_posts' );
+				'auth_callback'     => static function ( $_allowed, $_meta_key, $post_id, $user_id ) {
+					return user_can( $user_id, 'edit_post', $post_id );
 				},
 				'default'           => array(),
 			)
@@ -101,8 +101,8 @@ class Product_Section_Selector {
 						),
 					),
 				),
-				'auth_callback'     => static function () {
-					return current_user_can( 'edit_posts' );
+				'auth_callback'     => static function ( $_allowed, $_meta_key, $post_id, $user_id ) {
+					return user_can( $user_id, 'edit_post', $post_id );
 				},
 				'default'           => array(),
 			)
