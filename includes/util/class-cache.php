@@ -75,8 +75,9 @@ class Cache {
 		$rows_deleted = 0;
 
 		$default_meta_keys = self::get_keys( $failed );
+		$clear_all         = empty( $meta_keys );
 
-		if ( ! empty( $meta_keys ) ) {
+		if ( ! $clear_all ) {
 			$meta_keys = array_intersect( $default_meta_keys, (array) $meta_keys );
 		} else {
 			$meta_keys = $default_meta_keys;
@@ -99,7 +100,57 @@ class Cache {
 			}
 		}
 
+		if ( $clear_all ) {
+			$rows_deleted += self::delete_fetch_terms_transients( $failed );
+		}
+
 		return $rows_deleted;
+	}
+
+	/**
+	 * Delete cached Display::fetch_terms() transients.
+	 *
+	 * @since 3.3.8
+	 *
+	 * @param bool $failed Whether a database operation failed, passed by reference.
+	 * @return int Number of transients deleted.
+	 */
+	private static function delete_fetch_terms_transients( &$failed = null ) {
+		global $wpdb;
+
+		$transient_like = $wpdb->esc_like( '_transient_wzkb_fetch_terms_' ) . '%';
+		$timeout_like   = $wpdb->esc_like( '_transient_timeout_wzkb_fetch_terms_' ) . '%';
+
+		$option_names = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->prepare(
+				"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+				$transient_like,
+				$timeout_like
+			)
+		);
+
+		if ( '' !== $wpdb->last_error ) {
+			$failed = true;
+			return 0;
+		}
+
+		$deleted = 0;
+
+		foreach ( (array) $option_names as $option_name ) {
+			if ( 0 === strpos( $option_name, '_transient_timeout_' ) ) {
+				$transient = substr( $option_name, strlen( '_transient_timeout_' ) );
+			} elseif ( 0 === strpos( $option_name, '_transient_' ) ) {
+				$transient = substr( $option_name, strlen( '_transient_' ) );
+			} else {
+				continue;
+			}
+
+			if ( delete_transient( $transient ) ) {
+				++$deleted;
+			}
+		}
+
+		return $deleted;
 	}
 
 	/**

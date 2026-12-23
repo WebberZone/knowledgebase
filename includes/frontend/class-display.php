@@ -265,22 +265,27 @@ class Display {
 		}
 
 		$cache_enabled = ! empty( self::get_cached_option( 'cache' ) );
-		$terms         = false;
 		if ( $cache_enabled ) {
-			// Create a transient-based cache key for non-term-specific queries.
 			$lang          = Language_Handler::get_current_language();
+			$version       = Cache::get_content_version();
 			$transient_key = 'wzkb_fetch_terms_' . md5( wp_json_encode( $args ) . '_' . $lang );
-
-			// Try to get from transient cache first.
-			$terms = get_transient( $transient_key );
+			$cached        = get_transient( $transient_key );
+			if ( is_array( $cached ) && ( $cached['version'] ?? 0 ) === $version && isset( $cached['terms'] ) ) {
+				return $cached['terms'];
+			}
 		}
 
-		if ( false === $terms ) {
-			$terms = get_terms( $args );
-			if ( $cache_enabled && ! is_wp_error( $terms ) ) {
-				$cache_expiry = (int) self::get_cached_option( 'cache_expiry', self::DEFAULT_CACHE_TIME );
-				set_transient( $transient_key, $terms, $cache_expiry );
-			}
+		$terms = get_terms( $args );
+		if ( $cache_enabled && ! is_wp_error( $terms ) ) {
+			$cache_expiry = (int) self::get_cached_option( 'cache_expiry', self::DEFAULT_CACHE_TIME );
+			set_transient(
+				$transient_key,
+				array(
+					'version' => $version,
+					'terms'   => $terms,
+				),
+				$cache_expiry
+			);
 		}
 
 		return $terms;

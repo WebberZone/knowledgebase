@@ -199,6 +199,18 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 3.4.0 =
 
+**Added**
+
+* [Pro] Section Tree block product selector, optional product-specific visibility and current-item highlighting.
+
+**Changed**
+
+* [Pro] Section Tree product sections respect stored section order and custom term query filters.
+
+**Fixed**
+
+* Cached term queries refresh when a section moves between products without accumulating versioned transient keys.
+
 **Removed**
 
 * The deprecated Product Migration Wizard. Existing products and article assignments are unchanged.

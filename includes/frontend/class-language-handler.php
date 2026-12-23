@@ -63,7 +63,7 @@ class Language_Handler {
 		}
 
 		// WPML.
-		if ( defined( 'ICL_SITEPRESS_VERSION' ) ) {
+		if ( defined( 'ICL_SITEPRESS_VERSION' ) || false !== has_filter( 'wpml_object_id' ) ) {
 			return (int) apply_filters( 'wpml_object_id', $term_id, $taxonomy, true );
 		}
 

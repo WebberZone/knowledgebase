@@ -67,7 +67,9 @@ class REST_Controller {
 		Hook_Registry::add_action( 'created_term', array( $this, 'maybe_bump_on_term_change' ), 10, 3 );
 		Hook_Registry::add_action( 'edited_term', array( $this, 'maybe_bump_on_term_change' ), 10, 3 );
 		Hook_Registry::add_action( 'delete_term', array( $this, 'maybe_bump_on_term_change' ), 10, 5 );
+		Hook_Registry::add_action( 'added_term_meta', array( $this, 'maybe_bump_on_term_meta_update' ), 10, 3 );
 		Hook_Registry::add_action( 'updated_term_meta', array( $this, 'maybe_bump_on_term_meta_update' ), 10, 3 );
+		Hook_Registry::add_action( 'deleted_term_meta', array( $this, 'maybe_bump_on_term_meta_update' ), 10, 3 );
 	}
 
 	/**
@@ -1265,7 +1267,7 @@ class REST_Controller {
 	}
 
 	/**
-	 * Maybe bump cache when section meta updated.
+	 * Maybe bump cache when section product assignment changes.
 	 *
 	 * @param int    $meta_id  Meta ID.
 	 * @param int    $term_id  Term ID.

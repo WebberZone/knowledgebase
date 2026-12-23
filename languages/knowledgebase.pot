@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-22T17:55:12+00:00\n"
+"POT-Creation-Date: 2026-12-23T08:37:17+00:00\n"
 "Project-Id-Version: WebberZone Knowledge Base 3.3.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/knowledgebase\n"
 "X-Domain: knowledgebase\n"
@@ -380,7 +380,7 @@ msgstr ""
 #. translators: %d: number of articles
 #. translators: %d: Number of articles within a section.
 #: includes/admin/class-plugin-importers.php:277
-#: includes/frontend/class-display.php:771
+#: includes/frontend/class-display.php:776
 #, php-format
 msgid "%d article"
 msgid_plural "%d articles"
@@ -2830,33 +2830,33 @@ msgstr ""
 msgid "No products found."
 msgstr ""
 
-#: includes/frontend/class-display.php:361
+#: includes/frontend/class-display.php:366
 msgid "Invalid product ID."
 msgstr ""
 
-#: includes/frontend/class-display.php:379
+#: includes/frontend/class-display.php:384
 msgid "No sections found for this product."
 msgstr ""
 
 #. translators: %s: Term ID
-#: includes/frontend/class-display.php:575
+#: includes/frontend/class-display.php:580
 #, php-format
 msgid "%s is not a valid section ID"
 msgstr ""
 
-#: includes/frontend/class-display.php:836
+#: includes/frontend/class-display.php:841
 msgid "Read more articles in "
 msgstr ""
 
 #. translators: %s: Number of articles in a product.
-#: includes/frontend/class-display.php:1180
+#: includes/frontend/class-display.php:1185
 #, php-format
 msgid "%s article"
 msgid_plural "%s articles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/frontend/class-display.php:1282
+#: includes/frontend/class-display.php:1287
 msgid "View articles"
 msgstr ""
 
@@ -3016,114 +3016,114 @@ msgstr ""
 msgid "Search Results for: %s"
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:108
+#: includes/rest/class-rest-controller.php:110
 msgid "Knowledge Base post ID."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:139
+#: includes/rest/class-rest-controller.php:141
 msgid "Search keywords."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:145
-#: includes/rest/class-rest-controller.php:1071
+#: includes/rest/class-rest-controller.php:147
+#: includes/rest/class-rest-controller.php:1073
 msgid "Filter by product term ID."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:149
-#: includes/rest/class-rest-controller.php:1075
+#: includes/rest/class-rest-controller.php:151
+#: includes/rest/class-rest-controller.php:1077
 msgid "Filter by section term ID."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:153
+#: includes/rest/class-rest-controller.php:155
 msgid "Maximum number of results to return."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:173
+#: includes/rest/class-rest-controller.php:175
 msgid "Knowledge Base post ID used to fetch related articles."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:179
+#: includes/rest/class-rest-controller.php:181
 msgid "Maximum number of related articles to return."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:197
+#: includes/rest/class-rest-controller.php:199
 msgid "Associated product for the section."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:203
+#: includes/rest/class-rest-controller.php:205
 msgid "Product term ID."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:207
+#: includes/rest/class-rest-controller.php:209
 msgid "Product term name."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:211
+#: includes/rest/class-rest-controller.php:213
 msgid "Product term slug."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:239
+#: includes/rest/class-rest-controller.php:241
 msgid "Comma-separated list of product term IDs."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:347
+#: includes/rest/class-rest-controller.php:349
 msgid "Section filtering is only available when multi-product mode is enabled."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:432
+#: includes/rest/class-rest-controller.php:434
 msgid "Knowledge Base section not found."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:587
-#: includes/rest/class-rest-controller.php:687
+#: includes/rest/class-rest-controller.php:589
+#: includes/rest/class-rest-controller.php:689
 msgid "Knowledge Base post not found."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:595
+#: includes/rest/class-rest-controller.php:597
 msgid "Knowledge Base post is not published."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:718
+#: includes/rest/class-rest-controller.php:720
 msgid "Search query must be at least two characters long."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:832
+#: includes/rest/class-rest-controller.php:834
 msgid "A search query is required."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:842
+#: includes/rest/class-rest-controller.php:844
 msgid "The search query must contain between two and 500 characters."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:860
+#: includes/rest/class-rest-controller.php:862
 msgid "The result limit must be an integer."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:870
+#: includes/rest/class-rest-controller.php:872
 msgid "The result limit must be between one and 50."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:934
+#: includes/rest/class-rest-controller.php:936
 msgid "Section input must contain a non-negative parent ID."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:966
+#: includes/rest/class-rest-controller.php:968
 msgid "The supplied section ID or slug does not exist."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:1037
+#: includes/rest/class-rest-controller.php:1039
 msgid "TranslatePress language code to render the response in."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:1054
+#: includes/rest/class-rest-controller.php:1056
 msgid "Number of posts to return per page."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:1061
+#: includes/rest/class-rest-controller.php:1063
 msgid "Current page of the collection."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:1067
+#: includes/rest/class-rest-controller.php:1069
 msgid "Search term."
 msgstr ""
 
