@@ -110,7 +110,7 @@ class Cache {
 	/**
 	 * Delete cached Display::fetch_terms() transients.
 	 *
-	 * @since 3.3.8
+	 * @since 3.4.0
 	 *
 	 * @param bool $failed Whether a database operation failed, passed by reference.
 	 * @return int Number of transients deleted.

@@ -5,7 +5,7 @@ Tags: knowledge base, documentation, FAQ, support, wiki
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.3.7
+Stable tag: 3.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -201,144 +201,35 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 **Added**
 
-* [Pro] Section Tree block product selector, optional product-specific visibility and current-item highlighting.
+* Features tab for disabling unused blocks, patterns, widgets, REST API, and Abilities API.
+* Recent Articles block and widget for displaying the latest published articles.
+* Popular Articles block and widget powered by Top 10's recorded article views.
+* Optional saved ordering for products, sections, and articles in Knowledge Base listings.
+* [Pro] Section Tree block product selector with optional product-specific visibility and current-article highlighting.
+* [Pro] Independent Feature Manager controls for GitHub Integration and Ask the Docs.
+* [Pro] Filterable Knowledge Base settings capability for installations with custom user roles.
+* [Pro] Tenant-scoped Markdown ZIP import and export for authorized Knowledge Base managers.
 
 **Changed**
 
-* [Pro] Section Tree product sections respect stored section order and custom term query filters.
+* Archive styles now share a consistent layout, with each preset retaining its own appearance.
+* [Pro] Markdown ZIP transfers preserve the Knowledge Base structure, saved order, supported local images, and article links.
+* [Pro] Article Rating and Help Widget settings now have separate tabs.
 
-**Fixed**
+**Security**
 
-* Cached term queries refresh when a section moves between products without accumulating versioned transient keys.
-* Article editors with custom post type permissions can save product and section assignments.
+* [Pro] Password-protected articles could be restored as public content by Markdown ZIP transfers.
 
 **Removed**
 
 * The deprecated Product Migration Wizard. Existing products and article assignments are unchanged.
 
-= 3.3.8 =
-
 **Fixed**
 
-* Network activation now initializes every site and restores the original site context if activation fails. Sites created through WordPress and WP-CLI are initialized once.
-* Contributor-saved block attributes retain every supported parameter after WordPress KSES sanitization.
-
-= 3.3.7 =
-
-**Fixed**
-
-* Block `other_attributes` no longer lose every parameter after the first when the post was saved by a user without the `unfiltered_html` capability.
-* Network activation and deactivation now process every site and restore the original blog context; sites created through WordPress or WP-CLI are initialized.
-
-= 3.3.6 =
-
-**Added**
-
-* Product grid with articles for displaying products side by side with article counts, articles, and sections.
-
-**Fixed**
-
-* Direct product articles now use the full archive width when the product has no sections.
-* Product and section article counts now align in the product grid.
-* Switching between Settings tabs no longer leaves the page scrolled down.
-
-= 3.3.5 =
-
-Release date: 10 December 2026
-
-**Fixed**
-
-* Articles assigned directly to a product disappeared from the Knowledge Base and product pages when sections were present.
-
-= 3.3.4 =
-
-Release date: 6 December 2026
-
-**Added**
-
-* Expiration dates and dismissal scopes for admin notices.
-* Network admin screens now support notices that opt in.
-
-**Changed**
-
-* Scoped live search to rendered forms; custom forms can opt in with `wzkb_live_search_enqueue_globally`.
-
-**Fixed**
-
-* Classic Editor saves could remove articles' selected products and sections.
-* Destructive admin actions could proceed without confirmation if the dialog script failed to load.
-* Pages without a Knowledge Base search form loaded live search assets unnecessarily.
-
-= 3.3.3 =
-
-Release date: 1 December 2026
-
-**Changed**
-
-* Admin confirmations and operation results now use accessible dialogs.
-
-**Fixed**
-
-* The FAQ named the search shortcode `[wzkb_search]` instead of `[kbsearch]`.
-
-= 3.3.2 =
-
-Release date: 21 November 2026
-
-**Security**
-
-* [Pro] Prevented spreadsheet formula injection in the ratings feedback CSV export.
-
-**Fixed**
-
-* Thumbnails without alt text now output an empty `alt` attribute so screen readers skip decorative images.
-
-= 3.3.1 =
-
-Release date: 15 November 2026
-
-**Added**
-
-* Save Changes button beneath the settings tabs for quicker access while scrolling.
-
-**Changed**
-
-* [Pro] Article Rating settings describe how vote tracking relates to optional feedback after a low rating.
-* The default style preset for new sites is Vibrant instead of Classic.
-
-**Security**
-
-* [Pro] Hardened optional low-rating feedback so standalone submissions required a one-time server eligibility marker instead of vote-tracking cookies.
-* [Pro] Hardened the help widget contact form with server-side rate limits.
-
-**Fixed**
-
-* Backslashes could be removed from settings values when saved or displayed.
-* Archive layouts stayed at the configured column count on phones and tablets because inline CSS overrode the stylesheet responsive column rules.
-* Mobile archive pages had cramped header spacing and section titles overlapping count badges.
-* Desktop KB pages could show a large empty area on the right when a theme styled the standard `content-area` wrapper as a narrow column while the KB wrap stayed full width (for example GeneratePress with an inactive sidebar layout).
-* With the KB sidebar enabled, tablet widths near 820px kept a two-column archive beside the sidebar column, squeezing section titles and counts.
-* Settings import stored values without running them through the settings sanitizer.
-* Several style presets paired accent-colored section-count badges with mismatched search button colors and hard-coded color fallbacks instead of shared CSS variables.
-* Section-count badges and search buttons in Classic, Vibrant, Modern, Compact, and Gradient fell below WCAG AA contrast on bright orange and gradient fills.
-
-= 3.3.0 =
-
-Release date: 7 November 2026
-Release post: https://webberzone.com/announcements/knowledge-base-v3-3/
-
-**Added**
-
-* [Pro] WP-CLI commands for search, status, cache, settings, ratings, Ask the Docs, and GitHub documentation sync.
-* [Pro] Abilities API tools to list GitHub import sources, preview selected articles, and import selected mappings or files.
-
-**Security**
-
-* [Pro] Settings exports exposed saved GitHub repository tokens, and imports could overwrite the tokens saved on this site.
-
-**Deprecated**
-
-* The Product Migration wizard is deprecated and will be removed in 3.4.0.
+* Breadcrumbs on articles shared by multiple products could show the wrong product and section.
+* Article editors with custom post type permissions could not save product and section assignments.
+* Cached term queries could remain stale after a section moved between products.
+* Network activation and new site setup could alter another site's permalink rules.
 
 = Earlier versions =
 
@@ -346,5 +237,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 3.3.4 =
-Fixes a Classic Editor bug that could remove an article from selected product archives when you saved it. Update recommended.
+= 3.4.0 =
+Adds feature controls, article lists, more flexible ordering and improved navigation. Pro includes more portable Knowledge Base transfers. Review your selected style after updating.
