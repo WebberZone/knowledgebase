@@ -1070,7 +1070,7 @@ class Settings {
 	 */
 	public static function settings_github() {
 		$defaults        = self::get_defaults();
-		$product_options = array();
+		$product_options = wzkb_get_option( 'multi_product', false ) ? array() : array( '0' => __( 'Knowledge Base (no product)', 'knowledgebase' ) );
 		$products        = get_terms(
 			array(
 				'taxonomy'   => 'wzkb_product',

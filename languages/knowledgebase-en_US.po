@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: WebberZone\n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-23T15:50:09+00:00\n"
+"PO-Revision-Date: 2026-12-23T16:24:29+00:00\n"
 "POT-Creation-Date: 2026-03-24T14:18:45+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Knowledgebase\n"
@@ -1613,6 +1613,10 @@ msgstr ""
 
 #: includes/admin/class-settings.php:1045
 msgid "Enter any custom valid CSS without any wrapping &lt;style&gt; tags"
+msgstr ""
+
+#: includes/admin/class-settings.php:1073
+msgid "Knowledge Base (no product)"
 msgstr ""
 
 #. translators: %s: Webhook URL.
