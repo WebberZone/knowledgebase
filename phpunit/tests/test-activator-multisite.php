@@ -40,7 +40,6 @@ class Test_WZKB_Activator_Multisite extends WP_UnitTestCase {
 		update_site_option( 'active_sitewide_plugins', $network_plugins );
 
 		$original_blog_id = get_current_blog_id();
-		$site_id          = 0;
 
 		try {
 			$site_id = self::factory()->blog->create();
@@ -48,13 +47,18 @@ class Test_WZKB_Activator_Multisite extends WP_UnitTestCase {
 
 			switch_to_blog( $site_id );
 			$initialized = get_transient( 'wzkb_activation_redirect' );
+			$this->assertFalse( get_option( 'rewrite_rules' ) );
+			update_option( 'rewrite_rules', array( 'old' => 'index.php?p=1' ) );
 			restore_current_blog();
 
 			$this->assertTrue( $initialized );
+
+			// WordPress itself updates rewrite globals during site creation. Check the KB callback in isolation.
+			$original_rewrite = clone $GLOBALS['wp_rewrite'];
+			( new Activator() )->activate_new_site( $site_id );
+			$this->assertEquals( $original_rewrite, $GLOBALS['wp_rewrite'] );
+			$this->assertFalse( get_blog_option( $site_id, 'rewrite_rules' ) );
 		} finally {
-			if ( $site_id ) {
-				wp_delete_site( get_site( $site_id ) );
-			}
 			update_site_option( 'active_sitewide_plugins', $active_plugins );
 		}
 	}
