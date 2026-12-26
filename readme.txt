@@ -229,7 +229,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 * Breadcrumbs on articles shared by multiple products could show the wrong product and section.
 * Article editors with custom post type permissions could not save product and section assignments.
-* Cached term queries could remain stale after a section moved between products.
+* Cached term queries could remain stale after a section moved between products or an article was assigned to or removed from a product or section.
 * Products containing articles only through their sections could be missing from archives and section trees.
 * Destructive actions could bypass confirmation if the shared dialog script failed to load.
 * Settings tabs could initialize incorrectly on pages without tab navigation.

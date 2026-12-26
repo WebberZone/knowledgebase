@@ -65,7 +65,7 @@ class REST_Controller {
 		Hook_Registry::add_action( 'transition_post_status', array( $this, 'maybe_bump_on_status_change' ), 10, 3 );
 		Hook_Registry::add_action( 'deleted_post', array( $this, 'maybe_bump_on_post_delete' ) );
 		Hook_Registry::add_action( 'created_term', array( $this, 'maybe_bump_on_term_change' ), 10, 3 );
-		Hook_Registry::add_action( 'edited_term', array( $this, 'maybe_bump_on_term_change' ), 10, 3 );
+		Hook_Registry::add_action( 'edited_term_taxonomy', array( $this, 'maybe_bump_on_term_taxonomy_change' ), 10, 2 );
 		Hook_Registry::add_action( 'delete_term', array( $this, 'maybe_bump_on_term_change' ), 10, 5 );
 		Hook_Registry::add_action( 'added_term_meta', array( $this, 'maybe_bump_on_term_meta_update' ), 10, 3 );
 		Hook_Registry::add_action( 'updated_term_meta', array( $this, 'maybe_bump_on_term_meta_update' ), 10, 3 );
@@ -1264,6 +1264,18 @@ class REST_Controller {
 		if ( in_array( $taxonomy, array( 'wzkb_category', 'wzkb_product' ), true ) ) {
 			$this->bump_cache_version();
 		}
+	}
+
+	/**
+	 * Invalidate when a KB taxonomy is edited or its article count is updated.
+	 *
+	 * @since 3.4.0
+	 * @param int    $tt_id    Term taxonomy ID.
+	 * @param string $taxonomy Taxonomy.
+	 * @return void
+	 */
+	public function maybe_bump_on_term_taxonomy_change( $tt_id, $taxonomy ) {
+		$this->maybe_bump_on_term_change( 0, $tt_id, $taxonomy );
 	}
 
 	/**

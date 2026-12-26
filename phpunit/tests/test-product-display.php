@@ -86,4 +86,38 @@ class Test_Product_Display extends WP_UnitTestCase {
 		$this->assertStringContainsString( get_term( $product )->name, wzkb_get_breadcrumb() );
 		$this->assertStringNotContainsString( get_term( $other )->name, wzkb_get_breadcrumb() );
 	}
+
+	/**
+	 * A taxonomy relationship changed without saving the post invalidates a warm archive cache.
+	 */
+	public function test_product_visibility_refreshes_when_article_relationship_changes() {
+		$options = get_option( 'wzkb_settings' );
+		$property = new ReflectionProperty( Display::class, 'options_cache' );
+		if ( PHP_VERSION_ID < 80100 ) {
+			$property->setAccessible( true );
+		}
+
+		try {
+			wzkb_update_option( 'cache', 1 );
+			wzkb_update_option( 'use_stored_order', 0 );
+			$property->setValue( null, array() );
+
+			$product = self::factory()->term->create( array( 'taxonomy' => 'wzkb_product' ) );
+			$section = self::factory()->term->create( array( 'taxonomy' => 'wzkb_category' ) );
+			$child = self::factory()->term->create( array( 'taxonomy' => 'wzkb_category', 'parent' => $section ) );
+			update_term_meta( $section, 'product_id', $product );
+			$article = self::factory()->post->create( array( 'post_type' => 'wz_knowledgebase', 'post_status' => 'publish' ) );
+
+			foreach ( array( 'wzkb_category' => $child, 'wzkb_product' => $product ) as $taxonomy => $term ) {
+				$this->assertNotContains( $product, wp_list_pluck( Display::fetch_populated_products(), 'term_id' ) );
+				wp_set_object_terms( $article, array( $term ), $taxonomy, true );
+				$this->assertContains( $product, wp_list_pluck( Display::fetch_populated_products(), 'term_id' ) );
+				wp_remove_object_terms( $article, array( $term ), $taxonomy );
+				$this->assertNotContains( $product, wp_list_pluck( Display::fetch_populated_products(), 'term_id' ) );
+			}
+		} finally {
+			update_option( 'wzkb_settings', $options );
+			$property->setValue( null, array() );
+		}
+	}
 }
