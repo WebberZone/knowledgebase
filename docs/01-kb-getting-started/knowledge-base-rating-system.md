@@ -15,7 +15,7 @@ toc: true
 
 ## Settings
 
-The settings are under **Knowledge Base → Settings → Pro**, in the **Article Rating** section.
+Go to **Knowledge Base → Settings → Article Rating**.
 
 | Setting | Default | What it does |
 | --- | --- | --- |

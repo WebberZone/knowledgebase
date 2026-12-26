@@ -71,6 +71,8 @@ ncu -u && pnpm install   # Update dependencies to latest and reinstall
 
 Individual block builds: `pnpm run build:[kb|articles|sections|products|search|breadcrumb|related|alerts|rating|toc|section-tree]`
 
+> **Knowledge Base presets:** Edit shared layout under `includes/frontend/css/scss/base/` and skin colors, typography and decoration under the Free or Pro `scss/tokens/` and `scss/skins/` directories. Do not add layout rules to skins. Run `pnpm run build:assets:presets`, commit all four generated CSS variants, and verify that switching skins does not rearrange content. Do not edit the generated CSS directly.
+>
 > **After editing any non-block JS or CSS** (files in `includes/admin/js/`, `includes/admin/css/`, `includes/admin/settings/js/`, `includes/frontend/css/`, `includes/pro/frontend/css/`, etc.), run `node build-assets.js` to regenerate `.min.js`, `.min.css`, and `-rtl` variants. Never hand-edit minified or RTL files directly.
 >
 > **Selective asset building**: pass flags to process specific asset types:

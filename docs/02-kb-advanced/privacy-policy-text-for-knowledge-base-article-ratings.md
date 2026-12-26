@@ -94,7 +94,7 @@ All rating data is used solely to maintain rating functionality, prevent duplica
 
 ## Help widget contact form
 
-Use this if **Enable Contact Form** is on under **Knowledge Base → Settings → Pro → Help Widget**.
+Use this if **Enable Contact Form** is on under **Knowledge Base → Settings → Help Widget**.
 
 ```text
 **Help widget contact form**

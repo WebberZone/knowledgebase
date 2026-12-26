@@ -28,7 +28,6 @@ class Activator {
 	 */
 	public function __construct() {
 		Hook_Registry::add_action( 'wp_initialize_site', array( $this, 'activate_new_site' ) );
-		Hook_Registry::add_action( 'wpmu_new_blog', array( $this, 'activate_new_site_legacy' ) );
 	}
 
 	/**
@@ -55,7 +54,7 @@ class Activator {
 			foreach ( $sites as $site ) {
 				switch_to_blog( (int) $site->blog_id );
 				try {
-					self::single_activate();
+					self::schedule_site_activation();
 				} finally {
 					restore_current_blog();
 				}
@@ -73,8 +72,6 @@ class Activator {
 	 * @param int|\WP_Site $blog The blog ID.
 	 */
 	public function activate_new_site( $blog ) {
-		static $initialized_sites = array();
-
 		$network_active_plugins = get_site_option( 'active_sitewide_plugins', array() );
 		$plugin                 = plugin_basename( WZKB_PLUGIN_FILE );
 
@@ -83,26 +80,25 @@ class Activator {
 		}
 
 		$blog_id = $blog instanceof \WP_Site ? (int) $blog->blog_id : absint( $blog );
-		if ( ! $blog_id || isset( $initialized_sites[ $blog_id ] ) ) {
+		if ( ! $blog_id ) {
 			return;
 		}
-		$initialized_sites[ $blog_id ] = true;
 
 		switch_to_blog( $blog_id );
 		try {
-			self::single_activate();
+			self::schedule_site_activation();
 		} finally {
 			restore_current_blog();
 		}
 	}
 
 	/**
-	 * Activates a new site created through the legacy multisite hook.
-	 *
-	 * @param int $blog_id Blog ID.
+	 * Invalidate rewrite rules on a switched site and let its next request rebuild them.
+	 * Avoids changing the original site's in-memory rewrite and post type registrations.
 	 */
-	public function activate_new_site_legacy( $blog_id ) {
-		$this->activate_new_site( absint( $blog_id ) );
+	private static function schedule_site_activation() {
+		delete_option( 'rewrite_rules' );
+		set_transient( 'wzkb_activation_redirect', true, 30 );
 	}
 
 	/**

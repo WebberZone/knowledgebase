@@ -45,10 +45,29 @@ class Template_Handler {
 
 		// Query modifications and sidebar registration.
 		Hook_Registry::add_filter( 'pre_get_posts', array( $this, 'posts_per_search_page' ) );
+		Hook_Registry::add_action( 'pre_get_posts', array( $this, 'order_archive_articles' ) );
 		Hook_Registry::add_filter( 'document_title_parts', array( $this, 'update_title' ), 99999 );
 		Hook_Registry::add_action( 'widgets_init', array( $this, 'register_sidebars' ), 11 );
 	}
 
+
+	/**
+	 * Use the listing order in inherited archive loops without overriding explicit queries.
+	 *
+	 * @since 3.4.0
+	 *
+	 * @param \WP_Query $query Current query.
+	 */
+	public function order_archive_articles( \WP_Query $query ): void {
+		if ( is_admin() || ! $query->is_main_query() || $query->is_search() || $query->is_feed() || $query->get( 'orderby' ) || $query->get( 'order' ) ) {
+			return;
+		}
+		if ( $query->is_post_type_archive( self::POST_TYPE ) || $query->is_tax( array( 'wzkb_category', 'wzkb_product', 'wzkb_tag' ) ) ) {
+			foreach ( Display::article_order_args() as $key => $value ) {
+				$query->set( $key, $value );
+			}
+		}
+	}
 
 	/**
 	 * Replace the archive template for the knowledge base (classic themes only).

@@ -35,8 +35,11 @@ test-tools/
 docs/
 dev-helpers/
 includes/frontend/blocks/src/
+/includes/frontend/css/scss/
+/includes/pro/frontend/css/scss/
 includes/pro/blocks/src/
 build-assets.js
+build-styles.js
 eslint.config.*
 *.dist
 *.yml

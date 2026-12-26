@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "knowledgebase/popular-articles",
+	"title": "Popular Articles",
+	"category": "knowledgebase",
+	"icon": "list-view",
+	"description": "Display Knowledge Base articles ranked by Top 10 views.",
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"limit": {
+			"type": "number",
+			"default": 5
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"default": false
+		},
+		"showHeading": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"textdomain": "knowledgebase",
+	"editorScript": "file:./index.js"
+}

@@ -55,6 +55,27 @@ class Display {
 	}
 
 	/**
+	 * Query defaults shared by article listings and the Section Tree.
+	 *
+	 * @since 3.4.0
+	 *
+	 * @return array
+	 */
+	public static function article_order_args(): array {
+		if ( ! wzkb_get_option( 'use_stored_order' ) ) {
+			return array();
+		}
+
+		return array(
+			'orderby' => array(
+				'menu_order' => 'ASC',
+				'title'      => 'ASC',
+				'ID'         => 'ASC',
+			),
+		);
+	}
+
+	/**
 	 * Get a cached option value.
 	 *
 	 * @since 3.0.0
@@ -143,7 +164,7 @@ class Display {
 				break;
 
 			case 'product_archive':
-				$products = self::fetch_terms( 'wzkb_product' );
+				$products = self::fetch_populated_products();
 				if ( ! empty( $products ) && ! is_wp_error( $products ) ) {
 					$output .= self::render_product_archive( $products, $args );
 				} else {
@@ -201,6 +222,51 @@ class Display {
 	}
 
 	/**
+	 * Fetch products that have direct articles or a populated assigned section.
+	 *
+	 * @since 3.4.0
+	 *
+	 * @return array|\WP_Error Array of product terms or WP_Error on failure.
+	 */
+	public static function fetch_populated_products() {
+		$products = self::fetch_terms( 'wzkb_product', array( 'hide_empty' => false ) );
+		$direct   = self::fetch_terms( 'wzkb_product' );
+		if ( is_wp_error( $products ) || is_wp_error( $direct ) ) {
+			return is_wp_error( $products ) ? $products : $direct;
+		}
+
+		// Hierarchical hide_empty also keeps sections populated only through their descendants.
+		$sections = self::fetch_terms(
+			'wzkb_category',
+			array( 'parent' => 0 ),
+			array(
+				array(
+					'key'     => 'product_id',
+					'compare' => 'EXISTS',
+				),
+			)
+		);
+
+		$populated = array_fill_keys( wp_list_pluck( $direct, 'term_id' ), true );
+		if ( ! is_wp_error( $sections ) && ! empty( $sections ) ) {
+			// Cached term lists do not prime term meta.
+			update_termmeta_cache( wp_list_pluck( $sections, 'term_id' ) );
+			foreach ( $sections as $section ) {
+				$populated[ (int) get_term_meta( $section->term_id, 'product_id', true ) ] = true;
+			}
+		}
+
+		return array_values(
+			array_filter(
+				$products,
+				static function ( $product ) use ( $populated ) {
+					return isset( $populated[ $product->term_id ] );
+				}
+			)
+		);
+	}
+
+	/**
 	 * Generic method to fetch terms with optional meta query filters.
 	 *
 	 * @since 2.3.0
@@ -211,9 +277,13 @@ class Display {
 	 * @return array|\WP_Error    Array of terms or WP_Error on failure.
 	 */
 	public static function fetch_terms( $taxonomy, $query_args = array(), $meta_query = array() ) {
+		$stored = in_array( $taxonomy, array( 'wzkb_category', 'wzkb_product' ), true )
+			&& ! isset( $query_args['order'] ) && ! isset( $query_args['orderby'] )
+			&& wzkb_get_option( 'use_stored_order' );
+
 		$default_args = array(
 			'taxonomy'   => $taxonomy,
-			'orderby'    => 'slug',
+			'orderby'    => $stored ? 'wzkb_position' : 'slug',
 			'order'      => 'ASC',
 			'hide_empty' => true,
 		);
@@ -235,31 +305,95 @@ class Display {
 		 */
 		$args = apply_filters( 'wzkb_fetch_terms_args', $args, $taxonomy, $query_args, $meta_query );
 
-		// Only cache if caching is enabled.
+		if ( 'wzkb_position' === ( $args['orderby'] ?? '' ) ) {
+			return self::fetch_positioned_terms( $args );
+		}
+
 		$cache_enabled = ! empty( self::get_cached_option( 'cache' ) );
-
 		if ( $cache_enabled ) {
-			// Create a transient-based cache key for non-term-specific queries.
 			$lang          = Language_Handler::get_current_language();
+			$version       = Cache::get_content_version();
 			$transient_key = 'wzkb_fetch_terms_' . md5( wp_json_encode( $args ) . '_' . $lang );
-
-			// Try to get from transient cache first.
-			$cached_terms = get_transient( $transient_key );
-			if ( false !== $cached_terms ) {
-				return $cached_terms;
+			$cached        = get_transient( $transient_key );
+			if ( is_array( $cached ) && ( $cached['version'] ?? 0 ) === $version && isset( $cached['terms'] ) ) {
+				return $cached['terms'];
 			}
 		}
 
-		// Fetch terms.
 		$terms = get_terms( $args );
-
-		// Cache the results if caching is enabled.
 		if ( $cache_enabled && ! is_wp_error( $terms ) ) {
 			$cache_expiry = (int) self::get_cached_option( 'cache_expiry', self::DEFAULT_CACHE_TIME );
-			set_transient( $transient_key, $terms, $cache_expiry );
+			set_transient(
+				$transient_key,
+				array(
+					'version' => $version,
+					'terms'   => $terms,
+				),
+				$cache_expiry
+			);
 		}
 
 		return $terms;
+	}
+
+	/**
+	 * Apply stored positions before pagination unless a native query filter overrides ordering.
+	 *
+	 * @param array $args Term query arguments.
+	 * @return array|\WP_Error
+	 */
+	private static function fetch_positioned_terms( $args ) {
+		$offset                   = 0;
+		$number                   = 0;
+		$sort                     = false;
+		$marker                   = new \stdClass();
+		$args['wzkb_order_query'] = $marker;
+		$prepare                  = static function ( $query ) use ( $marker, &$sort, &$offset, &$number ) {
+			if ( ( $query['wzkb_order_query'] ?? null ) !== $marker ) {
+				return $query;
+			}
+			unset( $query['wzkb_order_query'] );
+			if ( 'wzkb_position' === $query['orderby'] ) {
+				$query['orderby'] = 'slug';
+				if ( 'ASC' === strtoupper( $query['order'] ) && 'all' === $query['fields'] ) {
+					$sort            = true;
+					$offset          = absint( $query['offset'] );
+					$number          = max( 0, (int) $query['number'] );
+					$query['offset'] = 0;
+					$query['number'] = 0;
+				}
+			}
+			return $query;
+		};
+		add_filter( 'get_terms_args', $prepare, PHP_INT_MAX );
+		try {
+			$terms = get_terms( $args );
+		} finally {
+			remove_filter( 'get_terms_args', $prepare, PHP_INT_MAX );
+		}
+		if ( ! $sort || ! is_array( $terms ) || ! $terms ) {
+			return $terms;
+		}
+
+		update_termmeta_cache( wp_list_pluck( $terms, 'term_id' ) );
+		$positions = array();
+		foreach ( $terms as $term ) {
+			$value                       = get_term_meta( $term->term_id, 'wzkb_position', true );
+			$positions[ $term->term_id ] = is_numeric( $value ) ? (int) $value : PHP_INT_MAX;
+		}
+		usort(
+			$terms,
+			static function ( $a, $b ) use ( $positions ) {
+				$position = $positions[ $a->term_id ] <=> $positions[ $b->term_id ];
+				if ( $position ) {
+					return $position;
+				}
+				$slug = strcmp( $a->slug, $b->slug );
+				return $slug ? $slug : $a->term_id <=> $b->term_id;
+			}
+		);
+
+		return array_slice( $terms, $offset, $number ? $number : null );
 	}
 
 	/**
@@ -397,7 +531,7 @@ class Display {
 		}
 
 		$product_articles = new \WP_Query(
-			array(
+			self::article_order_args() + array(
 				'post_type'           => 'wz_knowledgebase',
 				'post_status'         => 'publish',
 				'posts_per_page'      => -1,
@@ -504,7 +638,6 @@ class Display {
 		$sections = self::fetch_terms(
 			'wzkb_category',
 			array(
-				'orderby'    => 'slug',
 				'parent'     => $term_id,
 				'hide_empty' => empty( $local_args['show_empty_sections'] ),
 			)
@@ -580,7 +713,7 @@ class Display {
 		$termchildren = get_term_children( $term->term_id, 'wzkb_category' );
 
 		// Get all the posts for the current term excluding posts located in its child terms.
-		$args = array(
+		$args = self::article_order_args() + array(
 			'post_status'         => 'publish',
 			'posts_per_page'      => -1,
 			'no_found_rows'       => true,
@@ -600,6 +733,11 @@ class Display {
 				),
 			),
 		);
+
+		// A cached WP_Query would skip pre_get_posts overrides of the stored order.
+		if ( isset( $args['orderby'] ) ) {
+			return new \WP_Query( $args );
+		}
 
 		$query         = null;
 		$cache_enabled = ! empty( self::get_cached_option( 'cache' ) );
@@ -708,7 +846,7 @@ class Display {
 			$query->the_post();
 
 			$output .= '<li class="wzkb-article-name post-' . absint( get_the_ID() ) . '">';
-			$output .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark" title="' . the_title_attribute( array( 'echo' => false ) ) . '">' . get_the_title() . '</a>';
+			$output .= '<a href="' . esc_url( Article_Context::listing_link( $term ) ) . '" rel="bookmark" title="' . the_title_attribute( array( 'echo' => false ) ) . '">' . get_the_title() . '</a>';
 
 			if ( ! empty( $args['show_excerpt'] ) ) {
 				$output .= '<div class="wzkb-article-excerpt post-' . absint( get_the_ID() ) . '">' . wp_kses_post( get_the_excerpt() ) . '</div>';
@@ -779,7 +917,6 @@ class Display {
 		$sections = self::fetch_terms(
 			'wzkb_category',
 			array(
-				'orderby'    => 'slug',
 				'parent'     => $term_id,
 				'hide_empty' => empty( $args['show_empty_sections'] ),
 			)
@@ -840,14 +977,13 @@ class Display {
 			return array();
 		}
 
-		$terms = get_terms(
-			array(
-				'taxonomy'   => 'wzkb_category',
-				'hide_empty' => false,
-				'parent'     => 0,
-				'include'    => $section_ids,
-			)
+		$args  = array(
+			'taxonomy'   => 'wzkb_category',
+			'hide_empty' => false,
+			'parent'     => 0,
+			'include'    => $section_ids,
 		);
+		$terms = wzkb_get_option( 'use_stored_order' ) ? self::fetch_terms( 'wzkb_category', $args ) : get_terms( $args );
 
 		return is_array( $terms ) ? $terms : array();
 	}
@@ -910,7 +1046,7 @@ class Display {
 		$is_multi_product = self::get_cached_option( 'multi_product' );
 
 		if ( $is_multi_product ) {
-			$products = self::fetch_terms( 'wzkb_product' );
+			$products = self::fetch_populated_products();
 			if ( ! empty( $products ) && ! is_wp_error( $products ) ) {
 				$output                      = '';
 				$args['show_empty_sections'] = $args['show_empty_sections'] ?? (int) self::get_cached_option( 'show_empty_sections' );

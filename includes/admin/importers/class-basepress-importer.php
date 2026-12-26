@@ -429,7 +429,7 @@ class BasePress_Importer extends Base_Importer {
 		}
 
 		// --- Article permalink (Pro only) -------------------------------------
-		if ( class_exists( 'WebberZone\Knowledge_Base\Pro\Custom_Permalinks' ) ) {
+		if ( $update_slug && class_exists( 'WebberZone\Knowledge_Base\Pro\Custom_Permalinks' ) ) {
 			$structure = $this->build_article_permalink( $settings, $bp_options );
 			\WebberZone\Knowledge_Base\Options_API::update_settings( array( 'article_permalink' => $structure ) );
 		}

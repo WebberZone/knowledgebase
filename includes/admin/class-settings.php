@@ -9,9 +9,14 @@
 
 namespace WebberZone\Knowledge_Base\Admin;
 
+use WebberZone\Knowledge_Base\Feature_Manager;
 use WebberZone\Knowledge_Base\Admin\Settings\Settings_API;
 use WebberZone\Knowledge_Base\Pro\GitHub\API;
 use WebberZone\Knowledge_Base\Util\Hook_Registry;
+
+use function WebberZone\Knowledge_Base\wzkb;
+use function WebberZone\Knowledge_Base\wzkb_current_user_can_manage_settings;
+use function WebberZone\Knowledge_Base\wzkb_manage_settings_capability;
 
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
@@ -150,15 +155,17 @@ class Settings {
 		$this->menu_slug    = 'wzkb-settings';
 
 		Hook_Registry::add_action( 'admin_menu', array( $this, 'initialise_settings' ) );
+		Hook_Registry::add_action( 'admin_menu', array( $this, 'register_settings_save_handler' ), 12 );
 		Hook_Registry::add_action( 'admin_head', array( $this, 'admin_head' ), 11 );
 		Hook_Registry::add_filter( 'plugin_row_meta', array( $this, 'plugin_row_meta' ), 11, 2 );
 		Hook_Registry::add_filter( 'plugin_action_links_' . plugin_basename( WZKB_PLUGIN_FILE ), array( $this, 'plugin_actions_links' ) );
 		Hook_Registry::add_filter( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ), 99 );
+		Hook_Registry::add_filter( self::$prefix . '_settings_form_action', array( $this, 'get_settings_form_action' ), 10, 2 );
 
 		Hook_Registry::add_filter( self::$prefix . '_settings_sanitize', array( $this, 'change_settings_on_save' ), 99 );
 		Hook_Registry::add_action( 'init', array( $this, 'flush_rewrite_rules_if_pending' ), 999 );
 		Hook_Registry::add_action( self::$prefix . '_settings_form_buttons', array( $this, 'render_wizard_button' ), 20 );
-		if ( class_exists( 'WebberZone\\Knowledge_Base\\Pro\\GitHub\\API' ) ) {
+		if ( Feature_Manager::is_enabled( 'github' ) && wzkb()->is_pro_enabled ) {
 			Hook_Registry::add_filter( self::$prefix . '_after_setting_output', array( $this, 'add_github_pat_verify_button' ), 10, 2 );
 			Hook_Registry::add_action( 'wp_ajax_wzkb_github_repo_search', array( $this, 'handle_github_repo_search' ) );
 			Hook_Registry::add_action( 'wp_ajax_wzkb_clear_github_repos_cache', array( $this, 'handle_clear_github_repos_cache' ) );
@@ -263,7 +270,7 @@ class Settings {
 	 */
 	public function initialise_settings() {
 		$props = array(
-			'default_tab'       => 'general',
+			'default_tab'       => 'features',
 			'help_sidebar'      => $this->get_help_sidebar(),
 			'help_tabs'         => $this->get_help_tabs(),
 			'admin_footer_text' => $this->get_admin_footer_text(),
@@ -282,6 +289,79 @@ class Settings {
 	}
 
 	/**
+	 * Register the save handler after the settings page has been added to the admin menu.
+	 */
+	public function register_settings_save_handler() {
+		if ( empty( $this->settings_api->settings_page ) || 'manage_options' === wzkb_manage_settings_capability() ) {
+			return;
+		}
+
+		Hook_Registry::add_action( 'load-' . $this->settings_api->settings_page, array( $this, 'handle_settings_save' ) );
+	}
+
+	/**
+	 * Get the settings form action for filtered-capability settings pages.
+	 *
+	 * @param string $action      Form action.
+	 * @param string $settings_key Settings key.
+	 * @return string Form action.
+	 */
+	public function get_settings_form_action( $action, $settings_key ) {
+		if ( $this->settings_key !== $settings_key || 'manage_options' === wzkb_manage_settings_capability() ) {
+			return $action;
+		}
+
+		return admin_url( 'edit.php?post_type=wz_knowledgebase&page=' . $this->menu_slug );
+	}
+
+	/**
+	 * Save settings submitted through the Knowledge Base settings page.
+	 */
+	public function handle_settings_save() {
+		if ( ! isset( $_SERVER['REQUEST_METHOD'] ) || 'POST' !== $_SERVER['REQUEST_METHOD'] ) {
+			return;
+		}
+
+		if ( ! current_user_can( wzkb_manage_settings_capability() ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to manage these settings.', 'knowledgebase' ), '', array( 'response' => 403 ) );
+		}
+
+		if ( ! isset( $_POST['option_page'], $_POST['action'], $_POST[ $this->settings_key ] ) || ! is_string( $_POST['option_page'] ) || ! is_string( $_POST['action'] ) || ! hash_equals( $this->settings_key, wp_unslash( $_POST['option_page'] ) ) || 'update' !== wp_unslash( $_POST['action'] ) || ! is_array( $_POST[ $this->settings_key ] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- Require exact fixed Settings API fields before mutation.
+			wp_die( esc_html__( 'Invalid settings submission.', 'knowledgebase' ), '', array( 'response' => 400 ) );
+		}
+
+		check_admin_referer( $this->settings_key . '-options' );
+
+		$settings = wp_unslash( $_POST[ $this->settings_key ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- Registered setting sanitizers validate this fixed option.
+		update_option( $this->settings_key, $settings );
+
+		set_transient( 'settings_errors', get_settings_errors(), 30 );
+
+		$tab = 'features';
+		if ( isset( $_POST['_wp_http_referer'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			$referer = array();
+			parse_str( sanitize_text_field( wp_unslash( $_POST['_wp_http_referer'] ) ), $referer ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			if ( isset( $referer['tab'] ) && is_string( $referer['tab'] ) ) {
+				$referer_tab = sanitize_key( $referer['tab'] );
+				if ( isset( self::get_settings_sections()[ $referer_tab ] ) ) {
+					$tab = $referer_tab;
+				}
+			}
+		}
+
+		$redirect = add_query_arg(
+			array(
+				'tab'              => $tab,
+				'settings-updated' => 'true',
+			),
+			admin_url( 'edit.php?post_type=wz_knowledgebase&page=' . $this->menu_slug )
+		);
+
+		wp_safe_redirect( $redirect );
+		exit;
+	}
+
+	/**
 	 * Raw default values for every setting, keyed by option ID.
 	 *
 	 * Deliberately contains no translation calls, so it is safe to invoke before `init`.
@@ -293,7 +373,7 @@ class Settings {
 	 * @return array Raw default values keyed by option ID.
 	 */
 	public static function get_defaults() {
-		return array(
+		return Feature_Manager::defaults() + array(
 			// General.
 			'multi_product'                  => 0,
 
@@ -313,6 +393,7 @@ class Settings {
 			// Output.
 			'kb_title'                       => 'Knowledge Base',
 			'category_level'                 => '2',
+			'use_stored_order'               => 0,
 			'show_article_count'             => 1,
 			'show_excerpt'                   => 0,
 			'clickable_section'              => 1,
@@ -436,7 +517,7 @@ class Settings {
 		 *
 		 * @param array $defaults Default settings.
 		 */
-		return apply_filters( self::$prefix . '_settings_defaults', $defaults );
+		return apply_filters( self::$prefix . '_settings_defaults', $defaults + Feature_Manager::defaults() );
 	}
 
 	/**
@@ -496,6 +577,7 @@ class Settings {
 			'page_title'    => esc_html__( 'Knowledge Base Settings', 'knowledgebase' ),
 			'menu_title'    => esc_html__( 'Settings', 'knowledgebase' ),
 			'menu_slug'     => $this->menu_slug,
+			'capability'    => wzkb_manage_settings_capability(),
 		);
 
 		return $menus;
@@ -510,12 +592,17 @@ class Settings {
 	 */
 	public static function get_settings_sections() {
 		$sections = array(
-			'general' => __( 'General', 'knowledgebase' ),
-			'output'  => __( 'Output', 'knowledgebase' ),
-			'styles'  => __( 'Styles', 'knowledgebase' ),
-			'pro'     => __( 'Pro', 'knowledgebase' ),
-			'github'  => __( 'GitHub', 'knowledgebase' ),
+			'features'       => __( 'Features', 'knowledgebase' ),
+			'general'        => __( 'General', 'knowledgebase' ),
+			'output'         => __( 'Output', 'knowledgebase' ),
+			'styles'         => __( 'Styles', 'knowledgebase' ),
+			'article_rating' => __( 'Article Rating', 'knowledgebase' ),
+			'help_widget'    => __( 'Help Widget', 'knowledgebase' ),
 		);
+
+		if ( Feature_Manager::is_enabled( 'github' ) ) {
+			$sections['github'] = __( 'GitHub', 'knowledgebase' );
+		}
 
 		/**
 		 * Filter the array containing the settings' sections.
@@ -546,6 +633,21 @@ class Settings {
 			}
 		}
 
+		// Keep the existing Pro field filter and stored option IDs while displaying the fields in separate tabs.
+		foreach ( self::settings_pro() as $id => $field ) {
+			$section                     = 0 === strpos( (string) $id, 'help_widget_' ) ? 'help_widget' : 'article_rating';
+			$settings[ $section ][ $id ] = $field;
+		}
+
+		// Keep the field schema (including credential sanitizers) when the tab is hidden.
+		if ( ! isset( $settings['github'] ) ) {
+			$settings['github'] = self::settings_github();
+			foreach ( $settings['github'] as &$field ) {
+				$field['disabled'] = true;
+			}
+			unset( $field );
+		}
+
 		/**
 		 * Filters the settings array
 		 *
@@ -554,6 +656,62 @@ class Settings {
 		 * @param array $Knowledgebase_setings Settings array
 		 */
 		return apply_filters( self::$prefix . '_registered_settings', $settings );
+	}
+
+	/**
+	 * Define the optional module switches.
+	 *
+	 * @return array<string, array<string, mixed>> Feature fields.
+	 */
+	public static function settings_features(): array {
+		$labels = array(
+			'feature_blocks'    => __( 'Blocks', 'knowledgebase' ),
+			'feature_patterns'  => __( 'Block Patterns', 'knowledgebase' ),
+			'feature_widgets'   => __( 'Classic Widgets', 'knowledgebase' ),
+			'feature_rest'      => __( 'Knowledge Base REST API', 'knowledgebase' ),
+			'feature_abilities' => __( 'WordPress Abilities API', 'knowledgebase' ),
+		);
+
+		if ( wzkb()->is_pro_enabled ) {
+			$labels['feature_github'] = __( 'GitHub Integration', 'knowledgebase' );
+			$labels['feature_ai']     = __( 'Ask the Docs', 'knowledgebase' );
+		}
+
+		$descriptions = array(
+			'feature_blocks'   => __( 'Dynamic Knowledge Base blocks will stop rendering when disabled. Their content remains saved.', 'knowledgebase' ),
+			'feature_patterns' => __( 'Hide Knowledge Base patterns from the inserter. Existing copies are unchanged.', 'knowledgebase' ),
+			'feature_widgets'  => __( 'Stop displaying Knowledge Base classic widgets without deleting their settings.', 'knowledgebase' ),
+			'feature_rest'     => __( 'Disable the Knowledge Base REST endpoints used by external clients. The multi-product editor keeps its signed-in sections endpoint. GitHub and Ask the Docs have separate switches.', 'knowledgebase' ),
+			'feature_ai'       => __( 'Unload the Ask the Docs module. It keeps its settings and still requires Enable Ask the Docs to answer questions after you turn the module back on.', 'knowledgebase' ),
+		);
+
+		$settings = array();
+		$defaults = Feature_Manager::defaults();
+
+		$groups = array(
+			'feature_blocks' => __( 'Editor and Display', 'knowledgebase' ),
+			'feature_rest'   => __( 'APIs', 'knowledgebase' ),
+			'feature_github' => __( 'Pro Integrations', 'knowledgebase' ),
+		);
+
+		foreach ( $labels as $key => $label ) {
+			if ( isset( $groups[ $key ] ) ) {
+				$settings[ $key . '_header' ] = array(
+					'id'   => $key . '_header',
+					'name' => '<h3>' . esc_html( $groups[ $key ] ) . '</h3>',
+					'type' => 'header',
+				);
+			}
+			$settings[ $key ] = array(
+				'id'      => $key,
+				'name'    => $label,
+				'desc'    => $descriptions[ $key ] ?? '',
+				'type'    => 'checkbox',
+				'default' => $defaults[ $key ],
+			);
+		}
+
+		return $settings;
 	}
 
 	/**
@@ -750,6 +908,13 @@ class Settings {
 				'size'    => 'small',
 				'min'     => '1',
 				'max'     => '5',
+			),
+			'use_stored_order'      => array(
+				'id'      => 'use_stored_order',
+				'name'    => esc_html__( 'Use stored order', 'knowledgebase' ),
+				'desc'    => esc_html__( 'Sort articles by menu order and sections and products by their saved positions, lowest first. Articles with the same order sort by title. Sections and products without positions appear last.', 'knowledgebase' ),
+				'type'    => 'checkbox',
+				'default' => $defaults['use_stored_order'],
 			),
 			'show_article_count'    => array(
 				'id'      => 'show_article_count',
@@ -983,7 +1148,7 @@ class Settings {
 	 */
 	public static function settings_github() {
 		$defaults        = self::get_defaults();
-		$product_options = array();
+		$product_options = wzkb_get_option( 'multi_product', false ) ? array() : array( '0' => __( 'Knowledge Base (no product)', 'knowledgebase' ) );
 		$products        = get_terms(
 			array(
 				'taxonomy'   => 'wzkb_product',
@@ -1829,7 +1994,7 @@ class Settings {
 			);
 		}
 
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! wzkb_current_user_can_manage_settings() ) {
 			wp_send_json_error(
 				array(
 					'message' => 'Insufficient permissions.',
@@ -1931,7 +2096,7 @@ class Settings {
 	public function handle_clear_github_repos_cache(): void {
 		check_ajax_referer( 'wzkb-admin', 'nonce' );
 
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! wzkb_current_user_can_manage_settings() ) {
 			wp_send_json_error( array( 'message' => esc_html__( 'Insufficient permissions.', 'knowledgebase' ) ) );
 		}
 

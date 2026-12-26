@@ -9,9 +9,13 @@
 
 namespace WebberZone\Knowledge_Base\Admin;
 
+use WebberZone\Knowledge_Base\Feature_Manager;
 use WebberZone\Knowledge_Base\Admin\Settings\Settings_API;
 use WebberZone\Knowledge_Base\Util\Cache;
 use WebberZone\Knowledge_Base\Util\Hook_Registry;
+
+use function WebberZone\Knowledge_Base\wzkb;
+use function WebberZone\Knowledge_Base\wzkb_current_user_can_manage_settings;
 
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
@@ -60,15 +64,6 @@ class Admin {
 	 * @var Admin_Columns Admin columns.
 	 */
 	public Admin_Columns $admin_columns;
-
-	/**
-	 * Product Migrator class.
-	 *
-	 * @since 3.0.0
-	 *
-	 * @var Product_Migrator Product Migrator class.
-	 */
-	public Product_Migrator $product_migrator;
 
 	/**
 	 * Admin Notices API.
@@ -137,7 +132,6 @@ class Admin {
 		$this->cache                = new Cache();
 		$this->admin_columns        = new Admin_Columns();
 		$this->section_product_meta = new Section_Product_Meta();
-		$this->product_migrator     = new Product_Migrator();
 		$this->admin_notices_api    = new Admin_Notices_API();
 		$this->settings_wizard      = new Settings_Wizard();
 		$this->tools_page           = new Tools_Page();
@@ -180,8 +174,6 @@ class Admin {
 				'knowledgebase_page_wzkb-ratings',
 				'wz_knowledgebase_page_wzkb-content-gaps',
 				'knowledgebase_page_wzkb-content-gaps',
-				'wz_knowledgebase_page_wzkb-product-migration',
-				'knowledgebase_page_wzkb-product-migration',
 				'wz_knowledgebase_page_wzkb-plugin-importers',
 				'knowledgebase_page_wzkb-plugin-importers',
 				'wz_knowledgebase_page_wzkb_wizard',
@@ -199,7 +191,6 @@ class Admin {
 				'wzkb-github',
 				'wzkb-ratings',
 				'wzkb-content-gaps',
-				'wzkb-product-migration',
 				'wzkb-plugin-importers',
 				'wzkb_wizard',
 			),
@@ -288,7 +279,7 @@ class Admin {
 
 		if ( '' !== $page_param && in_array(
 			$page_param,
-			array( 'wzkb-settings', 'wzkb_tools_page', 'wzkb-github', 'wzkb-ratings', 'wzkb-product-migration', 'wzkb-plugin-importers', 'wzkb_wizard' ),
+			array( 'wzkb-settings', 'wzkb_tools_page', 'wzkb-github', 'wzkb-ratings', 'wzkb-plugin-importers', 'wzkb_wizard' ),
 			true
 		) ) {
 			return true;
@@ -381,7 +372,7 @@ class Admin {
 		Hook_Registry::add_action( 'admin_init', array( $this, 'register_notices' ) );
 		Hook_Registry::add_filter( 'dashboard_glance_items', array( $this, 'dashboard_glance_items' ), 10, 1 );
 		Hook_Registry::add_filter( 'admin_head', array( $this, 'admin_head' ) );
-		if ( class_exists( 'WebberZone\\Knowledge_Base\\Pro\\GitHub\\API' ) ) {
+		if ( Feature_Manager::is_enabled( 'github' ) && wzkb()->is_pro_enabled ) {
 			Hook_Registry::add_action( 'wp_ajax_wzkb_verify_github_pat', array( $this, 'ajax_verify_github_pat' ) );
 		}
 	}
@@ -581,7 +572,7 @@ class Admin {
 	public function ajax_verify_github_pat(): void {
 		check_ajax_referer( 'wzkb-admin', 'nonce' );
 
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! wzkb_current_user_can_manage_settings() ) {
 			wp_send_json_error( array( 'message' => esc_html__( 'You do not have permission to perform this action.', 'knowledgebase' ) ) );
 		}
 

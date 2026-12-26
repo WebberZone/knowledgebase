@@ -2,6 +2,131 @@
 
 This is an archive of older changelog entries. Most recent entries are maintained in readme.txt
 
+= 3.3.7 =
+
+**Fixed**
+
+* Block `other_attributes` no longer lose every parameter after the first when the post was saved by a user without the `unfiltered_html` capability.
+* Network activation and deactivation now process every site and restore the original blog context; sites created through WordPress or WP-CLI are initialized.
+
+= 3.3.6 =
+
+**Added**
+
+* Product grid with articles for displaying products side by side with article counts, articles, and sections.
+
+**Fixed**
+
+* Direct product articles now use the full archive width when the product has no sections.
+* Product and section article counts now align in the product grid.
+* Switching between Settings tabs no longer leaves the page scrolled down.
+* [Pro] The Table of Contents block now works in posts, pages, and public custom post types, with its styles loaded on those pages. Automatic tables of contents remain limited to Knowledge Base articles.
+
+= 3.3.5 =
+
+Release date: 10 December 2026
+
+**Fixed**
+
+* Articles assigned directly to a product disappeared from the Knowledge Base and product pages when sections were present.
+
+= 3.3.4 =
+
+Release date: 6 December 2026
+
+**Added**
+
+* Expiration dates and dismissal scopes for admin notices.
+* Network admin screens now support notices that opt in.
+
+**Changed**
+
+* Scoped live search to rendered forms; custom forms can opt in with `wzkb_live_search_enqueue_globally`.
+
+**Fixed**
+
+* Classic Editor saves could remove articles' selected products and sections.
+* Destructive admin actions could proceed without confirmation if the dialog script failed to load.
+* Pages without a Knowledge Base search form loaded live search assets unnecessarily.
+* [Pro] Help widget assets loaded on pages without the widget; Ask the Docs remained available on eligible search forms.
+
+= 3.3.3 =
+
+Release date: 1 December 2026
+
+**Changed**
+
+* Admin confirmations and operation results now use accessible dialogs.
+
+**Fixed**
+
+* The FAQ named the search shortcode `[wzkb_search]` instead of `[kbsearch]`.
+* [Pro] Ask the Docs retried an AI provider every few minutes after its plan usage limit was reached when the connector reported the limit as a server error. The provider is now paused for longer and the fallback provider answers meanwhile.
+
+= 3.3.2 =
+
+Release date: 21 November 2026
+
+**Security**
+
+* [Pro] Prevented spreadsheet formula injection in the ratings feedback CSV export.
+
+**Fixed**
+
+* Thumbnails without alt text now output an empty `alt` attribute so screen readers skip decorative images.
+
+= 3.3.1 =
+
+Release date: 15 November 2026
+
+**Added**
+
+* Save Changes button beneath the settings tabs for quicker access while scrolling.
+
+**Changed**
+
+* [Pro] Article Rating settings describe how vote tracking relates to optional feedback after a low rating.
+* The default style preset for new sites is Vibrant instead of Classic.
+
+**Security**
+
+* [Pro] Hardened optional low-rating feedback so standalone submissions required a one-time server eligibility marker instead of vote-tracking cookies.
+* [Pro] Hardened the help widget contact form with server-side rate limits.
+
+**Fixed**
+
+* Backslashes could be removed from settings values when saved or displayed.
+* Archive layouts stayed at the configured column count on phones and tablets because inline CSS overrode the stylesheet responsive column rules.
+* Mobile archive pages had cramped header spacing and section titles overlapping count badges.
+* Desktop KB pages could show a large empty area on the right when a theme styled the standard `content-area` wrapper as a narrow column while the KB wrap stayed full width (for example GeneratePress with an inactive sidebar layout).
+* With the KB sidebar enabled, tablet widths near 820px kept a two-column archive beside the sidebar column, squeezing section titles and counts.
+* Settings import stored values without running them through the settings sanitizer.
+* Several style presets paired accent-colored section-count badges with mismatched search button colors and hard-coded color fallbacks instead of shared CSS variables.
+* Section-count badges and search buttons in Classic, Vibrant, Modern, Compact, and Gradient fell below WCAG AA contrast on bright orange and gradient fills.
+
+= 3.3.0 =
+
+Release date: 7 November 2026
+Release post: https://webberzone.com/announcements/knowledge-base-v3-3/
+
+**Added**
+
+* [Pro] WP-CLI commands for search, status, cache, settings, ratings, Ask the Docs, and GitHub documentation sync.
+* [Pro] Abilities API tools to list GitHub import sources, preview selected articles, and import selected mappings or files.
+
+**Security**
+
+* [Pro] Settings exports exposed saved GitHub repository tokens, and imports could overwrite the tokens saved on this site.
+
+**Deprecated**
+
+* The Product Migration wizard is deprecated and will be removed in 3.4.0.
+
+**Fixed**
+
+* [Pro] A GitHub file rename could leave an article outdated when the first import attempt failed.
+* [Pro] Resetting ratings left derived rating metadata on articles.
+
 = 3.2.4 =
 
 Release date: 3 November 2026
