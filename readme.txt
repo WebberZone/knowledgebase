@@ -209,6 +209,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 * [Pro] Independent Feature Manager controls for GitHub Integration and Ask the Docs.
 * [Pro] Filterable Knowledge Base settings capability for installations with custom user roles.
 * [Pro] Tenant-scoped Markdown ZIP import and export for authorized Knowledge Base managers.
+* [Pro] GitHub mappings support single-product knowledge bases and the filterable settings capability.
 
 **Changed**
 
@@ -229,6 +230,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 * Breadcrumbs on articles shared by multiple products could show the wrong product and section.
 * Article editors with custom post type permissions could not save product and section assignments.
 * Cached term queries could remain stale after a section moved between products.
+* Products containing articles only through their sections could be missing from archives and section trees.
+* Destructive actions could bypass confirmation if the shared dialog script failed to load.
+* Settings tabs could initialize incorrectly on pages without tab navigation.
 * Network activation and new site setup could alter another site's permalink rules.
 
 = Earlier versions =

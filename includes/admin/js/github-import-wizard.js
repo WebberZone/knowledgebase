@@ -49,7 +49,7 @@ jQuery(document).ready(function ($) {
 					showError(data.strings.no_files || 'No files found to import.');
 					return;
 				}
-				processFiles(tasks, 0, { processed: 0, created: 0, updated: 0, skipped: 0, excluded: 0, errors: 0 });
+				processFiles(tasks, 0, { mapping: mappingVal, scope: response.data.scope, processed: 0, created: 0, updated: 0, skipped: 0, excluded: 0, errors: 0 });
 			},
 			error: function () {
 				showError('Request failed. Check your connection and try again.');
@@ -59,9 +59,30 @@ jQuery(document).ready(function ($) {
 
 	function processFiles(tasks, index, counts) {
 		if (index >= tasks.length) {
-			$progressBar.css('width', '100%');
-			$progressText.text(data.strings.done || 'Import complete.');
-			$submitBtn.prop('disabled', false);
+			$progressText.text(data.strings.repairing);
+			$.post(data.ajax_url, {
+				action: 'wzkb_github_import_finish',
+				nonce: data.nonce,
+				mapping: counts.mapping,
+				scope: counts.scope
+			}).done(function (response) {
+				var result = response && response.data;
+				if (!result || typeof result.links_failed !== 'number') {
+					showError((result && result.message) || data.strings.failed);
+					return;
+				}
+				$summary.append(document.createTextNode(' • ' + data.strings.changed + ': ' + result.links_changed +
+					' • ' + data.strings.failures + ': ' + result.links_failed));
+				if (!response.success || result.links_failed) {
+					showError(data.strings.failed);
+					return;
+				}
+				$progressBar.css('width', '100%');
+				$progressText.text(data.strings.done || 'Import complete.');
+				$submitBtn.prop('disabled', false);
+			}).fail(function () {
+				showError(data.strings.failed);
+			});
 			$summary.show().text(
 				'Processed: ' + counts.processed +
 				' • Created: ' + counts.created +

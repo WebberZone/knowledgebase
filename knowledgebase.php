@@ -164,6 +164,7 @@ if ( ! function_exists( __NAMESPACE__ . '\wzkb_freemius' ) ) {
 if ( ! function_exists( __NAMESPACE__ . '\autoload' ) ) {
 	require_once WZKB_PLUGIN_DIR . 'includes/autoloader.php';
 }
+require_once __DIR__ . '/includes/wzkb-manage-settings-cap.php';
 
 if ( ! function_exists( __NAMESPACE__ . '\load' ) ) {
 	/**

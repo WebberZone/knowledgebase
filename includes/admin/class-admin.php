@@ -15,6 +15,7 @@ use WebberZone\Knowledge_Base\Util\Cache;
 use WebberZone\Knowledge_Base\Util\Hook_Registry;
 
 use function WebberZone\Knowledge_Base\wzkb;
+use function WebberZone\Knowledge_Base\wzkb_current_user_can_manage_settings;
 
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
@@ -571,7 +572,7 @@ class Admin {
 	public function ajax_verify_github_pat(): void {
 		check_ajax_referer( 'wzkb-admin', 'nonce' );
 
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! wzkb_current_user_can_manage_settings() ) {
 			wp_send_json_error( array( 'message' => esc_html__( 'You do not have permission to perform this action.', 'knowledgebase' ) ) );
 		}
 

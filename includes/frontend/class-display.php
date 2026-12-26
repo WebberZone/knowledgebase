@@ -164,7 +164,7 @@ class Display {
 				break;
 
 			case 'product_archive':
-				$products = self::fetch_terms( 'wzkb_product' );
+				$products = self::fetch_populated_products();
 				if ( ! empty( $products ) && ! is_wp_error( $products ) ) {
 					$output .= self::render_product_archive( $products, $args );
 				} else {
@@ -219,6 +219,51 @@ class Display {
 
 		// Default to category view.
 		return 'category';
+	}
+
+	/**
+	 * Fetch products that have direct articles or a populated assigned section.
+	 *
+	 * @since 3.4.0
+	 *
+	 * @return array|\WP_Error Array of product terms or WP_Error on failure.
+	 */
+	public static function fetch_populated_products() {
+		$products = self::fetch_terms( 'wzkb_product', array( 'hide_empty' => false ) );
+		$direct   = self::fetch_terms( 'wzkb_product' );
+		if ( is_wp_error( $products ) || is_wp_error( $direct ) ) {
+			return is_wp_error( $products ) ? $products : $direct;
+		}
+
+		// Hierarchical hide_empty also keeps sections populated only through their descendants.
+		$sections = self::fetch_terms(
+			'wzkb_category',
+			array( 'parent' => 0 ),
+			array(
+				array(
+					'key'     => 'product_id',
+					'compare' => 'EXISTS',
+				),
+			)
+		);
+
+		$populated = array_fill_keys( wp_list_pluck( $direct, 'term_id' ), true );
+		if ( ! is_wp_error( $sections ) && ! empty( $sections ) ) {
+			// Cached term lists do not prime term meta.
+			update_termmeta_cache( wp_list_pluck( $sections, 'term_id' ) );
+			foreach ( $sections as $section ) {
+				$populated[ (int) get_term_meta( $section->term_id, 'product_id', true ) ] = true;
+			}
+		}
+
+		return array_values(
+			array_filter(
+				$products,
+				static function ( $product ) use ( $populated ) {
+					return isset( $populated[ $product->term_id ] );
+				}
+			)
+		);
 	}
 
 	/**
@@ -1001,7 +1046,7 @@ class Display {
 		$is_multi_product = self::get_cached_option( 'multi_product' );
 
 		if ( $is_multi_product ) {
-			$products = self::fetch_terms( 'wzkb_product' );
+			$products = self::fetch_populated_products();
 			if ( ! empty( $products ) && ! is_wp_error( $products ) ) {
 				$output                      = '';
 				$args['show_empty_sections'] = $args['show_empty_sections'] ?? (int) self::get_cached_option( 'show_empty_sections' );

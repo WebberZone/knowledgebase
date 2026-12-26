@@ -5,7 +5,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Response Rules
 
 - Return only the changed function or section, not the full file
-- No explanation unless asked
 - No suggestions outside the scope of what was asked
 - Skip preamble and trailing summaries
 
@@ -36,7 +35,7 @@ WebberZone Knowledge Base, namespace `WebberZone\Knowledge_Base`, is a WordPress
 - **Plugin entry**: `knowledgebase.php` (defines constants, loads Freemius via `load-freemius.php`, registers autoloader, and directly requires `includes/options-api.php` and `includes/functions.php`)
 - **PHP**: 7.4+ | **WordPress**: 6.9+
 - **Custom post type**: `wz_knowledgebase` | **Taxonomies**: `wzkb_category`, `wzkb_product`, `wzkb_tag`
-- **Versions**: `readme.txt`'s `Stable tag` is the released version; `WZKB_VERSION` in `knowledgebase.php` is the working version — use it for new `@since` tags. If the working version equals `Stable tag`, it is already released — don't use it for new work. Follow the root versioning rule: next `X.Y.(Z+1)` for fixes, `X.(Y+1).0` for features, never `X+1.0.0` ([../CLAUDE.md](../CLAUDE.md#versioning)).
+- **Versions**: `readme.txt`'s `Stable tag` is the released version; `WZKB_VERSION` in `knowledgebase.php` is the working version — use it for new `@since` tags. If the working version equals `Stable tag`, it is already released — don't use it for new work. Follow the root versioning rule: next `X.Y.(Z+1)` for fixes, `X.(Y+1).0` for features, never `X+1.0.0` (see the `webberzone-release` skill).
 
 ## Build & Development Commands
 
@@ -112,7 +111,7 @@ The copy list is derived from `composer.lock`'s non-dev `packages`, so adding a 
 
 A missing directory, an unreadable lock, or an empty derived list is a hard `exit 1`, never a warning: a warning ships a silently broken zip.
 
-Verify a change by building the zip and loading the classes from the extracted tree, not by reading the script. `composer zip` runs `composer install --no-dev`, so follow it with a plain `composer install` to restore dev dependencies.
+Verify a change to `build-zip.sh` or the runtime dependencies by building the zip and loading the classes from the extracted tree, not by reading the script. `composer zip` runs `composer install --no-dev`, so follow it with a plain `composer install` to restore dev dependencies.
 
 `includes/pro/github/class-content-importer.php` and `includes/pro/admin/exim/class-xlsx-exporter.php` load Parsedown and SimpleXLSXGen with unguarded `require_once` calls, so a zip missing either package is a fatal error rather than a silent degradation.
 
