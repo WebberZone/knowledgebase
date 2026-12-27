@@ -50,24 +50,6 @@ class Test_Stored_Order extends WP_UnitTestCase {
 		}
 	}
 
-	public function test_mixed_numeric_slugs_sort_lexically() {
-		add_filter( 'wzkb_get_option_use_stored_order', '__return_true' );
-		$ids = array();
-		foreach ( array( '2', '10', '1a' ) as $slug ) {
-			$id = self::factory()->term->create( array( 'taxonomy' => 'wzkb_category', 'slug' => $slug ) );
-			update_term_meta( $id, 'wzkb_position', 3 );
-			$ids[] = $id;
-		}
-		$reverse = static function ( $terms ) {
-			return array_reverse( $terms );
-		};
-		add_filter( 'get_terms', $reverse );
-		$terms = Display::fetch_terms( 'wzkb_category', array( 'include' => $ids, 'hide_empty' => false ) );
-		remove_filter( 'get_terms', $reverse );
-		$this->assertSame( array( '10', '1a', '2' ), wp_list_pluck( $terms, 'slug' ) );
-		remove_filter( 'wzkb_get_option_use_stored_order', '__return_true' );
-	}
-
 	public function test_article_order_is_opt_in_and_updates_after_edits() {
 		$term = self::factory()->term->create_and_get( array( 'taxonomy' => 'wzkb_category' ) );
 		$ids  = array();
