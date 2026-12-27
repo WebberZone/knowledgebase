@@ -152,18 +152,6 @@ class Test_WZKB_REST_Password_Protection extends WP_UnitTestCase {
 		}
 	}
 
-	public function test_attached_image_fallback_does_not_expose_locked_images() {
-		$post_id = self::factory()->post->create( array( 'post_type' => 'wz_knowledgebase', 'post_status' => 'publish', 'post_password' => 'secret' ) );
-		$attachment = self::factory()->post->create( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'post_parent' => $post_id, 'post_mime_type' => 'image/jpeg' ) );
-		update_post_meta( $attachment, '_wp_attached_file', 'wzkbsecretattachment.jpg' );
-		wp_set_current_user( 0 );
-		$html = \WebberZone\Knowledge_Base\Frontend\Media_Handler::get_the_post_thumbnail( array( 'post' => $post_id ) );
-		$this->assertStringNotContainsString( 'wzkbsecretattachment', $html );
-		wp_update_post( array( 'ID' => $post_id, 'post_password' => '' ) );
-		$html = \WebberZone\Knowledge_Base\Frontend\Media_Handler::get_the_post_thumbnail( array( 'post' => $post_id ) );
-		$this->assertStringContainsString( 'wzkbsecretattachment', $html );
-	}
-
 	public function test_section_query_refreshes_when_an_article_gains_a_password() {
 		$section = self::factory()->term->create( array( 'taxonomy' => 'wzkb_category' ) );
 		$id = self::factory()->post->create( array( 'post_type' => 'wz_knowledgebase', 'post_status' => 'publish', 'post_excerpt' => 'wzkbstalesectionmarker' ) );

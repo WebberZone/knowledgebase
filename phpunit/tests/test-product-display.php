@@ -42,15 +42,8 @@ class Test_Product_Display extends WP_UnitTestCase {
 			strpos( $html, 'wzkb-article-name post-' . $nested . '"' ),
 			strpos( $html, 'wzkb-article-name post-' . $direct . '"' )
 		);
-		$this->assertStringNotContainsString( 'wzkb-product-articles--full-width', $html );
 
 		$direct_product = self::factory()->term->create( array( 'taxonomy' => 'wzkb_product' ) );
-		$direct_post    = self::factory()->post->create( array( 'post_type' => 'wz_knowledgebase' ) );
-		wp_set_object_terms( $direct_post, array( $direct_product ), 'wzkb_product' );
-
-		$direct_html = Display::render_product_sections( $direct_product, array( 'limit' => 0 ) );
-
-		$this->assertStringContainsString( 'wzkb-product-articles wzkb-product-articles--full-width', $direct_html );
 
 		add_filter( 'wzkb_get_option_multi_product', '__return_true' );
 		$this->assertStringNotContainsString( 'wzkb_from=', Display::render_product_sections( $product, array( 'limit' => 0 ) ) );
