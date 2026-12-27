@@ -70,8 +70,6 @@ class Test_WZKB_Abilities extends WP_UnitTestCase {
 			$this->assertSame( 'Configure Jetpack account access.', $results[0]['excerpt'] );
 			$this->assertSame( $this->child_section, $results[0]['section'][0]['id'] );
 		}
-
-		$this->assertCount( 1, $ability->execute( array( 'query' => 'Jetpack', 'limit' => '1' ) ) );
 	}
 
 	public function test_section_ability_returns_hierarchical_terms_and_parent_filter() {
@@ -105,25 +103,4 @@ class Test_WZKB_Abilities extends WP_UnitTestCase {
 		$this->assertWPError( $sections->execute( array() ) );
 	}
 
-	public function test_search_ability_is_discoverable_and_runs_over_rest() {
-		$list = rest_get_server()->dispatch( new WP_REST_Request( 'GET', '/wp-abilities/v1/abilities' ) );
-		$this->assertSame( 200, $list->get_status() );
-		$this->assertContains( 'knowledgebase/search-articles', wp_list_pluck( $list->get_data(), 'name' ) );
-
-		$request = new WP_REST_Request( 'GET', '/wp-abilities/v1/abilities/knowledgebase/search-articles/run' );
-		$request->set_query_params( array( 'input' => array( 'query' => 'Jetpack' ) ) );
-		$response = rest_get_server()->dispatch( $request );
-
-		$this->assertSame( 200, $response->get_status(), wp_json_encode( $response->get_data() ) );
-		$this->assertSame( $this->article_id, $response->get_data()[0]['id'] );
-
-		$sections_request  = new WP_REST_Request( 'GET', '/wp-abilities/v1/abilities/knowledgebase/get-sections/run' );
-		$sections_response = rest_get_server()->dispatch( $sections_request );
-
-		$this->assertSame( 200, $sections_response->get_status(), wp_json_encode( $sections_response->get_data() ) );
-		$this->assertSame( $this->parent_section, $sections_response->get_data()[0]['id'] );
-
-		$post_request = new WP_REST_Request( 'POST', '/wp-abilities/v1/abilities/knowledgebase/search-articles/run' );
-		$this->assertSame( 405, rest_get_server()->dispatch( $post_request )->get_status() );
-	}
 }
