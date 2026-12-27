@@ -39,7 +39,7 @@ The other alert types are `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` and `[!CAUTION]
 
 ## Step 1: Prepare your Markdown files
 
-Each Markdown file becomes an article. Add a block of settings, called frontmatter, between `---` lines at the top of each file:
+Each Markdown file becomes an article. Add a block of settings, called front matter (often written frontmatter), between `---` lines at the top of each file:
 
 ```yaml
 ---
@@ -53,7 +53,7 @@ Your article content starts here...
 
 Every field is optional: without a title the filename is used, and without sections the article has no section. A file with no frontmatter at all is skipped. Add `kb_exclude: true` to skip a file that has frontmatter but isn't an article.
 
-### Frontmatter field reference
+### Front matter field reference
 
 | Field | Aliases | Type | What it does |
 | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ Each value is matched to an existing term by its slug, so `Installation` and `in
 ---
 slug: advanced-configuration
 title: "Advanced Configuration"
-products: [knowledgebase, my-plugin]
+products: [[knowledgebase, my-plugin]]
 sections: [Installation/Advanced, Troubleshooting]
 tags: [advanced, beginner, configuration]
 status: publish
@@ -200,7 +200,7 @@ Each push now imports the files it added or changed. Renamed files keep their ar
 
 ## Pushing changes back to GitHub
 
-With **Push-back** on and a token with write access, you can send edits made in WordPress back to the source file. The article is converted back to Markdown with its frontmatter and committed with a message starting `docs: `. Unchanged articles are skipped.
+With **Push-back** on and a token with write access, you can send edits made in WordPress back to the source file. The article is converted back to Markdown with its frontmatter and committed with a message starting `docs:`. Unchanged articles are skipped.
 
 - **From the editor:** linked articles have a **GitHub** box with **Push to GitHub** and **Pull from GitHub**. Pull re-imports the file from GitHub, replacing the article content.
 - **On save:** with **Auto-push on save** on, each save is pushed in the background.
