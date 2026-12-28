@@ -21,6 +21,7 @@ jQuery(document).ready(function ($) {
 	var $summary = $('#wzkb-export-summary');
 	var $listBtn = $('#wzkb_export_submit');
 	var currentMapping = '';
+	var createUnlinked = false;
 	var previewId = '';
 	var jobId = '';
 	var currentPhase = '';
@@ -47,6 +48,7 @@ jQuery(document).ready(function ($) {
 		e.preventDefault();
 
 		currentMapping = $('#wzkb_github_export_mapping').val();
+		createUnlinked = $('#wzkb-github-export-create').prop('checked');
 		if (!currentMapping) {
 			return;
 		}
@@ -80,6 +82,7 @@ jQuery(document).ready(function ($) {
 				action: 'wzkb_github_export_list_articles',
 				nonce: data.nonce,
 				mapping: currentMapping,
+				create_unlinked: createUnlinked ? 1 : 0,
 				preview_id: previewId,
 			},
 			success: function (response) {
@@ -493,7 +496,7 @@ jQuery(document).ready(function ($) {
 
 		return $('<tr>')
 			.attr('data-task-key', task.task_key || '')
-			.append($('<td>').html('<span style="color:#757575;">&#8212; pending</span>'))
+			.append($('<td>').text(task.create ? data.strings.create_file : '— pending'))
 			.append($('<td>').html(titleCell))
 			.append($('<td>').text(task.product || '—'))
 			.append($('<td>').html('<code>' + escHtml(task.path || '') + '</code>'))

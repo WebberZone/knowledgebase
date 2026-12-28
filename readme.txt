@@ -205,15 +205,18 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 * Recent Articles block and widget for displaying the latest published articles.
 * Popular Articles block and widget powered by Top 10's recorded article views.
 * Optional saved ordering for products, sections, and articles in Knowledge Base listings.
-* [Pro] Section Tree block product selector with optional product-specific visibility and current-article highlighting.
+* [Pro] Section Tree block product selector with optional product-specific visibility and current-article highlighting, contributed by [Ronald Huereca](https://mediaron.com/).
 * [Pro] Independent Feature Manager controls for GitHub Integration and Ask the Docs.
 * [Pro] Filterable Knowledge Base settings capability for installations with custom user roles.
 * [Pro] Tenant-scoped Markdown ZIP import and export for authorized Knowledge Base managers.
 * [Pro] GitHub mappings support single-product knowledge bases and the filterable settings capability.
+* [Pro] Create and link a GitHub Markdown file directly from the article editor.
+* [Pro] Optional file creation for unlinked articles during bulk GitHub exports.
 
 **Changed**
 
 * Archive styles now share a consistent layout, with each preset retaining its own appearance.
+* Term caches refresh when content changes without accumulating new transient keys, contributed by [Ronald Huereca](https://mediaron.com/).
 * [Pro] Markdown ZIP transfers preserve the Knowledge Base structure, saved order, supported local images, and article links.
 * [Pro] Article Rating and Help Widget settings now have separate tabs.
 
