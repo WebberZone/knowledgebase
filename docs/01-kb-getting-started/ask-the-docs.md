@@ -24,8 +24,9 @@ Knowledge Base Pro never sees or stores API keys. WordPress sends each request t
 ## Set up Ask the Docs
 
 1. Connect a provider under **Settings → Connectors**.
-2. Go to **Knowledge Base → Settings → AI (Beta)** and turn on **Enable Ask the Docs**. If the tab says no AI provider is configured, the provider isn't set up yet or doesn't support structured answers.
-3. Set the **Daily request cap** and **Questions per visitor per hour** to fit your provider budget.
+2. Check that **Ask the Docs** is on under **Knowledge Base → Settings → Features** (on by default).
+3. Go to **Knowledge Base → Settings → AI (Beta)** and turn on **Enable Ask the Docs**. If the tab says no AI provider is configured, the provider isn't set up yet or doesn't support structured answers.
+4. Set the **Daily request cap** and **Questions per visitor per hour** to fit your provider budget.
 
 Ask the Docs then answers in every knowledge base search box (the Knowledge Base Search block, the `[[kbsearch]]` shortcode and the knowledge base templates) and in the [Help widget](https://webberzone.com/support/knowledgebase/knowledge-base-help-widget/). Live search suggestions still appear while typing; pressing Enter or the search button asks the question. Without JavaScript, or when no provider is available, the search box submits to the knowledge base search results as usual.
 
@@ -105,6 +106,7 @@ Each row links to a new article with the question as its title, and to the knowl
 
 ## Troubleshooting
 
+- **There is no AI (Beta) tab.** Check that **Ask the Docs** is on under **Knowledge Base → Settings → Features**, and that your site runs WordPress 7.0 or later.
 - **The AI tab says no provider is configured.** Check **Settings → Connectors**, then click **Check again** in the notice.
 - **Search boxes don't answer questions.** No provider is available, so search boxes work as plain search forms.
 - **Answers stopped partway through the day.** The daily request cap was reached. Raise it, or wait until the next day.

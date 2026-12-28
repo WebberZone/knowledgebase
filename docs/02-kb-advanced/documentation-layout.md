@@ -13,7 +13,7 @@ toc: true
 
 The Documentation Layout in [Knowledge Base Pro](https://webberzone.com/plugins/knowledgebase/) displays your knowledge base as a three-column documentation site. When enabled, every KB page (the archive, product pages, section pages, and single articles) renders with a full-width docs-style template:
 
-- **Left column**: collapsible section tree navigation, scoped to the current product
+- **Left column**: a search form and collapsible section tree navigation, scoped to the current product on article and section pages
 - **Center column**: article or archive content
 - **Right column**: "On this page" outline generated from the article's headings
 
@@ -39,7 +39,7 @@ The section tree is the navigation sidebar rendered in the left column of the Do
 The tree is context-aware by default (`auto` mode):
 
 - On the **KB home**: shows the full tree for all products.
-- On a **product archive**: shows sections for that product.
+- On a **product archive**: shows the full tree for all products.
 - On a **section archive**: shows the tree for the parent product, with the current section expanded.
 - On a **single article**: shows the tree for the article's product, with the article's section expanded and the article link highlighted.
 
@@ -53,16 +53,18 @@ Insert the **Knowledge Base Section Tree** block from the block inserter. Block 
 | --- | --- | --- |
 | `title` | string | Optional heading above the tree. Default empty. |
 | `mode` | string | `auto` (default), `full`, `product`, or `section`. |
-| `productId` | number | Product term ID when `mode` is `product`. Default `0`. |
+| `productId` | number | Product term ID when `mode` is `product`. Choose it with the **Product** selector. Default `0`. |
+| `onlyShowForProduct` | boolean | **Only show for above product**: hide the tree unless the current page belongs to the selected product. Applies when `mode` is `product`. Default `false`. |
 | `sectionId` | number | Section term ID when `mode` is `section`. Default `0`. |
 | `depth` | number | Maximum nesting depth. `-1` for unlimited (default). |
-| `highlightCurrent` | boolean | Highlight the current term and article. Default `true`. |
+| `highlightCurrent` | boolean | **Highlight current page**: add an active state to the current product, section or article. Default `true`. |
+| `highlightCurrentItem` | boolean | **Highlight Current Item**: make the viewed page bold. Default `false`. |
 | `showArticles` | boolean | List article links under each section. Default `true`. |
 | `articleLimit` | number | Max articles shown per section. Default `10`. |
 
 ### Section Tree widget *(Pro only)*
 
-Navigate to **Appearance → Widgets** and add the **Knowledge Base Section Tree** widget to any sidebar. The widget exposes the same options as the block (mode, product, section, depth, article limit, title, show articles).
+Navigate to **Appearance → Widgets** and add the **Knowledge Base Section Tree** widget to any sidebar. The widget has four options: **Title**, **Tree source** (**Auto** or **Full tree**), **Depth** and **Highlight the current item**. To pick a product or section, or to control the article list, use the block.
 
 ### PHP helpers *(Pro only)*
 
@@ -74,7 +76,7 @@ $html = wzkb_get_section_tree( $args );
 wzkb_the_section_tree( $args );
 ```
 
-`$args` accepts the same keys as the block attributes above, using snake_case: `mode`, `product_id`, `section_id`, `depth`, `highlight`, `show_articles`, `article_limit`, `title`, `extra_class`, `wrapper`.
+`$args` uses snake_case keys: `mode`, `product_id`, `section_id`, `depth`, `highlight`, `highlight_current_item`, `show_articles`, `article_limit`, `show_empty_sections`, `title`, `extra_class`, `wrapper`. `show_empty_sections` defaults to the **Show empty sections** setting.
 
 ```php
 // Show the full tree for all products (disables context detection).

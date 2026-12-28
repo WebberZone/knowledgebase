@@ -18,9 +18,13 @@ Knowledge Base is free to use. The Pro upgrade adds AI answers from your article
 | Unlimited articles, sections, sub-sections, and products | ✅ | ✅ |
 | Multi-product knowledge base mode | ✅ | ✅ |
 | Shortcodes (`[[knowledgebase]]`, `[[kbsearch]]`, `[[kbbreadcrumb]]`, `[[kbalert]]`) | ✅ | ✅ |
-| Gutenberg blocks (KB, Articles, Sections, Products, Search, Breadcrumb, Related, Alerts) | ✅ | ✅ |
+| Gutenberg blocks (KB, Articles, Sections, Products, Search, Breadcrumb, Related, Alerts, Popular Articles, Recent Articles) | ✅ | ✅ |
 | Block templates and patterns | ✅ | ✅ |
-| Classic widgets (Articles, Sections, Products, Breadcrumbs) | ✅ | ✅ |
+| Classic widgets (Articles, Sections, Products, Breadcrumbs, Popular Articles, Recent Articles) | ✅ | ✅ |
+| Popular Articles lists (need [Top 10](https://wordpress.org/plugins/top-10/)) and Recent Articles lists | ✅ | ✅ |
+| Saved ordering of products, sections and articles | ✅ | ✅ |
+| Feature switches for blocks, patterns, widgets, REST API and Abilities API | ✅ | ✅ |
+| Feature switches for GitHub Integration and Ask the Docs | ❌ | ✅ |
 | Built-in breadcrumb navigation | ✅ | ✅ |
 | Related articles | ✅ | ✅ |
 | Alert boxes (`[[kbalert]]` shortcode and Alerts block) | ✅ | ✅ |

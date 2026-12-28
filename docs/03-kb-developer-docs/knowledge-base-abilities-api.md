@@ -15,6 +15,8 @@ toc: true
 
 The Abilities API is built into WordPress 6.9 and later. Knowledge Base does not include a polyfill. All Knowledge Base abilities use the shared `webberzone` category.
 
+The **WordPress Abilities API** switch under **Knowledge Base → Settings → Features** controls all of these abilities. In Pro, the **GitHub Integration** switch also removes the GitHub abilities, and the **Ask the Docs** switch removes `knowledgebase/ask`.
+
 ## Discover and run abilities
 
 Use `wp_get_abilities()` in PHP to inspect registered abilities. The WordPress REST API exposes them at:

@@ -21,7 +21,7 @@ The [Knowledge Base](https://webberzone.com/plugins/knowledgebase/) plugin ships
 
 ### Turning the Feature On or Off
 
-1. Go to **Settings → Knowledge Base → Output**.
+1. Go to **Knowledge Base → Settings → Output**.
 2. Toggle **Show related articles** on to display the section, or off to hide it.
 3. Save your settings: no extra code is required.
 
@@ -53,7 +53,7 @@ Ready for more detail? Continue to the developer reference below.
 
 | Location | How it renders | Notes |
 | --- | --- | --- |
-| **Default single template** | Automatic, controlled by **Settings → Knowledge Base → Output → Show related articles** | Applies to classic templates provided by the plugin. |
+| **Default single template** | Automatic, controlled by **Knowledge Base → Settings → Output → Show related articles** | Applies to classic templates provided by the plugin. |
 | **Shortcode** | `wzkb_related_articles()` helper | Useful inside custom templates or theme files. |
 | **Gutenberg Block** | `Knowledge Base → Related Articles` block | Works in both classic and block themes (requires v3.0+). |
 | **Help Widget** | Reuses the Related Articles query for contextual suggestions | [Learn about the Help Widget](https://webberzone.com/support/knowledgebase/knowledge-base-help-widget/). |
