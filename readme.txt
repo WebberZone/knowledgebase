@@ -199,6 +199,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 3.4.0 =
 
+Release date: 28 December 2026
+Release post: https://webberzone.com/announcements/knowledge-base-v3-4/
+
 **Added**
 
 * Features tab for disabling unused blocks, patterns, widgets, REST API, and Abilities API.
