@@ -88,6 +88,14 @@ In Pro, taxonomy structures define the full archive path; the Knowledge Base slu
 
 If a placeholder has no value, such as an article with no assigned product, Pro keeps the default link rather than generating a URL with an empty path segment.
 
+## Articles shared between products
+
+In Multi-Product Mode, an article can belong to more than one product. From 3.4.0, a product or section listing adds `?wzkb_from=<product ID>` to its link to such an article, so the breadcrumbs and navigation follow the product you came from. Without this hint, or a product in the URL itself, the article's first assigned product is used. The article's canonical permalink does not change.
+
+In Pro, if your article structure contains `%section_name%` or `%section_id%`, the link for a different product can use the `?wz_knowledgebase=<slug>&wzkb_from=<product ID>` form instead.
+
+Developers can change these links with the `wzkb_listing_article_link` filter, which receives the link, the article and the product.
+
 ## Configuration workflow
 
 1. Open Knowledge Base → Settings → General

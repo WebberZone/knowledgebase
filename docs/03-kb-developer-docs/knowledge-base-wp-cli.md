@@ -13,6 +13,8 @@ toc: true
 
 [Knowledge Base Pro](https://webberzone.com/plugins/knowledgebase/) provides WP-CLI commands for search, status, cache, settings, ratings, Ask the Docs, and GitHub documentation sync. The commands require Knowledge Base Pro 3.3.0 or later. Install WP-CLI and configure your repositories in the GitHub settings before running the commands.
 
+The `wp wzkb ai` and `wp wzkb github` commands are only available when **Ask the Docs** and **GitHub Integration** are on under **Knowledge Base → Settings → Features**.
+
 ## Search and status
 
 ```bash

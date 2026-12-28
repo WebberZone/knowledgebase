@@ -35,7 +35,8 @@ The other alert types are `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` and `[!CAUTION]
 
 - A GitHub repository containing your `.md` documentation files.
 - Knowledge Base Pro is installed and activated.
-- Administrator access to your WordPress site.
+- Administrator access to your WordPress site, or the capability set by the `wzkb_manage_settings_capability` filter.
+- **GitHub Integration** turned on under **Knowledge Base → Settings → Features** (on by default).
 
 ## Step 1: Prepare your Markdown files
 
@@ -151,7 +152,7 @@ Each mapping configures one import/export source. Click **Add Repository** in th
 
 | Field | Description |
 | --- | --- |
-| **Product** | The Knowledge Base product (`wzkb_product` term) assigned to imported articles. A configured product overrides frontmatter products. Leave unset to use the frontmatter. |
+| **Product** | The Knowledge Base product (`wzkb_product` term) assigned to imported articles. A configured product overrides frontmatter products. When Multi-Product Mode is off, choose **Knowledge Base (no product)** to use the frontmatter. |
 | **Personal Access Token** | Per-mapping PAT. Overrides the global PAT for this repository: useful when repos belong to different owners. Leave blank to use the global token. |
 | **Repository** | Begin typing to search repositories accessible with the configured token, then select `owner/repo-name` from the dropdown. |
 | **Folder Path** | Subdirectory to restrict imports to, e.g. `docs/`. Leave blank to import the entire repo. The folder is scanned **recursively**, so all `.md` files in its subfolders are included too. |
@@ -203,8 +204,13 @@ Each push now imports the files it added or changed. Renamed files keep their ar
 With **Push-back** on and a token with write access, you can send edits made in WordPress back to the source file. The article is converted back to Markdown with its frontmatter and committed with a message starting `docs:`. Unchanged articles are skipped.
 
 - **From the editor:** linked articles have a **GitHub** box with **Push to GitHub** and **Pull from GitHub**. Pull re-imports the file from GitHub, replacing the article content.
+- **New files from the editor:** an unlinked article shows **Create on GitHub** in the same box. Save the article first, because the file is created from the last saved version. Choose a **Repository mapping** (each entry shows its branch), check the **Markdown path** and click **Create on GitHub**. The path must end in `.md` or `.markdown` and sit inside the mapping's folder. An existing file is never overwritten. The article is then linked to the new file. The token needs **Contents: Read and write**.
 - **On save:** with **Auto-push on save** on, each save is pushed in the background.
 - **In bulk:** go to **Knowledge Base → GitHub → Export**, choose a mapping, click **List Articles** to see what changed, then click **Push to GitHub**. All changes go into one commit per branch, and an interrupted export resumes where it stopped.
+- **New files in bulk:** on the **Export** tab, select one mapping and check **Create files for unlinked articles**. The preview lists published articles without passwords for that mapping's product, with proposed paths. Each new file is committed separately, and existing files are protected.
+
+> [!CAUTION]
+> Anyone who can read the repository can read the files you create in it. Creating a single file from the editor also works for drafts, private and password-protected articles, so check the repository's visibility first.
 
 ## Working with images
 

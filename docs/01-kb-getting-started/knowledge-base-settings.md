@@ -13,6 +13,22 @@ toc: true
 
 This document describes all available settings for the [Knowledge Base](https://webberzone.com/plugins/knowledgebase/) plugin. Access settings via **Knowledge Base → Settings** in your WordPress admin.
 
+*(Pro only)* Developers can let other roles manage the Knowledge Base settings with the `wzkb_manage_settings_capability` filter. The default capability is `manage_options`.
+
+## Features
+
+The **Features** tab opens first. It turns optional parts of the plugin on or off. All switches are on by default.
+
+| Switch | What happens when it is off |
+| --- | --- |
+| **Blocks** | Dynamic Knowledge Base blocks stop rendering. Their content remains saved. |
+| **Block Patterns** | Knowledge Base patterns are hidden from the inserter. Existing copies are unchanged. |
+| **Classic Widgets** | Knowledge Base widgets stop displaying. Their settings are kept. |
+| **Knowledge Base REST API** | The [REST endpoints](https://webberzone.com/support/knowledgebase/knowledge-base-rest-api/) for external clients are disabled. The multi-product editor keeps its signed-in sections endpoint. |
+| **WordPress Abilities API** | The [Knowledge Base abilities](https://webberzone.com/support/knowledgebase/knowledge-base-abilities-api/) are not registered. |
+| **GitHub Integration** *(Pro only)* | [GitHub sync](https://webberzone.com/support/knowledgebase/syncing-docs-with-github/) is unloaded and its settings tab is hidden. |
+| **Ask the Docs** *(Pro only)* | The [Ask the Docs](https://webberzone.com/support/knowledgebase/ask-the-docs/) module is unloaded. Its settings are kept. |
+
 ## General
 
 ### Multi-Product Mode
@@ -142,6 +158,12 @@ Knowledge Base supports an unlimited hierarchy of sections. Set to 1 if using mu
 
 **Default:** `2`
 
+### Use stored order
+
+Sort articles by menu order, and sections and products by their saved positions, lowest first. See [Ordering Products, Sections and Articles](https://webberzone.com/support/knowledgebase/ordering-products-sections-and-articles/).
+
+**Default:** Disabled
+
 ### Show article count
 
 If selected, the number of articles will be displayed in an orange circle next to the header. You can override the color by styling `wzkb_section_count`.
@@ -260,7 +282,7 @@ Display the entire knowledge base as a three-column documentation site: a catego
 
 Select a visual style for your knowledge base display. Premium styles are available in the Pro version.
 
-**Default:** `Classic`
+**Default:** `Vibrant`
 
 **Available Styles:**
 
@@ -286,13 +308,13 @@ Set the number of columns to display the knowledge base archives. *This will be 
 
 Enter any custom valid CSS without any wrapping `<style>` tags.
 
-## Pro
+## Article Rating
 
-### Article Rating
+*(Pro only)*
 
 [Learn how the Article Rating system works in Knowledge Base.](https://webberzone.com/support/knowledgebase/knowledge-base-rating-system/)
 
-#### Enable Rating System
+### Enable Rating System
 
 Allow visitors to rate the quality of knowledge base articles.
 
@@ -302,7 +324,7 @@ Allow visitors to rate the quality of knowledge base articles.
 - Useful / Not Useful
 - 1-5 Star Rating
 
-#### Vote Tracking Method
+### Vote Tracking Method
 
 Choose how to prevent duplicate votes. Each method has different privacy implications. [Learn more about tracking methods and GDPR compliance](https://webberzone.com/support/knowledgebase/knowledge-base-rating-system/#tracking-methods--gdpr-compliance).
 
@@ -314,23 +336,25 @@ Choose how to prevent duplicate votes. Each method has different privacy implica
 - **Cookie + IP Address**: Requires both
 - **Logged-in Users Only**: Best for authenticated sites
 
-#### Show Rating Statistics
+### Show Rating Statistics
 
 Display the average rating and vote count below the rating buttons.
 
 **Default:** Enabled
 
-### Help Widget
+## Help Widget
+
+*(Pro only)*
 
 A floating help widget that provides self-service support with search, suggested articles, and a contact form. Learn more about the [Knowledge Base Help Widget](https://webberzone.com/support/knowledgebase/knowledge-base-help-widget/).
 
-#### Enable Help Widget
+### Enable Help Widget
 
 Display a floating help widget on your site for self-service support.
 
 **Default:** Disabled
 
-#### Display Location
+### Display Location
 
 Choose where the help widget appears on your site.
 
@@ -339,7 +363,7 @@ Choose where the help widget appears on your site.
 - Knowledge Base Only (default)
 - Entire Site
 
-#### Button Position
+### Button Position
 
 Choose where the help widget button appears on the screen.
 
@@ -348,7 +372,7 @@ Choose where the help widget button appears on the screen.
 - Bottom Right (default)
 - Bottom Left
 
-#### Button Style
+### Button Style
 
 Choose how the help widget button is displayed.
 
@@ -358,85 +382,85 @@ Choose how the help widget button is displayed.
 - Text Only
 - Icon and Text
 
-#### Button Text
+### Button Text
 
 Text to display on the help widget button (when text style is selected).
 
 **Default:** `Help`
 
-#### Help Widget Color
+### Help Widget Color
 
 Primary color for the help widget button and interface elements.
 
 **Default:** `#617DEC`
 
-#### Beacon Hover Color
+### Beacon Hover Color
 
 Hover color for buttons and interactive elements.
 
 **Default:** `#4c63d2`
 
-#### Help Widget Text Color
+### Help Widget Text Color
 
 Text color for the help widget button and interface elements.
 
 **Default:** `#ffffff`
 
-#### Help Widget Hover Text Color
+### Help Widget Hover Text Color
 
 Text color for the help widget button on hover.
 
 **Default:** `#ffffff`
 
-#### Panel Background Color
+### Panel Background Color
 
 Background color for the help widget panel.
 
 **Default:** `#ffffff`
 
-#### Panel Text Color
+### Panel Text Color
 
 Default text color within the help widget panel.
 
 **Default:** `#1a1a1a`
 
-#### Link Hover Background
+### Link Hover Background
 
 Background color when hovering over help widget links and list items.
 
 **Default:** `#f3f4f6`
 
-#### Greeting Message
+### Greeting Message
 
 Welcome message shown when the help widget opens.
 
 **Default:** `Hi! How can we help you?`
 
-#### Search Placeholder
+### Search Placeholder
 
 Placeholder text for the search input field.
 
 **Default:** `Search for answers...`
 
-#### Enable Contact Form
+### Enable Contact Form
 
 Allow visitors to send messages through the help widget. Anonymous visitors are rate-limited using a salted hash of their IP address, held only for the hour and never logged. See [Privacy Policy Text for Knowledge Base Pro](https://webberzone.com/support/knowledgebase/privacy-policy-text-for-knowledge-base-article-ratings/#help-widget-contact-form) for copy-ready policy wording.
 
 **Default:** Enabled
 
-#### Contact Email
+### Contact Email
 
 Email address where help widget contact form submissions will be sent.
 
 **Default:** Site admin email
 
-#### Show on Mobile
+### Show on Mobile
 
 Display the help widget on mobile devices.
 
 **Default:** Enabled
 
-#### Enable button pulse
+### Enable button pulse
 
 Enable a subtle pulsing animation on the help widget button to draw attention. Disable to keep the button static.
 

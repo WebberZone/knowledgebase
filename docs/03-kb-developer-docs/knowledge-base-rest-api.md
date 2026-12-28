@@ -21,6 +21,10 @@ https://example.com/wp-json/wzkb/v1/
 
 > Replace `https://example.com` with your site’s domain.
 
+## Turning the API off
+
+Switch off **Knowledge Base REST API** under **Knowledge Base → Settings → Features** to stop registering these endpoints. In multi-product mode, `/sections` stays available to signed-in users who can edit articles, because the editor needs it. `/ask` follows the **Ask the Docs** switch instead.
+
 ## Authentication & Permissions
 
 - The API piggybacks on WordPress capabilities. Standard WordPress authentication mechanisms (cookies for logged-in sessions, app passwords, basic auth plugins, etc.) all work.
