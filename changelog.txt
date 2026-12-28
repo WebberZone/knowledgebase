@@ -2,6 +2,53 @@
 
 This is an archive of older changelog entries. Most recent entries are maintained in readme.txt
 
+= 3.4.0 =
+
+**Added**
+
+* Features tab for disabling unused blocks, patterns, widgets, REST API, and Abilities API.
+* Recent Articles block and widget for displaying the latest published articles.
+* Popular Articles block and widget powered by Top 10's recorded article views.
+* Optional saved ordering for products, sections, and articles in Knowledge Base listings.
+* [Pro] Section Tree block product selector with optional product-specific visibility and current-article highlighting, contributed by [Ronald Huereca](https://mediaron.com/).
+* [Pro] Independent Feature Manager controls for GitHub Integration and Ask the Docs.
+* [Pro] Filterable Knowledge Base settings capability for installations with custom user roles.
+* [Pro] Tenant-scoped Markdown ZIP import and export for authorized Knowledge Base managers.
+* [Pro] GitHub mappings support single-product knowledge bases and the filterable settings capability.
+* [Pro] Create and link a GitHub Markdown file directly from the article editor.
+* [Pro] Optional file creation for unlinked articles during bulk GitHub exports.
+
+**Changed**
+
+* Archive styles now share a consistent layout, with each preset retaining its own appearance.
+* Term caches refresh when content changes without accumulating new transient keys, contributed by [Ronald Huereca](https://mediaron.com/).
+* [Pro] Markdown ZIP transfers preserve the Knowledge Base structure, saved order, supported local images, and article links.
+* [Pro] Article Rating and Help Widget settings now have separate tabs.
+
+**Security**
+
+* [Pro] Password-protected articles could be restored as public content by Markdown ZIP transfers.
+
+**Removed**
+
+* The deprecated Product Migration Wizard. Existing products and article assignments are unchanged.
+
+**Fixed**
+
+* Breadcrumbs on articles shared by multiple products could show the wrong product and section.
+* Article editors with custom post type permissions could not save product and section assignments.
+* Cached term queries could remain stale after a section moved between products or an article was assigned to or removed from a product or section.
+* Products containing articles only through their sections could be missing from archives and section trees.
+* Destructive actions could bypass confirmation if the shared dialog script failed to load.
+* Settings tabs could initialize incorrectly on pages without tab navigation.
+* Network activation and new site setup could alter another site's permalink rules.
+* [Pro] Importing from Echo Knowledge Base, BetterDocs, or BasePress changed existing permalinks even when URL matching was disabled.
+* [Pro] GitHub batch imports left links to articles imported later in the batch unresolved.
+* [Pro] Queued GitHub webhooks could still process a mapping after it was disabled.
+* [Pro] Markdown ZIP imports could remove backslashes from code and other content.
+* [Pro] Nested Section Trees could list the same article beneath both parent and child sections.
+* [Pro] Docs Layout did not render the theme header, footer, or native comments correctly in block themes.
+
 = 3.3.7 =
 
 **Fixed**
