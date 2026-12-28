@@ -82,7 +82,7 @@ Each value is matched to an existing term by its slug, so `Installation` and `in
 ---
 slug: advanced-configuration
 title: "Advanced Configuration"
-products: [[knowledgebase, my-plugin]]
+products: [knowledgebase, my-plugin]
 sections: [Installation/Advanced, Troubleshooting]
 tags: [advanced, beginner, configuration]
 status: publish

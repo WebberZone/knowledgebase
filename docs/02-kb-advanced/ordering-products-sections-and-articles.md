@@ -28,7 +28,7 @@ With the setting on:
 - The knowledge base, product, section and tag archives. A query that sets its own order keeps it, and search results and feeds are not affected.
 - The [Section Tree](https://webberzone.com/support/knowledgebase/documentation-layout/) *(Pro)*.
 
-The Popular Articles and Recent Articles [lists](https://webberzone.com/support/knowledgebase/popular-and-recent-articles/) keep their own sorting.
+The Popular Articles and Recent Articles lists keep their own sorting.
 
 ## Where the order comes from
 
