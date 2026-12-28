@@ -233,6 +233,12 @@
 	padding: 30px 0;
 }
 
+/* WordPress button icon line heights assume inline, not flex-aligned icons. */
+.wp-core-ui .wizard-completion-content .button .dashicons {
+	flex: 0 0 auto;
+	line-height: 1;
+}
+
 .wizard-setup-top-actions {
 	display: flex;
 	justify-content: flex-start;
