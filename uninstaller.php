@@ -186,7 +186,11 @@ function wzkb_delete_ai_data() {
 	$class = '\\WebberZone\\Knowledge_Base\\Pro\\AI\\Question_Log';
 	$file  = __DIR__ . '/includes/pro/ai/class-question-log.php';
 
-	if ( ! class_exists( $class ) && file_exists( $file ) ) {
+	if ( ! file_exists( $file ) ) {
+		return;
+	}
+
+	if ( ! class_exists( $class ) ) {
 		require_once $file;
 	}
 
