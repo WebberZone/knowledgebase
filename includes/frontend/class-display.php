@@ -625,15 +625,6 @@ class Display {
 			return sprintf( __( '%s is not a valid section ID', 'knowledgebase' ), $term_id );
 		}
 
-		$output = self::open_section_wrapper( $level, $local_args );
-
-		if ( ! ( 0 === $level && isset( $local_args['skip_top_header'] ) && $local_args['skip_top_header'] ) ) {
-			$output .= self::get_article_header( $term, $level, $local_args );
-		}
-		$output .= self::get_posts_by_term( $term, $level, $local_args );
-
-		$output .= '<div class="wzkb-section-wrapper">';
-
 		// Get Knowledge Base Sections.
 		$sections = self::fetch_terms(
 			'wzkb_category',
@@ -642,6 +633,19 @@ class Display {
 				'hide_empty' => empty( $local_args['show_empty_sections'] ),
 			)
 		);
+
+		$output = self::open_section_wrapper( $level, $local_args );
+
+		if ( 1 !== count( $visited ) || empty( $local_args['skip_top_header'] ) ) {
+			$header_args = $local_args;
+			if ( ! $term->count && is_array( $sections ) && $sections ) {
+				$header_args['show_article_count'] = false;
+			}
+			$output .= self::get_article_header( $term, $level, $header_args );
+		}
+		$output .= self::get_posts_by_term( $term, $level, $local_args );
+
+		$output .= '<div class="wzkb-section-wrapper">';
 
 		if ( ! $nested ) {
 			$output .= self::close_section_inner();
@@ -808,12 +812,13 @@ class Display {
 	 */
 	public static function get_article_header( $term, int $level, array $args = array() ): string {
 		$heading_level = min( 2 + $level, 6 ); // Start at h3, max h6.
+		$label         = Article_Context::section_label( $term, (string) ( $args['section_product_name'] ?? '' ) );
 		$output        = '<h' . $heading_level . ' class="wzkb-section-name wzkb-section-name-level-' . $level . '">';
 
 		if ( ! empty( $args['clickable_section'] ) ) {
-			$output .= '<a href="' . esc_url( get_term_link( $term ) ) . '" title="' . esc_attr( $term->name ) . '">' . esc_html( $term->name ) . '</a>';
+			$output .= '<a href="' . esc_url( get_term_link( $term ) ) . '" title="' . esc_attr( $label ) . '">' . esc_html( $label ) . '</a>';
 		} else {
-			$output .= '<span class="wzkb-section-title-text">' . esc_html( $term->name ) . '</span>';
+			$output .= '<span class="wzkb-section-title-text">' . esc_html( $label ) . '</span>';
 		}
 
 		if ( ! empty( $args['show_article_count'] ) ) {

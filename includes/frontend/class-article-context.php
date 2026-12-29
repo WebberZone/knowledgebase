@@ -47,6 +47,19 @@ final class Article_Context {
 	}
 
 	/**
+	 * Distinguish a product and its same-named root section in navigation.
+	 *
+	 * @param \WP_Term $section      Section term.
+	 * @param string   $product_name Name of the surrounding product.
+	 * @return string Display label.
+	 */
+	public static function section_label( \WP_Term $section, string $product_name ): string {
+		return 'wzkb_category' === $section->taxonomy && ! $section->parent && $section->name === $product_name
+			? __( 'Sections', 'knowledgebase' )
+			: $section->name;
+	}
+
+	/**
 	 * Match an assigned section to a product.
 	 *
 	 * @param int $post_id    Article ID.

@@ -148,9 +148,11 @@ class Breadcrumbs {
 			}
 		}
 
+		$product_name = ! empty( $args['disambiguate_sections'] ) && $product ? $product->name : '';
+
 		if ( is_tax( 'wzkb_category' ) || is_tax( 'wzkb_tag' ) ) {
 			$tax   = get_queried_object();
-			$trail = self::get_hierarchical_term_trail_array( $tax, $args, $position );
+			$trail = self::get_hierarchical_term_trail_array( $tax, $args, $position, $product_name );
 			foreach ( $trail as $item ) {
 				$items[] = $item;
 				++$position;
@@ -172,7 +174,7 @@ class Breadcrumbs {
 			$post = get_queried_object();
 			$tax  = Article_Context::section( $post->ID, $product ? (int) $product->term_id : 0 );
 			if ( $tax ) {
-				$trail = self::get_hierarchical_term_trail_array( $tax, $args, $position );
+				$trail = self::get_hierarchical_term_trail_array( $tax, $args, $position, $product_name );
 				foreach ( $trail as $item ) {
 					$items[] = $item;
 					++$position;
@@ -224,12 +226,13 @@ class Breadcrumbs {
 	/**
 	 * Returns the hierarchical term trail as an array of breadcrumb items.
 	 *
-	 * @param \WP_Term $taxonomy Taxonomy object.
-	 * @param array    $args     Parameters array.
-	 * @param int      $position Current position in breadcrumb.
+	 * @param \WP_Term $taxonomy     Taxonomy object.
+	 * @param array    $args         Parameters array.
+	 * @param int      $position     Current position in breadcrumb.
+	 * @param string   $product_name Name of the surrounding product.
 	 * @return array Array of breadcrumb items.
 	 */
-	private static function get_hierarchical_term_trail_array( \WP_Term $taxonomy, $args = array(), $position = 2 ) {
+	private static function get_hierarchical_term_trail_array( \WP_Term $taxonomy, $args = array(), $position = 2, string $product_name = '' ) {
 		$defaults = array(
 			'separator' => '»',
 		);
@@ -242,14 +245,15 @@ class Breadcrumbs {
 				self::get_hierarchical_term_trail_array(
 					get_term( $taxonomy->parent, $taxonomy->taxonomy ),
 					$args,
-					$position
+					$position,
+					$product_name
 				),
 			);
 			$position += count( $trail );
 		}
 		$trail[] = array(
 			'url'      => get_term_link( $taxonomy ),
-			'label'    => esc_html( $taxonomy->name ),
+			'label'    => esc_html( Article_Context::section_label( $taxonomy, $product_name ) ),
 			'position' => $position,
 			'current'  => false,
 		);
