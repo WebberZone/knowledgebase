@@ -5,8 +5,7 @@
  * @package WebberZone\Knowledge_Base
  */
 
-// If uninstall not called from WordPress, then exit.
-if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) && ! ( defined( 'WP_FS__UNINSTALL_MODE' ) && WP_FS__UNINSTALL_MODE ) ) {
 	exit;
 }
 
@@ -58,12 +57,16 @@ function wzkb_delete_data() {
 
 		$wzkbs = get_posts(
 			array(
-				'post_type' => 'wz_knowledgebase',
+				'post_type'   => 'wz_knowledgebase',
+				// WordPress excludes statuses such as trash and auto-draft from 'any' unless listed explicitly.
+				'post_status' => array_merge( array( 'any' ), get_post_stati( array( 'exclude_from_search' => true ) ) ),
+				'numberposts' => -1,
+				'fields'      => 'ids',
 			)
 		);
 
-		foreach ( $wzkbs as $wzkb ) {
-			wp_delete_post( $wzkb->ID );
+		foreach ( $wzkbs as $post_id ) {
+			wp_delete_post( $post_id, true );
 		}
 
 		wzkb_delete_taxonomy( 'wzkb_category' );
@@ -87,18 +90,36 @@ function wzkb_delete_data() {
  * @param string $taxonomy Custom taxonomy.
  */
 function wzkb_delete_taxonomy( $taxonomy ) {
-	global $wpdb;
+	$temporary = ! taxonomy_exists( $taxonomy );
+	if ( $temporary ) {
+		register_taxonomy(
+			$taxonomy,
+			'wz_knowledgebase',
+			array(
+				'hierarchical' => 'wzkb_category' === $taxonomy,
+				'public'       => false,
+				'query_var'    => false,
+				'rewrite'      => false,
+			)
+		);
+	}
 
-	$query = 'SELECT t.name, t.term_id
-            FROM ' . $wpdb->terms . ' AS t
-            INNER JOIN ' . $wpdb->term_taxonomy . ' AS tt
-            ON t.term_id = tt.term_id
-            WHERE tt.taxonomy = "' . $taxonomy . '"';
+	$term_ids = get_terms(
+		array(
+			'taxonomy'   => $taxonomy,
+			'hide_empty' => false,
+			'fields'     => 'ids',
+		)
+	);
 
-	$terms = $wpdb->get_results( $query ); //phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter 
+	if ( ! is_wp_error( $term_ids ) ) {
+		foreach ( $term_ids as $term_id ) {
+			wp_delete_term( $term_id, $taxonomy );
+		}
+	}
 
-	foreach ( $terms as $term ) {
-		wp_delete_term( $term->term_id, $taxonomy );
+	if ( $temporary ) {
+		unregister_taxonomy( $taxonomy );
 	}
 }
 
@@ -165,7 +186,11 @@ function wzkb_delete_ai_data() {
 	$class = '\\WebberZone\\Knowledge_Base\\Pro\\AI\\Question_Log';
 	$file  = __DIR__ . '/includes/pro/ai/class-question-log.php';
 
-	if ( ! class_exists( $class ) && file_exists( $file ) ) {
+	if ( ! file_exists( $file ) ) {
+		return;
+	}
+
+	if ( ! class_exists( $class ) ) {
 		require_once $file;
 	}
 
