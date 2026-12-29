@@ -64,6 +64,7 @@ class Related {
 				array(
 					'post_type'      => 'wz_knowledgebase',
 					'posts_per_page' => 0,
+					'post__in'       => array( 0 ),
 					'no_found_rows'  => true,
 				)
 			);
@@ -75,8 +76,10 @@ class Related {
 		}
 		$exclude = array_unique( array_map( 'intval', $exclude ) );
 
-		$categories = get_the_terms( $post, 'wzkb_category' );
-		$tags       = get_the_terms( $post, 'wzkb_tag' );
+		$categories  = get_the_terms( $post, 'wzkb_category' );
+		$tags        = get_the_terms( $post, 'wzkb_tag' );
+		$products    = get_the_terms( $post, 'wzkb_product' );
+		$product_ids = is_array( $products ) ? wp_list_pluck( $products, 'term_id' ) : array();
 
 		if ( empty( $categories ) ) {
 			$categories = array();
@@ -113,6 +116,7 @@ class Related {
 			'no_found_rows'       => true,
 			'post_type'           => 'wz_knowledgebase',
 			'post_status'         => 'publish',
+			'has_password'        => false,
 			'posts_per_page'      => $args['numberposts'],
 			'post__not_in'        => $exclude,
 			'orderby'             => 'date',
@@ -146,33 +150,60 @@ class Related {
 		 * @param array $related_args WP_Query arguments.
 		 * @param array $args         Parameters passed to function and merged with defaults.
 		 */
-		$related_args = apply_filters( 'wzkb_related_articles_query_args', $related_args, $args );
+		$query_args     = apply_filters( 'wzkb_related_articles_query_args', $related_args, $args );
+		$prefer_product = $has_context && $product_ids && $related_args === $query_args
+			&& (int) $related_args['posts_per_page'] > 0 && wzkb_get_option( 'multi_product' );
+		$related_args   = $query_args;
 
-		$cache_group = 'wzkb_related_articles';
-		$cache_salt  = wp_json_encode( $related_args );
+		$cache_group   = 'wzkb_related_articles';
+		$cache_context = array( $related_args, $product_ids, $prefer_product );
+		$cache_salt    = wp_json_encode( $cache_context );
 		if ( false === $cache_salt ) {
-			$cache_salt = serialize( $related_args ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
+			$cache_salt = serialize( $cache_context ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
 		}
 		$last_changed = function_exists( 'wp_cache_get_last_changed' ) ? wp_cache_get_last_changed( 'posts' ) : microtime();
-		$cache_key    = 'wzkb_related_' . md5( $cache_salt ) . ':' . $last_changed;
+		$cache_key    = 'wzkb_related_' . md5( $cache_salt ) . ':' . $last_changed . ':' . ( function_exists( 'wp_cache_get_last_changed' ) ? wp_cache_get_last_changed( 'terms' ) : $last_changed );
 		$cached_query = wp_cache_get( $cache_key, $cache_group );
 
 		if ( false !== $cached_query ) {
 			return $cached_query;
 		}
 
-		$query = new \WP_Query( $related_args );
-
-		if ( $has_context ) {
+		if ( $prefer_product ) {
+			$product_args              = $related_args;
+			$product_args['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Restrict the bounded candidate query to the source products.
+				'relation' => 'AND',
+				$related_args['tax_query'],
+				array(
+					'taxonomy' => 'wzkb_product',
+					'field'    => 'term_id',
+					'terms'    => $product_ids,
+				),
+			);
+			$query                     = new \WP_Query( $product_args );
 			self::sort_query_by_relevance( $query, $category_ids, $tag_ids, $args );
+
+			$remaining = (int) $related_args['posts_per_page'] - $query->post_count;
+			if ( $remaining > 0 ) {
+				$fill_args                   = $related_args;
+				$fill_args['posts_per_page'] = $remaining;
+				$fill_args['post__not_in']   = array_merge( $exclude, wp_list_pluck( $query->posts, 'ID' ) );
+				$fill                        = new \WP_Query( $fill_args );
+				self::sort_query_by_relevance( $fill, $category_ids, $tag_ids, $args );
+				$query->posts      = array_merge( $query->posts, $fill->posts );
+				$query->post_count = count( $query->posts );
+				$query->post       = $query->posts[0] ?? null;
+			}
+		} else {
+			$query = new \WP_Query( $related_args );
+			if ( $has_context ) {
+				self::sort_query_by_relevance( $query, $category_ids, $tag_ids, $args );
+			}
 		}
 
 		// Fallback: if no results and the post has categories, widen the search to
 		// sibling sections — other sections belonging to the same product.
 		if ( 0 === $query->post_count && ! empty( $category_ids ) ) {
-			$products    = get_the_terms( $post, 'wzkb_product' );
-			$product_ids = ( $products && ! is_wp_error( $products ) ) ? wp_list_pluck( $products, 'term_id' ) : array();
-
 			$sibling_args = $related_args;
 
 			if ( ! empty( $product_ids ) ) {
