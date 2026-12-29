@@ -1149,7 +1149,7 @@ class Settings {
 	 */
 	public static function settings_github() {
 		$defaults        = self::get_defaults();
-		$product_options = wzkb_get_option( 'multi_product', false ) ? array() : array( '0' => __( 'Knowledge Base (no product)', 'knowledgebase' ) );
+		$product_options = array( '0' => __( 'Use products from frontmatter', 'knowledgebase' ) );
 		$products        = get_terms(
 			array(
 				'taxonomy'   => 'wzkb_product',
@@ -1235,7 +1235,7 @@ class Settings {
 				'fields'                    => array(
 					'product_id'         => array(
 						'name'     => esc_html__( 'Product', 'knowledgebase' ),
-						'desc'     => esc_html__( 'The Knowledge Base product to associate articles with.', 'knowledgebase' ),
+						'desc'     => esc_html__( 'Choose a fixed product to override the products in each Markdown file, or use products from frontmatter to let the files determine their products.', 'knowledgebase' ),
 						'id'       => 'product_id',
 						'type'     => 'select',
 						'required' => true,

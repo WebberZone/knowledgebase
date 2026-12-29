@@ -197,6 +197,12 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 3.4.1 =
+
+**Fixed**
+
+* [Pro] GitHub repository mappings now offer Use products from frontmatter with Multi-Product Mode enabled, so one repository can supply multiple products.
+
 = 3.4.0 =
 
 Release date: 28 December 2026

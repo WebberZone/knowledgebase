@@ -152,7 +152,7 @@ Each mapping configures one import/export source. Click **Add Repository** in th
 
 | Field | Description |
 | --- | --- |
-| **Product** | The Knowledge Base product (`wzkb_product` term) assigned to imported articles. A configured product overrides frontmatter products. When Multi-Product Mode is off, choose **Knowledge Base (no product)** to use the frontmatter. |
+| **Product** | Select a fixed Knowledge Base product to override frontmatter products, or choose **Use products from frontmatter** (from version 3.4.1) to let each Markdown file determine its products. In earlier versions, **Knowledge Base (no product)** is available when Multi-Product Mode is off. |
 | **Personal Access Token** | Per-mapping PAT. Overrides the global PAT for this repository: useful when repos belong to different owners. Leave blank to use the global token. |
 | **Repository** | Begin typing to search repositories accessible with the configured token, then select `owner/repo-name` from the dropdown. |
 | **Folder Path** | Subdirectory to restrict imports to, e.g. `docs/`. Leave blank to import the entire repo. The folder is scanned **recursively**, so all `.md` files in its subfolders are included too. |
@@ -165,6 +165,53 @@ Each mapping configures one import/export source. Click **Add Repository** in th
 | **Status** | Set to **Disabled** to pause a mapping entirely (no imports, no webhook processing, no push-back) without deleting it. |
 
 Save your settings when done.
+
+### Sync multiple products from one repository
+
+You do not need a separate repository or mapping for each product. Keep all your product documentation in one repository and assign the product and section in each Markdown file's frontmatter. For example:
+
+```text
+docs/
+  acme-desk/
+    getting-started.md
+    advanced-configuration.md
+  acme-forms/
+    getting-started.md
+    notification-settings.md
+```
+
+1. Turn on **Enable Multi-Product Mode** under **Knowledge Base → Settings → General**.
+2. Under **Knowledge Base → Settings → GitHub**, add a single repository mapping and select **Use products from frontmatter** in the **Product** dropdown (available from version 3.4.1).
+3. Select your repository and set **Folder Path** to `docs/`. The importer scans the subfolders recursively.
+4. Give each article its own unique `slug`, specify its `products` list, and use a distinct section path for each product. For example, `docs/acme-desk/getting-started.md`:
+
+```yaml
+---
+title: "Getting started with Acme Desk"
+slug: acme-desk-getting-started
+products: [Acme Desk]
+sections: [Acme Desk/Getting Started]
+status: publish
+---
+```
+
+For `docs/acme-forms/getting-started.md`:
+
+```yaml
+---
+title: "Getting started with Acme Forms"
+slug: acme-forms-getting-started
+products: [Acme Forms]
+sections: [Acme Forms/Getting Started]
+status: publish
+---
+```
+
+5. Save the mapping and run your first import. The importer creates the missing products and sections from the frontmatter. Folder names organize your repository, but they do not assign products or sections by themselves.
+
+A fixed **Product** on a mapping always takes precedence over the `products` list in individual files. When **Use products from frontmatter** is selected, a file can list more than one product, and a newly imported article without a `products` field has no assigned product. Keep section paths distinct across products when the sections have the same name.
+
+If switching an existing fixed-product mapping to **Use products from frontmatter**, add the intended product to each file and use the import wizard's **Force Re-import** option to reprocess unchanged files. Review the mapping and section paths before applying changes to a populated knowledge base.
 
 ## Step 4: Run your first import
 
