@@ -1203,6 +1203,11 @@ class Settings_Wizard extends Settings_Wizard_API {
 	 * @since 3.0.0
 	 */
 	protected function render_completion_page() {
+		if ( ! apply_filters( 'wzkb_wizard_show_default_completion', true ) ) {
+			do_action( 'wzkb_wizard_completion_after' );
+			return;
+		}
+
 		$multi_product = \wzkb_get_option( 'multi_product' );
 		$pro_active    = ! empty( wzkb()->pro );
 		?>
