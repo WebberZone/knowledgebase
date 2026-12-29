@@ -66,6 +66,15 @@ class Settings_Wizard extends Settings_Wizard_API {
 	}
 
 	/**
+	 * Get the capability required to open and submit the wizard.
+	 *
+	 * @return string
+	 */
+	protected function get_capability() {
+		return (string) apply_filters( 'wzkb_wizard_capability', parent::get_capability() );
+	}
+
+	/**
 	 * Additional hooks specific to Knowledge Base.
 	 *
 	 * @since 3.0.0
@@ -259,7 +268,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 	 * @return string Redirect URL.
 	 */
 	protected function get_completion_redirect_url() {
-		return $this->settings_page_url;
+		return (string) apply_filters( 'wzkb_wizard_completion_url', $this->settings_page_url, $this->prefix );
 	}
 
 	/**
@@ -1194,6 +1203,11 @@ class Settings_Wizard extends Settings_Wizard_API {
 	 * @since 3.0.0
 	 */
 	protected function render_completion_page() {
+		if ( ! apply_filters( 'wzkb_wizard_show_default_completion', true ) ) {
+			do_action( 'wzkb_wizard_completion_after' );
+			return;
+		}
+
 		$multi_product = \wzkb_get_option( 'multi_product' );
 		$pro_active    = ! empty( wzkb()->pro );
 		?>
@@ -1318,6 +1332,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 			</div>
 		</div>
 		<?php
+		do_action( 'wzkb_wizard_completion_after' );
 	}
 
 	/**

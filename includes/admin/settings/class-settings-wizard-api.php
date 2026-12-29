@@ -222,10 +222,19 @@ class Settings_Wizard_API {
 	}
 
 	/**
+	 * Get the capability required to open and submit the wizard.
+	 *
+	 * @return string
+	 */
+	protected function get_capability() {
+		return ! empty( $this->menu_args['capability'] ) ? $this->menu_args['capability'] : 'manage_options';
+	}
+
+	/**
 	 * Add admin menu for the wizard.
 	 */
 	public function admin_menu() {
-		$capability = ! empty( $this->menu_args['capability'] ) ? $this->menu_args['capability'] : 'manage_options';
+		$capability = $this->get_capability();
 		$parent     = ! empty( $this->menu_args['parent'] ) ? $this->menu_args['parent'] : 'index.php';
 
 		$this->page_id = add_submenu_page(
@@ -336,7 +345,7 @@ class Settings_Wizard_API {
 			return;
 		}
 
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( $this->get_capability() ) ) {
 			return;
 		}
 
