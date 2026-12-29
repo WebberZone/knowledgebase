@@ -7,6 +7,7 @@
 
 namespace WebberZone\Knowledge_Base\Admin;
 
+use WebberZone\Knowledge_Base\Frontend\Article_Context;
 use WebberZone\Knowledge_Base\Util\Hook_Registry;
 
 // If this file is called directly, abort.
@@ -44,7 +45,7 @@ class Admin_Columns {
 
 		// Register Product filter for Sections taxonomy screen.
 		Hook_Registry::add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_sections_filter_script' ) );
-		Hook_Registry::add_filter( 'terms_clauses', array( $this, 'filter_sections_by_product' ), 10, 2 );
+		Hook_Registry::add_filter( 'get_terms_args', array( $this, 'filter_sections_by_product' ), 10, 2 );
 
 		// Add sorting.
 		Hook_Registry::add_action( 'pre_get_terms', array( $this, 'set_default_sections_order' ) );
@@ -326,48 +327,15 @@ class Admin_Columns {
 			);
 		}
 
-		// Get current query parameters to preserve them.
 		$query_params = array();
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended
-		if ( ! empty( $_GET ) ) {
-			foreach ( $_GET as $key => $value ) {
-				if ( 'wzkb_product' !== $key ) {
-					// Properly sanitize GET parameters based on expected types.
-					$sanitized_key = sanitize_key( $key );
-
-					// Handle common WordPress admin parameters appropriately.
-					switch ( $sanitized_key ) {
-						case 'taxonomy':
-						case 'post_type':
-						case 'orderby':
-						case 'order':
-							$query_params[ $sanitized_key ] = sanitize_text_field( $value );
-							break;
-
-						case 'page':
-						case 'paged':
-							$query_params[ $sanitized_key ] = absint( $value );
-							break;
-
-						case 's': // Search term.
-							$query_params[ $sanitized_key ] = sanitize_text_field( $value );
-							break;
-
-						default:
-							// For any other parameters, apply general sanitization.
-							if ( is_array( $value ) ) {
-								$query_params[ $sanitized_key ] = array_map( 'sanitize_text_field', $value );
-							} else {
-								$query_params[ $sanitized_key ] = sanitize_text_field( $value );
-							}
-							break;
-					}
-				}
+		foreach ( array( 'taxonomy', 'post_type', 'orderby', 'order', 's' ) as $key ) {
+			if ( isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ) {
+				$query_params[ $key ] = sanitize_text_field( wp_unslash( $_GET[ $key ] ) );
 			}
 		}
+		$selected = isset( $_GET['wzkb_product'] ) && is_scalar( $_GET['wzkb_product'] ) ? absint( $_GET['wzkb_product'] ) : 0;
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
-
-		$selected = isset( $_GET['wzkb_product'] ) ? absint( $_GET['wzkb_product'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		// Register and enqueue script.
 		$minimize = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
@@ -375,7 +343,7 @@ class Admin_Columns {
 			'wzkb-sections-product-filter',
 			plugins_url( 'js/sections-product-filter' . $minimize . '.js', __FILE__ ),
 			array( 'jquery' ),
-			WZKB_VERSION,
+			WZKB_VERSION . '.2',
 			true
 		);
 
@@ -402,41 +370,52 @@ class Admin_Columns {
 	}
 
 	/**
-	 * Filter Sections by selected Product.
+	 * Scope the native Sections list and its pagination count to the selected product.
 	 *
-	 * @since 3.0.0
-	 *
-	 * @param array $pieces     Array of query SQL clauses.
-	 * @param array $taxonomies Array of taxonomy names.
-	 * @return array Modified query SQL clauses.
+	 * @param array $args       Term query arguments.
+	 * @param array $taxonomies Taxonomy names.
+	 * @return array Term query arguments.
 	 */
-	public function filter_sections_by_product( $pieces, $taxonomies ) {
-		global $wpdb;
-
-		// Only run for wzkb_category taxonomy queries.
-		if ( ! in_array( 'wzkb_category', $taxonomies, true ) ) {
-			return $pieces;
+	public function filter_sections_by_product( $args, $taxonomies ) {
+		if ( ! is_admin() || array( 'wzkb_category' ) !== $taxonomies || ( ! isset( $args['page'] ) && 'count' !== $args['fields'] ) ) {
+			return $args;
 		}
 
 		$screen = get_current_screen();
 		if ( ! $screen || 'edit-tags' !== $screen->base || 'wzkb_category' !== $screen->taxonomy ) {
-			return $pieces;
+			return $args;
 		}
 
 		if ( ! current_user_can( get_taxonomy( 'wzkb_category' )->cap->manage_terms ?? 'do_not_allow' ) ) {
-			return $pieces;
+			return $args;
 		}
 
-		if ( empty( $_GET['wzkb_product'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			return $pieces;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$product_id = isset( $_GET['wzkb_product'] ) && is_scalar( $_GET['wzkb_product'] ) ? absint( $_GET['wzkb_product'] ) : 0;
+		if ( ! $product_id ) {
+			return $args;
 		}
 
-		$product_id = absint( $_GET['wzkb_product'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( $product_id ) {
-			$pieces['join']  .= " INNER JOIN {$wpdb->termmeta} AS tm ON t.term_id = tm.term_id ";
-			$pieces['where'] .= $wpdb->prepare( " AND tm.meta_key = 'product_id' AND tm.meta_value = %d ", $product_id );
+		static $matches = array();
+		$key            = get_current_blog_id() . ':' . $product_id;
+		if ( ! isset( $matches[ $key ] ) ) {
+			$matches[ $key ] = array();
+			$sections        = get_terms(
+				array(
+					'taxonomy'   => 'wzkb_category',
+					'hide_empty' => false,
+				)
+			);
+			foreach ( is_array( $sections ) ? $sections : array() as $section ) {
+				$product = Article_Context::section_product( $section );
+				if ( $product && $product_id === (int) $product->term_id ) {
+					$matches[ $key ][] = (int) $section->term_id;
+				}
+			}
 		}
 
-		return $pieces;
+		$included        = $args['include'] ? array_intersect( wp_parse_id_list( $args['include'] ), $matches[ $key ] ) : $matches[ $key ];
+		$args['include'] = $included ? $included : array( 0 );
+		return $args;
 	}
 }

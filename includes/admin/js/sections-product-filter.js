@@ -126,7 +126,15 @@
 	function enhanceSearch() {
 		var strings = DATA.strings || {};
 		var placeholder = strings.searchPlaceholder;
-		var $searchInput = $('.search-form').find('#tag-search-input');
+		var $searchInput = $('#tag-search-input');
+
+		if ($searchInput.length && DATA.currentProduct) {
+			$searchInput.closest('form').append($('<input>', {
+				type: 'hidden',
+				name: 'wzkb_product',
+				value: DATA.currentProduct
+			}));
+		}
 
 		if ($searchInput.length && placeholder) {
 			$searchInput.attr('placeholder', placeholder);
