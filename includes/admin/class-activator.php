@@ -99,6 +99,7 @@ class Activator {
 	private static function schedule_site_activation() {
 		delete_option( 'rewrite_rules' );
 		set_transient( 'wzkb_activation_redirect', true, 30 );
+		self::maybe_offer_setup();
 	}
 
 	/**
@@ -117,6 +118,16 @@ class Activator {
 
 		// Set a transient to trigger wizard redirect (30-second expiry).
 		set_transient( 'wzkb_activation_redirect', true, 30 );
+		self::maybe_offer_setup();
+	}
+
+	/**
+	 * Offer setup on fresh sites, including sites added to a network.
+	 */
+	private static function maybe_offer_setup(): void {
+		if ( false === get_option( 'wzkb_settings' ) && ! get_option( 'wzkb_wizard_completed' ) && ! get_option( 'wzkb_wizard_notice_dismissed' ) ) {
+			update_option( 'wzkb_show_wizard', true );
+		}
 	}
 
 	/**

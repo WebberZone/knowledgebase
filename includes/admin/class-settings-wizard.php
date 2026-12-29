@@ -71,7 +71,6 @@ class Settings_Wizard extends Settings_Wizard_API {
 	 * @since 3.0.0
 	 */
 	protected function additional_hooks() {
-		Hook_Registry::add_action( 'wzkb_activate', array( $this, 'trigger_wizard_on_activation' ) );
 		Hook_Registry::add_action( 'admin_init', array( $this, 'register_wizard_notice' ) );
 		Hook_Registry::add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_custom_scripts' ) );
 		Hook_Registry::add_action( 'wp_ajax_wzkb_flush_permalinks', array( $this, 'flush_permalinks' ) );
@@ -97,44 +96,26 @@ class Settings_Wizard extends Settings_Wizard_API {
 			$all_settings = array_merge( $all_settings, $section_settings );
 		}
 
-		$mode_keys             = array(
-			'multi_product',
-			'category_level',
-		);
-		$permalink_keys        = array(
-			'kb_slug',
-			'product_slug',
-			'category_slug',
-			'tag_slug',
-		);
-		$display_settings_keys = array(
-			'kb_title',
-			'show_article_count',
-			'show_excerpt',
-			'clickable_section',
-			'limit',
-			'enable_live_search',
-			'show_toc',
-		);
-		$style_settings_keys   = array(
-			'include_styles',
-			'product_archive_layout',
-			'kb_style',
-			'columns',
-		);
-		$pro_features_keys     = array(
-			'docs_mode',
-			'show_floating_toc',
-			'rating_system',
-			'rating_tracking_method',
-			'show_rating_stats',
-			'help_widget_enabled',
-			'help_widget_display_location',
-			'help_widget_position',
-			'help_widget_color',
-			'help_widget_greeting',
-			'help_widget_contact_enabled',
-		);
+		$multi_product  = (bool) \wzkb_get_option( 'multi_product' );
+		$mode_keys      = array( 'multi_product', 'category_level', 'kb_homepage_mode' );
+		$permalink_keys = array( 'kb_slug', 'category_slug', 'tag_slug', 'article_permalink' );
+		$display_keys   = array( 'kb_title', 'kb_style', 'columns', 'show_article_count', 'show_excerpt', 'docs_mode' );
+		$article_keys   = array( 'enable_live_search', 'show_toc', 'rating_system', 'help_widget_enabled' );
+
+		if ( $multi_product ) {
+			$permalink_keys[] = 'product_slug';
+			$display_keys[]   = 'product_archive_layout';
+		}
+
+		$base      = \WebberZone\Knowledge_Base\CPT::sanitize_slug( (string) \wzkb_get_option( 'kb_slug', 'knowledgebase' ) );
+		$structure = trim( (string) \wzkb_get_option( 'article_permalink', '' ), ' /' );
+		$example   = '%postname%' === $structure ? 'example-article' : ltrim( $base . '/example-article', '/' );
+		$pro       = wzkb()->pro ?? null;
+		$router    = $pro->custom_permalinks ?? null;
+		$pattern   = $router ? $router->get_article_permalink_pattern() : '';
+		if ( '' !== $pattern ) {
+			$example = $pattern;
+		}
 
 		$steps = array(
 			'mode_settings'     => array(
@@ -144,18 +125,22 @@ class Settings_Wizard extends Settings_Wizard_API {
 			),
 			'permalinks'        => array(
 				'title'       => __( 'Permalinks', 'knowledgebase' ),
-				'description' => __( 'Set the URL slugs for your knowledge base. Flush permalinks after saving if you see 404 errors.', 'knowledgebase' ),
+				'description' => sprintf(
+					/* translators: %s: example article URL or permalink pattern. */
+					__( 'Current article URL pattern: %s. The Knowledge Base slug is the shared URL base. Leaving it blank removes the dedicated archive. URL changes apply after saving.', 'knowledgebase' ),
+					'<code>' . esc_html( home_url( user_trailingslashit( $example ) ) ) . '</code>'
+				),
 				'settings'    => $this->build_step_settings( $permalink_keys, $all_settings ),
 			),
 			'display_options'   => array(
 				'title'       => __( 'Display Options', 'knowledgebase' ),
 				'description' => __( 'Customize how the knowledge base looks and which metadata is visible.', 'knowledgebase' ),
-				'settings'    => $this->build_step_settings( array_merge( $display_settings_keys, $style_settings_keys ), $all_settings ),
+				'settings'    => $this->build_step_settings( $display_keys, $all_settings ),
 			),
 			'pro_features'      => array(
-				'title'       => __( 'Pro Features', 'knowledgebase' ),
-				'description' => __( 'Unlock premium features like ratings and the help widget. Configure the essentials here before diving deeper.', 'knowledgebase' ),
-				'settings'    => $this->build_step_settings( $pro_features_keys, $all_settings ),
+				'title'       => __( 'Search and Article Features', 'knowledgebase' ),
+				'description' => __( 'Choose how readers find and use your documentation.', 'knowledgebase' ),
+				'settings'    => $this->build_step_settings( $article_keys, $all_settings ),
 			),
 			'content_structure' => array(
 				'title'       => __( 'Content Structure', 'knowledgebase' ),
@@ -192,7 +177,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 		$step_settings = array();
 
 		foreach ( $keys as $key ) {
-			if ( isset( $all_settings[ $key ] ) ) {
+			if ( isset( $all_settings[ $key ] ) && empty( $all_settings[ $key ]['pro'] ) && empty( $all_settings[ $key ]['disabled'] ) ) {
 				$step_settings[ $key ] = $all_settings[ $key ];
 			}
 		}
@@ -224,21 +209,6 @@ class Settings_Wizard extends Settings_Wizard_API {
 			'setup_complete'        => __( 'Your Knowledge Base has been configured successfully. You can now start organizing your documentation.', 'knowledgebase' ),
 			'go_to_settings'        => __( 'Go to Settings', 'knowledgebase' ),
 		);
-	}
-
-	/**
-	 * Trigger wizard on plugin activation.
-	 *
-	 * @since 3.0.0
-	 */
-	public function trigger_wizard_on_activation() {
-		// Set a transient that will trigger the wizard on first admin page visit.
-		// This works better than an option because it's temporary and won't persist
-		// if the wizard is never accessed.
-		set_transient( 'wzkb_show_wizard_activation_redirect', true, HOUR_IN_SECONDS );
-
-		// Also set an option for more persistent storage in multisite environments.
-		update_option( 'wzkb_show_wizard', true );
 	}
 
 	/**
@@ -384,7 +354,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 			return;
 		}
 
-		parent::process_current_step();
+		return parent::process_current_step();
 	}
 
 	/**
@@ -697,8 +667,8 @@ class Settings_Wizard extends Settings_Wizard_API {
 						<?php esc_html_e( 'Delete Sample Content', 'knowledgebase' ); ?>
 					</button>
 				<?php endif; ?>
-				<span id="wzkb-import-sample-status" style="margin-left: 0.75em;"></span>
-				<span id="wzkb-delete-sample-status" style="margin-left: 0.75em;"></span>
+				<span id="wzkb-import-sample-status" role="status" style="margin-left: 0.75em;"></span>
+				<span id="wzkb-delete-sample-status" role="status" style="margin-left: 0.75em;"></span>
 			</p>
 		</div>
 		<?php
@@ -1202,7 +1172,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 					<button type="button" id="wzkb-delete-sample-btn" class="button button-secondary"<?php echo $has_content ? '' : ' disabled'; ?>>
 						<?php esc_html_e( 'Delete Sample Content', 'knowledgebase' ); ?>
 					</button>
-					<span id="wzkb-delete-sample-status" style="margin-left: 0.75em;"></span>
+					<span id="wzkb-delete-sample-status" role="status" style="margin-left: 0.75em;"></span>
 				</p>
 			</div><!-- /.inside -->
 		</div><!-- /.postbox -->
