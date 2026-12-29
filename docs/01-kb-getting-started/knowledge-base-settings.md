@@ -166,7 +166,7 @@ Sort articles by menu order, and sections and products by their saved positions,
 
 ### Show article count
 
-If selected, the number of articles will be displayed in an orange circle next to the header. You can override the color by styling `wzkb_section_count`.
+If selected, the number of articles is displayed in a badge next to the header. The badge color depends on the Knowledge Base style. You can override it by styling `.wzkb-section-count`.
 
 **Default:** Enabled
 
@@ -258,7 +258,9 @@ Side of the viewport where the floating TOC panel is anchored.
 
 ### Product archive layout
 
-Choose how products are displayed on the main Knowledge Base archive when Multi-Product Mode is enabled. “Sections list” shows each product with its sections listed below. The “Product cards grid” displays products as a grid of cards, allowing visitors to click through to a product page.
+Choose how products are displayed on the main Knowledge Base archive when Multi-Product Mode is enabled. “Sections list” shows each product with its sections listed below. The “Product cards grid” displays products as a grid of cards, allowing visitors to click through to a product page. “Product grid with articles” displays the sections and articles inside each product card.
+
+**Default:** Sections list
 
 ### Show featured image on archive pages *(Pro only)*
 
@@ -302,7 +304,7 @@ Set the number of columns to display the knowledge base archives. *This will be 
 
 **Default:** `2`
 
-**Range:** 1-5
+**Range:** 1 to 5
 
 ### Custom CSS
 
@@ -394,7 +396,7 @@ Primary color for the help widget button and interface elements.
 
 **Default:** `#617DEC`
 
-### Beacon Hover Color
+### Help Widget Hover Color
 
 Hover color for buttons and interactive elements.
 
@@ -466,6 +468,20 @@ Enable a subtle pulsing animation on the help widget button to draw attention. D
 
 **Default:** Enabled
 
+## GitHub *(Pro only)*
+
+Settings for [GitHub sync](https://webberzone.com/support/knowledgebase/syncing-docs-with-github/). This tab is hidden when the **GitHub Integration** switch on the Features tab is off.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **Webhook Secret** | Empty | Validates incoming push webhooks from GitHub. |
+| **GitHub Personal Access Token** | Empty | Used by any repository mapping that does not set its own token. |
+| **Import external media** | On | Copies images in imported Markdown into the Media Library. |
+| **Auto-push on save** | Off | Pushes a linked article to GitHub each time it is saved. |
+| **Repository Mappings** | None | Maps GitHub repository folders to Knowledge Base products. |
+
+See [Syncing Docs with GitHub](https://webberzone.com/support/knowledgebase/syncing-docs-with-github/) for the full setup.
+
 ## AI (Beta) *(Pro only)*
 
 Settings for [Ask the Docs](https://webberzone.com/support/knowledgebase/ask-the-docs/), which answers visitors' questions from your knowledge base using the AI provider connected under **Settings → Connectors**. This tab appears on WordPress 7.0 or later.
@@ -474,6 +490,9 @@ Settings for [Ask the Docs](https://webberzone.com/support/knowledgebase/ask-the
 | --- | --- | --- |
 | **Enable Ask the Docs** | Off | Turns the feature on. |
 | **AI provider** | Automatic | Which connected provider answers questions. |
+| **Model** | Provider default | The model used with the chosen provider. Shown when a provider is chosen. |
+| **Fallback provider** | No fallback | Used when the AI provider fails. Shown when two or more providers are connected. |
+| **Fallback model** | Provider default | The model used with the fallback provider. Shown when a fallback provider is chosen. |
 | **Articles sent as context** | 4 | Matching articles sent with each question (1 to 8). |
 | **Maximum characters per article** | 3,000 | Each article is trimmed to this length before it is sent (500 to 10,000). |
 | **Answer length** | Short | Short (two or three sentences) or Medium (one or two paragraphs). |
