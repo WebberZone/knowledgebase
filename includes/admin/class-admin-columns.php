@@ -180,7 +180,7 @@ class Admin_Columns {
 			return;
 		}
 
-		if ( ! current_user_can( 'manage_categories' ) ) {
+		if ( ! current_user_can( get_taxonomy( 'wzkb_category' )->cap->manage_terms ?? 'do_not_allow' ) ) {
 			return;
 		}
 
@@ -300,7 +300,7 @@ class Admin_Columns {
 			return;
 		}
 
-		if ( ! current_user_can( 'manage_categories' ) ) {
+		if ( ! current_user_can( get_taxonomy( 'wzkb_category' )->cap->manage_terms ?? 'do_not_allow' ) ) {
 			return;
 		}
 
@@ -423,7 +423,7 @@ class Admin_Columns {
 			return $pieces;
 		}
 
-		if ( ! current_user_can( 'manage_categories' ) ) {
+		if ( ! current_user_can( get_taxonomy( 'wzkb_category' )->cap->manage_terms ?? 'do_not_allow' ) ) {
 			return $pieces;
 		}
 
