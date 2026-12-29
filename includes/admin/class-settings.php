@@ -903,7 +903,7 @@ class Settings {
 			'category_level'        => array(
 				'id'      => 'category_level',
 				'name'    => esc_html__( 'First section level', 'knowledgebase' ),
-				'desc'    => esc_html__( 'Knowledge Base supports an unlimited hierarchy of sections. Set to 1 if using multi-product mode (with sections as the first level for each product). Set to 2 for traditional mode (top-level sections as product categories). This determines which section level is displayed in the grid layout. The default is 2, which was the behavior before version 3.0.', 'knowledgebase' ),
+				'desc'    => esc_html__( 'Choose which section level appears in the grid. Use 1 when the top-level sections belong to each product, or 2 when the top-level sections are product categories. Switching Multi-Product Mode keeps this value. Review it if you change how your sections are organized.', 'knowledgebase' ),
 				'type'    => 'number',
 				'default' => $defaults['category_level'],
 				'size'    => 'small',
@@ -1071,7 +1071,7 @@ class Settings {
 				'desc'    => esc_html__( 'Choose how products are displayed on the main Knowledge Base archive when Multi-Product Mode is enabled. “Sections list” shows each product with its sections listed below. “Product cards grid” links to product pages, and “Product grid with articles” displays articles and sections inside each product card.', 'knowledgebase' ),
 				'type'    => 'select',
 				'options' => array(
-					'sections'      => esc_html__( 'Sections list (current behavior)', 'knowledgebase' ),
+					'sections'      => esc_html__( 'Sections list', 'knowledgebase' ),
 					'grid'          => esc_html__( 'Product cards grid', 'knowledgebase' ),
 					'grid_articles' => esc_html__( 'Product grid with articles', 'knowledgebase' ),
 				),
