@@ -180,7 +180,7 @@ class Settings_Wizard_API {
 	 */
 	public function hooks() {
 		add_action( 'admin_menu', array( $this, 'admin_menu' ), $this->args['admin_menu_position'] );
-		add_action( 'admin_init', array( $this, 'process_step' ) );
+		add_action( 'admin_init', array( $this, 'process_step' ), 20 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 	}
 
@@ -347,7 +347,9 @@ class Settings_Wizard_API {
 
 		switch ( $action ) {
 			case 'next_step':
-				$this->process_current_step();
+				if ( false === $this->process_current_step() ) {
+					$this->redirect_to_step( $this->current_step );
+				}
 				$this->next_step();
 				$this->redirect_to_step( $this->current_step );
 				break;
@@ -358,7 +360,9 @@ class Settings_Wizard_API {
 				break;
 
 			case 'finish_setup':
-				$this->process_current_step();
+				if ( false === $this->process_current_step() ) {
+					$this->redirect_to_step( $this->current_step );
+				}
 				$this->mark_wizard_completed();
 				$this->redirect_to_step( $this->total_steps + 1 );
 				break;
@@ -382,22 +386,31 @@ class Settings_Wizard_API {
 			return;
 		}
 
-		$settings = array();
+		$settings   = array();
+		$registered = $this->get_settings_api();
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing
 		if ( isset( $_POST[ $this->settings_key ] ) && is_array( $_POST[ $this->settings_key ] ) ) {
 			foreach ( $current_step_config['settings'] as $setting_id => $setting_config ) {
 				// phpcs:ignore WordPress.Security.NonceVerification.Missing
-				if ( isset( $_POST[ $this->settings_key ][ $setting_id ] ) ) {
+				if ( isset( $_POST[ $this->settings_key ][ $setting_id ] ) && empty( $setting_config['disabled'] ) && empty( $setting_config['pro'] ) && empty( $setting_config['readonly'] ) ) {
 					// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.NonceVerification.Missing
-					$value                   = $this->sanitize_setting_value( wp_unslash( $_POST[ $this->settings_key ][ $setting_id ] ), $setting_config );
-					$settings[ $setting_id ] = $value;
+					$value                   = wp_unslash( $_POST[ $this->settings_key ][ $setting_id ] );
+					$settings[ $setting_id ] = $registered ? $value : $this->sanitize_setting_value( $value, $setting_config );
 				}
 			}
 		}
 
-		// Save settings for this step.
-		$this->save_step_settings( $settings );
+		if ( $settings ) {
+			$this->save_step_settings( $settings );
+			$settings = array_intersect_key( (array) get_option( $this->settings_key ), $settings );
+		}
+
+		$errors = get_settings_errors( $this->prefix . '-notices' );
+		if ( in_array( 'error', array_column( $errors, 'type' ), true ) ) {
+			set_transient( $this->prefix . '_wizard_errors_' . get_current_user_id(), $errors, MINUTE_IN_SECONDS );
+			return false;
+		}
 
 		/**
 		 * Action fired after processing a wizard step.
@@ -441,9 +454,27 @@ class Settings_Wizard_API {
 	 * @param array $settings Settings to save.
 	 */
 	protected function save_step_settings( $settings ) {
+		$settings_api = $this->get_settings_api();
+		if ( $settings_api ) {
+			$settings_api->save_partial_settings( $settings );
+			return;
+		}
+
 		$existing_settings = get_option( $this->settings_key, array() );
 		$updated_settings  = array_merge( $existing_settings, $settings );
 		update_option( $this->settings_key, $updated_settings );
+	}
+
+	/**
+	 * Return the Settings API registered for this option, if available.
+	 *
+	 * @return Settings_API|null
+	 */
+	private function get_settings_api() {
+		$callback = get_registered_settings()[ $this->settings_key ]['sanitize_callback'] ?? null;
+		$instance = is_array( $callback ) ? $callback[0] : null;
+
+		return $instance instanceof Settings_API ? $instance : null;
 	}
 
 	/**
@@ -593,9 +624,21 @@ class Settings_Wizard_API {
 			return;
 		}
 
+		$error_key = $this->prefix . '_wizard_errors_' . get_current_user_id();
+		$errors    = get_transient( $error_key );
+		if ( $errors ) {
+			delete_transient( $error_key );
+			foreach ( $errors as $error ) {
+				add_settings_error( $error['setting'], $error['code'], $error['message'], $error['type'] );
+			}
+		}
+
 		?>
 		<div class="wrap wizard-wrap">
 			<h1><?php echo esc_html( $this->translation_strings['wizard_title'] ); ?></h1>
+			<?php if ( $errors ) : ?>
+				<?php settings_errors( $this->prefix . '-notices' ); ?>
+			<?php endif; ?>
 
 			<?php $this->render_wizard_steps_navigation(); ?>
 
@@ -713,7 +756,7 @@ class Settings_Wizard_API {
 		?>
 		<div class="wizard-button-group">
 			<?php if ( $this->current_step > 1 ) : ?>
-				<button type="submit" name="wizard_action" value="previous_step" class="button button-secondary">
+				<button type="submit" name="wizard_action" value="previous_step" formnovalidate class="button button-secondary">
 					<?php echo esc_html( $this->translation_strings['previous_step'] ); ?>
 				</button>
 			<?php endif; ?>
@@ -728,7 +771,7 @@ class Settings_Wizard_API {
 				</button>
 			<?php endif; ?>
 
-			<button type="submit" name="wizard_action" value="skip_wizard" class="button wizard-button-skip">
+			<button type="submit" name="wizard_action" value="skip_wizard" formnovalidate class="button wizard-button-skip">
 				<?php echo esc_html( $this->translation_strings['skip_wizard'] ); ?>
 			</button>
 		</div>

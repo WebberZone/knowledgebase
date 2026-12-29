@@ -172,6 +172,16 @@ class CPT {
 	}
 
 	/**
+	 * Check whether a structure identifies an individual article.
+	 *
+	 * @param string $structure Article permalink structure.
+	 * @return bool
+	 */
+	public static function has_article_permalink_identifier( string $structure ): bool {
+		return false !== strpos( $structure, '%postname%' ) || false !== strpos( $structure, '%post_id%' );
+	}
+
+	/**
 	 * Get a taxonomy's rewrite slug, falling back to the setting's default when it is blank.
 	 *
 	 * Without the fallback WordPress would use the taxonomy name (e.g. /wzkb_product/).

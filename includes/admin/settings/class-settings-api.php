@@ -889,10 +889,11 @@ class Settings_API {
 	/**
 	 * Sanitize the form data being submitted.
 	 *
-	 * @param  mixed $input Unsanitized input. An array for form submissions, but REST and WP-CLI may pass anything.
+	 * @param  mixed $input   Unsanitized input.
+	 * @param  bool  $partial Whether omitted settings should be preserved.
 	 * @return array Sanitized array
 	 */
-	public function settings_sanitize( $input ) {
+	public function settings_sanitize( $input, bool $partial = false ) {
 		// Set when a classic form is submitted; used only to pick the active tab below.
 		$referrer = array();
 
@@ -903,7 +904,7 @@ class Settings_API {
 		// Check if we need to set to defaults.
 		$reset = isset( $_POST['settings_reset'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 
-		if ( $reset ) {
+		if ( $reset && ! $partial ) {
 			$this->settings_reset();
 			$settings = get_option( $this->settings_key );
 
@@ -931,7 +932,11 @@ class Settings_API {
 		 *
 		 * @param  array $input Input unclean array
 		 */
-		$input = apply_filters( $this->prefix . '_settings_' . $tab . '_sanitize', $input ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
+		if ( $partial ) {
+			$input = array_diff_key( array_intersect_key( $input, $settings_types ), $locked );
+		} else {
+			$input = apply_filters( $this->prefix . '_settings_' . $tab . '_sanitize', $input ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
+		}
 
 		// Start from what is stored. Submitted values are merged back in below, once sanitized.
 		$output = $settings;
@@ -961,7 +966,7 @@ class Settings_API {
 			}
 
 			// Delete any key that is not present when we submit the input array.
-			if ( ! isset( $input[ $key ] ) ) {
+			if ( ! $partial && ! isset( $input[ $key ] ) ) {
 				// Disabled fields are never submitted, so a missing key must not delete them.
 				if ( ! isset( $locked[ $key ] ) ) {
 					unset( $output[ $key ] );
@@ -981,7 +986,9 @@ class Settings_API {
 			$output[ sanitize_text_field( (string) $key ) ] = $settings_sanitize->sanitize_missing( wp_slash( $value ) );
 		}
 
-		add_settings_error( $this->prefix . '-notices', '', $this->translation_strings['success_message'], 'updated' );
+		if ( ! $partial ) {
+			add_settings_error( $this->prefix . '-notices', '', $this->translation_strings['success_message'], 'updated' );
+		}
 
 		/**
 		 * Filter the settings array before it is returned.
@@ -989,7 +996,32 @@ class Settings_API {
 		 * @param array $output Settings array.
 		 * @param array $input  Input settings array.
 		 */
-		return apply_filters( $this->prefix . '_settings_sanitize', $output, $input ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
+		$output = apply_filters( $this->prefix . '_settings_sanitize', $output, $input ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
+
+		return $partial ? array_replace( $settings, array_intersect_key( $output, $input ) ) : $output;
+	}
+
+	/**
+	 * Save a wizard step through the registered settings sanitizer.
+	 *
+	 * @param array $input Submitted settings for this step.
+	 */
+	public function save_partial_settings( array $input ): void {
+		$settings = $this->settings_sanitize( $input, true );
+		if ( in_array( 'error', array_column( get_settings_errors( $this->prefix . '-notices' ), 'type' ), true ) ) {
+			return;
+		}
+
+		$hook     = 'sanitize_option_' . $this->settings_key;
+		$callback = array( $this, 'settings_sanitize' );
+
+		// WordPress may sanitize again inside add_option() when the old value equals its registered default.
+		remove_filter( $hook, $callback );
+		try {
+			update_option( $this->settings_key, $settings );
+		} finally {
+			add_filter( $hook, $callback );
+		}
 	}
 
 	/**
@@ -1047,7 +1079,8 @@ class Settings_API {
 	 * Shows all the settings section labels as tab
 	 */
 	public function show_navigation() {
-		$active_tab = isset( $_GET['tab'] ) && array_key_exists( sanitize_key( wp_unslash( $_GET['tab'] ) ), $this->settings_sections ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : $this->default_tab; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended
+		$requested_tab = isset( $_GET['tab'] ) && is_string( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$active_tab    = isset( $this->settings_sections[ $requested_tab ] ) ? $requested_tab : $this->default_tab;
 
 		$count = count( $this->settings_sections );
 
@@ -1076,13 +1109,13 @@ class Settings_API {
 
 		foreach ( $this->settings_sections as $tab_id => $tab_name ) {
 
-			$active = $active_tab === $tab_id ? ' ' : '';
+			$active = $active_tab === $tab_id ? 'ui-tabs-active' : '';
 
 			$html .= sprintf(
-				'<li><a href="#%s" title="%s" class="nav-tab %s">%s</a></li>',
+				'<li class="%s"><a href="#%s" title="%s" class="nav-tab">%s</a></li>',
+				esc_attr( $active ),
 				esc_attr( $tab_id ),
 				esc_attr( $tab_name ),
-				sanitize_html_class( $active ),
 				esc_html( $tab_name )
 			);
 

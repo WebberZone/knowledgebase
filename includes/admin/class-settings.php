@@ -781,13 +781,14 @@ class Settings {
 				'field_class' => 'large-text',
 			),
 			'article_permalink'  => array(
-				'id'          => 'article_permalink',
-				'name'        => esc_html__( 'Article Permalink Structure', 'knowledgebase' ),
-				'desc'        => esc_html__( 'Structure for article URLs. Leave empty to use default which is the "Knowledge Base slug/%postname%".', 'knowledgebase' ),
-				'type'        => 'text',
-				'default'     => $defaults['article_permalink'],
-				'field_class' => 'large-text',
-				'pro'         => true,
+				'id'                => 'article_permalink',
+				'name'              => esc_html__( 'Article Permalink Structure', 'knowledgebase' ),
+				'desc'              => esc_html__( 'Leave blank to use the Knowledge Base slug followed by the article slug. Use %postname% alone for root-level articles, or include %postname% or %post_id% in a custom structure.', 'knowledgebase' ),
+				'sanitize_callback' => array( __CLASS__, 'sanitize_article_permalink' ),
+				'type'              => 'text',
+				'default'           => $defaults['article_permalink'],
+				'field_class'       => 'large-text',
+				'pro'               => true,
 			),
 			'performance_header' => array(
 				'id'   => 'performance_header',
@@ -1822,6 +1823,22 @@ class Settings {
 	}
 
 	/**
+	 * Validate the article structure before saving it from Settings or the wizard.
+	 *
+	 * @param mixed $value Submitted structure.
+	 * @return string
+	 */
+	public static function sanitize_article_permalink( $value ): string {
+		$structure = is_string( $value ) ? trim( wp_unslash( $value ), " /\t\n\r\0\x0B" ) : null;
+		if ( null !== $structure && ( '' === $structure || ( preg_match( '#^(?:[a-z0-9_/-]|%[a-z0-9_]+%)+$#iD', $structure ) && \WebberZone\Knowledge_Base\CPT::has_article_permalink_identifier( $structure ) ) ) ) {
+			return $structure;
+		}
+
+		add_settings_error( 'wzkb-notices', 'article_permalink', __( 'Article Permalink Structure must include %postname% or %post_id%, or be left blank.', 'knowledgebase' ) );
+		return (string) \wzkb_get_option( 'article_permalink', '' );
+	}
+
+	/**
 	 * Modify settings when they are being saved.
 	 *
 	 * @since 2.3.0
@@ -1830,6 +1847,9 @@ class Settings {
 	 * @return array Sanitized settings array.
 	 */
 	public function change_settings_on_save( $settings ) {
+		if ( in_array( 'error', array_column( get_settings_errors( 'wzkb-notices' ), 'type' ), true ) ) {
+			return $settings;
+		}
 
 		// Delete the cache.
 		\WebberZone\Knowledge_Base\Util\Cache::delete();
@@ -2130,6 +2150,7 @@ class Settings {
 					array(
 						'post_type' => 'wz_knowledgebase',
 						'page'      => 'wzkb_wizard',
+						'step'      => 1,
 					),
 					admin_url( 'edit.php' )
 				)

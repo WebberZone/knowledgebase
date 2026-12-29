@@ -71,7 +71,6 @@ class Settings_Wizard extends Settings_Wizard_API {
 	 * @since 3.0.0
 	 */
 	protected function additional_hooks() {
-		Hook_Registry::add_action( 'wzkb_activate', array( $this, 'trigger_wizard_on_activation' ) );
 		Hook_Registry::add_action( 'admin_init', array( $this, 'register_wizard_notice' ) );
 		Hook_Registry::add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_custom_scripts' ) );
 		Hook_Registry::add_action( 'wp_ajax_wzkb_flush_permalinks', array( $this, 'flush_permalinks' ) );
@@ -97,44 +96,26 @@ class Settings_Wizard extends Settings_Wizard_API {
 			$all_settings = array_merge( $all_settings, $section_settings );
 		}
 
-		$mode_keys             = array(
-			'multi_product',
-			'category_level',
-		);
-		$permalink_keys        = array(
-			'kb_slug',
-			'product_slug',
-			'category_slug',
-			'tag_slug',
-		);
-		$display_settings_keys = array(
-			'kb_title',
-			'show_article_count',
-			'show_excerpt',
-			'clickable_section',
-			'limit',
-			'enable_live_search',
-			'show_toc',
-		);
-		$style_settings_keys   = array(
-			'include_styles',
-			'product_archive_layout',
-			'kb_style',
-			'columns',
-		);
-		$pro_features_keys     = array(
-			'docs_mode',
-			'show_floating_toc',
-			'rating_system',
-			'rating_tracking_method',
-			'show_rating_stats',
-			'help_widget_enabled',
-			'help_widget_display_location',
-			'help_widget_position',
-			'help_widget_color',
-			'help_widget_greeting',
-			'help_widget_contact_enabled',
-		);
+		$multi_product  = (bool) \wzkb_get_option( 'multi_product' );
+		$mode_keys      = array( 'multi_product', 'category_level', 'kb_homepage_mode' );
+		$permalink_keys = array( 'kb_slug', 'category_slug', 'tag_slug', 'article_permalink' );
+		$display_keys   = array( 'kb_title', 'kb_style', 'columns', 'show_article_count', 'show_excerpt', 'docs_mode' );
+		$article_keys   = array( 'enable_live_search', 'show_toc', 'rating_system', 'help_widget_enabled' );
+
+		if ( $multi_product ) {
+			$permalink_keys[] = 'product_slug';
+			$display_keys[]   = 'product_archive_layout';
+		}
+
+		$base      = \WebberZone\Knowledge_Base\CPT::sanitize_slug( (string) \wzkb_get_option( 'kb_slug', 'knowledgebase' ) );
+		$structure = trim( (string) \wzkb_get_option( 'article_permalink', '' ), ' /' );
+		$example   = '%postname%' === $structure ? 'example-article' : ltrim( $base . '/example-article', '/' );
+		$pro       = wzkb()->pro ?? null;
+		$router    = $pro->custom_permalinks ?? null;
+		$pattern   = $router ? $router->get_article_permalink_pattern() : '';
+		if ( '' !== $pattern ) {
+			$example = $pattern;
+		}
 
 		$steps = array(
 			'mode_settings'     => array(
@@ -144,18 +125,22 @@ class Settings_Wizard extends Settings_Wizard_API {
 			),
 			'permalinks'        => array(
 				'title'       => __( 'Permalinks', 'knowledgebase' ),
-				'description' => __( 'Set the URL slugs for your knowledge base. Flush permalinks after saving if you see 404 errors.', 'knowledgebase' ),
+				'description' => sprintf(
+					/* translators: %s: example article URL or permalink pattern. */
+					__( 'Current article URL pattern: %s. The Knowledge Base slug is the shared URL base. Leaving it blank removes the dedicated archive. URL changes apply after saving.', 'knowledgebase' ),
+					'<code>' . esc_html( home_url( user_trailingslashit( $example ) ) ) . '</code>'
+				),
 				'settings'    => $this->build_step_settings( $permalink_keys, $all_settings ),
 			),
 			'display_options'   => array(
 				'title'       => __( 'Display Options', 'knowledgebase' ),
 				'description' => __( 'Customize how the knowledge base looks and which metadata is visible.', 'knowledgebase' ),
-				'settings'    => $this->build_step_settings( array_merge( $display_settings_keys, $style_settings_keys ), $all_settings ),
+				'settings'    => $this->build_step_settings( $display_keys, $all_settings ),
 			),
 			'pro_features'      => array(
-				'title'       => __( 'Pro Features', 'knowledgebase' ),
-				'description' => __( 'Unlock premium features like ratings and the help widget. Configure the essentials here before diving deeper.', 'knowledgebase' ),
-				'settings'    => $this->build_step_settings( $pro_features_keys, $all_settings ),
+				'title'       => __( 'Search and Article Features', 'knowledgebase' ),
+				'description' => __( 'Choose how readers find and use your documentation.', 'knowledgebase' ),
+				'settings'    => $this->build_step_settings( $article_keys, $all_settings ),
 			),
 			'content_structure' => array(
 				'title'       => __( 'Content Structure', 'knowledgebase' ),
@@ -192,7 +177,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 		$step_settings = array();
 
 		foreach ( $keys as $key ) {
-			if ( isset( $all_settings[ $key ] ) ) {
+			if ( isset( $all_settings[ $key ] ) && empty( $all_settings[ $key ]['pro'] ) && empty( $all_settings[ $key ]['disabled'] ) ) {
 				$step_settings[ $key ] = $all_settings[ $key ];
 			}
 		}
@@ -224,21 +209,6 @@ class Settings_Wizard extends Settings_Wizard_API {
 			'setup_complete'        => __( 'Your Knowledge Base has been configured successfully. You can now start organizing your documentation.', 'knowledgebase' ),
 			'go_to_settings'        => __( 'Go to Settings', 'knowledgebase' ),
 		);
-	}
-
-	/**
-	 * Trigger wizard on plugin activation.
-	 *
-	 * @since 3.0.0
-	 */
-	public function trigger_wizard_on_activation() {
-		// Set a transient that will trigger the wizard on first admin page visit.
-		// This works better than an option because it's temporary and won't persist
-		// if the wizard is never accessed.
-		set_transient( 'wzkb_show_wizard_activation_redirect', true, HOUR_IN_SECONDS );
-
-		// Also set an option for more persistent storage in multisite environments.
-		update_option( 'wzkb_show_wizard', true );
 	}
 
 	/**
@@ -322,7 +292,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 				'wzkb-wizard-content',
 				plugins_url( 'js/wizard-content' . $minimize . '.js', __FILE__ ),
 				array( 'jquery' ),
-				WZKB_VERSION,
+				(string) filemtime( __DIR__ . '/js/wizard-content' . $minimize . '.js' ),
 				true
 			);
 		}
@@ -384,7 +354,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 			return;
 		}
 
-		parent::process_current_step();
+		return parent::process_current_step();
 	}
 
 	/**
@@ -588,9 +558,6 @@ class Settings_Wizard extends Settings_Wizard_API {
 	 * Render the combined content structure step.
 	 *
 	 * In multi-product mode, renders the products table above the sections table.
-	 * Sections are never shown with a product selector here — section-to-product
-	 * assignments can be made from KB → Sections after the wizard, once both sets
-	 * of terms exist.
 	 *
 	 * @since 3.0.0
 	 *
@@ -603,10 +570,10 @@ class Settings_Wizard extends Settings_Wizard_API {
 			echo '<h3>' . esc_html__( 'Products', 'knowledgebase' ) . '</h3>';
 			$this->render_products_fields();
 			echo '<h3 style="margin-top:1.5em;">' . esc_html__( 'Sections', 'knowledgebase' ) . '</h3>';
-			echo '<p class="description">' . esc_html__( 'Assign sections to products from Knowledge Base → Sections after the wizard.', 'knowledgebase' ) . '</p>';
+			echo '<p class="description">' . esc_html__( 'Choose a product for each section. Products you name above appear in the Product list.', 'knowledgebase' ) . '</p>';
 		}
 
-		$this->render_sections_fields( 0 );
+		$this->render_sections_fields( $multi_product );
 	}
 
 	/**
@@ -697,8 +664,8 @@ class Settings_Wizard extends Settings_Wizard_API {
 						<?php esc_html_e( 'Delete Sample Content', 'knowledgebase' ); ?>
 					</button>
 				<?php endif; ?>
-				<span id="wzkb-import-sample-status" style="margin-left: 0.75em;"></span>
-				<span id="wzkb-delete-sample-status" style="margin-left: 0.75em;"></span>
+				<span id="wzkb-import-sample-status" role="status" style="margin-left: 0.75em;"></span>
+				<span id="wzkb-delete-sample-status" role="status" style="margin-left: 0.75em;"></span>
 			</p>
 		</div>
 		<?php
@@ -765,8 +732,11 @@ class Settings_Wizard extends Settings_Wizard_API {
 			</td>
 			<?php if ( $show_term_select ) : ?>
 				<td>
-					<select class="wzkb-wizard-term-select" name="<?php echo esc_attr( $field_name ); ?>[0][<?php echo $is_parent_section ? 'parent_section_id' : 'product_id'; ?>]">
-						<option value="0"><?php echo esc_html( $is_parent_section ? __( '— Select Section —', 'knowledgebase' ) : __( '— Select Product —', 'knowledgebase' ) ); ?></option>
+					<select class="wzkb-wizard-term-select" aria-label="<?php echo esc_attr( $is_parent_section ? __( 'Parent section', 'knowledgebase' ) : __( 'Product for this section', 'knowledgebase' ) ); ?>" name="<?php echo esc_attr( $field_name ); ?>[0][<?php echo $is_parent_section ? 'parent_section_id' : 'product_id'; ?>]">
+						<option value=""><?php esc_html_e( '— Select —', 'knowledgebase' ); ?></option>
+						<?php if ( ! $is_parent_section ) : ?>
+							<option value="0"><?php esc_html_e( 'Unassigned', 'knowledgebase' ); ?></option>
+						<?php endif; ?>
 						<?php foreach ( $terms as $term ) : ?>
 							<option value="<?php echo esc_attr( (string) (int) $term->term_id ); ?>">
 								<?php echo esc_html( $this->get_term_hierarchy_path( $term ) ); ?>
@@ -800,68 +770,40 @@ class Settings_Wizard extends Settings_Wizard_API {
 	}
 
 	/**
-	 * Create products submitted from the products wizard step.
-	 *
-	 * @since 3.0.0
-	 *
-	 * @return void
-	 */
-	protected function process_products_submission() {
-		$rows = filter_input( INPUT_POST, 'wzkb_wizard_products', FILTER_UNSAFE_RAW, FILTER_REQUIRE_ARRAY );
-		if ( empty( $rows ) || ! is_array( $rows ) ) {
-			return;
-		}
-		foreach ( $rows as $row ) {
-			$this->insert_or_update_term_id_from_row( $row, 'wzkb_product' );
-		}
-	}
-
-	/**
-	 * Create sections submitted from the sections wizard step.
-	 *
-	 * @since 3.0.0
-	 *
-	 * @return void
-	 */
-	protected function process_sections_submission() {
-		$rows = filter_input( INPUT_POST, 'wzkb_wizard_sections', FILTER_UNSAFE_RAW, FILTER_REQUIRE_ARRAY );
-		if ( empty( $rows ) || ! is_array( $rows ) ) {
-			return;
-		}
-		$multi_product = (int) \wzkb_get_option( 'multi_product', 0 );
-		foreach ( $rows as $row ) {
-			$term_id = $this->insert_or_update_term_id_from_row( $row, 'wzkb_category' );
-			if ( $term_id <= 0 ) {
-				continue;
-			}
-			if ( 1 === $multi_product ) {
-				$product_id = isset( $row['product_id'] ) ? absint( $row['product_id'] ) : 0;
-				if ( $product_id > 0 ) {
-					update_term_meta( $term_id, 'product_id', $product_id );
-				}
-			}
-		}
-	}
-
-	/**
-	 * Process the combined content structure step.
-	 *
-	 * Creates products first (multi-product mode only) then sections.
-	 * Section-to-product assignments are left to the admin post-wizard
-	 * because the combined form does not expose a product selector for sections.
-	 *
-	 * @since 3.0.0
-	 *
-	 * @return void
+	 * Save products first so sections can reference products from this submission.
 	 */
 	protected function process_content_structure_submission(): void {
-		$multi_product = (int) \wzkb_get_option( 'multi_product', 0 );
+		$multi_product = 1 === (int) \wzkb_get_option( 'multi_product', 0 );
+		$product_ids   = array();
 
-		if ( 1 === $multi_product ) {
-			$this->process_products_submission();
+		if ( $multi_product ) {
+			$products = filter_input( INPUT_POST, 'wzkb_wizard_products', FILTER_UNSAFE_RAW, FILTER_REQUIRE_ARRAY );
+			foreach ( (array) $products as $index => $row ) {
+				$product_ids[ $index ] = $this->insert_or_update_term_id_from_row( $row, 'wzkb_product' );
+			}
 		}
 
-		$this->process_sections_submission();
+		$sections = filter_input( INPUT_POST, 'wzkb_wizard_sections', FILTER_UNSAFE_RAW, FILTER_REQUIRE_ARRAY );
+		foreach ( (array) $sections as $row ) {
+			$term_id = $this->insert_or_update_term_id_from_row( $row, 'wzkb_category' );
+			$choice  = $row['product_id'] ?? '';
+			if ( ! $multi_product || ! $term_id || ! is_string( $choice ) || '' === $choice ) {
+				continue;
+			}
+
+			if ( '0' === $choice ) {
+				delete_term_meta( $term_id, 'product_id' );
+				continue;
+			}
+
+			$product_id = preg_match( '/^new:([0-9]+)$/D', $choice, $match )
+				? ( $product_ids[ $match[1] ] ?? 0 )
+				: filter_var( $choice, FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 1 ) ) );
+
+			if ( $product_id && get_term( $product_id, 'wzkb_product' ) instanceof \WP_Term ) {
+				update_term_meta( $term_id, 'product_id', $product_id );
+			}
+		}
 	}
 
 	/**
@@ -1020,10 +962,13 @@ class Settings_Wizard extends Settings_Wizard_API {
 	 * @return int Term ID on success, 0 on failure.
 	 */
 	protected function insert_or_update_term_id_from_row( $row, string $taxonomy, array $extra_args = array() ): int {
-		if ( ! is_array( $row ) ) {
+		if ( ! is_array( $row ) || array_filter( array_intersect_key( $row, array_flip( array( 'existing_id', 'name', 'slug', 'description' ) ) ), 'is_array' ) ) {
 			return 0;
 		}
-		$existing_id = isset( $row['existing_id'] ) ? absint( $row['existing_id'] ) : 0;
+		$existing_id = filter_var( $row['existing_id'] ?? 0, FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 0 ) ) );
+		if ( false === $existing_id || ( $existing_id && ! ( get_term( $existing_id, $taxonomy ) instanceof \WP_Term ) ) ) {
+			return 0;
+		}
 		$name        = isset( $row['name'] ) ? sanitize_text_field( wp_unslash( $row['name'] ) ) : '';
 		$slug        = isset( $row['slug'] ) ? sanitize_title( wp_unslash( $row['slug'] ) ) : '';
 		$description = isset( $row['description'] ) ? wp_kses_post( wp_unslash( $row['description'] ) ) : '';
@@ -1202,7 +1147,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 					<button type="button" id="wzkb-delete-sample-btn" class="button button-secondary"<?php echo $has_content ? '' : ' disabled'; ?>>
 						<?php esc_html_e( 'Delete Sample Content', 'knowledgebase' ); ?>
 					</button>
-					<span id="wzkb-delete-sample-status" style="margin-left: 0.75em;"></span>
+					<span id="wzkb-delete-sample-status" role="status" style="margin-left: 0.75em;"></span>
 				</p>
 			</div><!-- /.inside -->
 		</div><!-- /.postbox -->

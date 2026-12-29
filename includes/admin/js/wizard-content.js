@@ -51,6 +51,32 @@
         $row.find('.wzkb-wizard-remove-row').text(existingId > 0 ? 'Clear row' : 'Remove');
     }
 
+    function refreshProductChoices() {
+        var $selects = $('[data-repeater-type="sections"] .wzkb-wizard-term-select');
+        var options = [];
+        $('[data-repeater-type="products"] .wzkb-wizard-repeater-row').each(function () {
+            var $row = $(this);
+            var $name = $row.find('.wzkb-wizard-name');
+            var name = $name.val().trim();
+            if ($row.find('.wzkb-wizard-existing-select').val() === '0' && name) {
+                var index = $name.attr('name').match(/\[(\d+)\]\[name\]/)[1];
+                options.push(new Option(name, 'new:' + index));
+            }
+        });
+        $selects.each(function () {
+            var $select = $(this);
+            var value = $select.val();
+            $select.find('option[value^="new:"]').remove();
+            $select.append($(options).clone());
+            $select.val(value);
+            if ($select.val() === null) {
+                $select.val('');
+            }
+        });
+    }
+
+    $(document).on('input', '[data-repeater-type="products"] .wzkb-wizard-name', refreshProductChoices);
+
     function addRow(fieldName, $tbody) {
         var $templateRow = $tbody.find('tr.wzkb-wizard-repeater-row').first();
         if (0 === $templateRow.length) {
@@ -77,15 +103,12 @@
         var $row = $(this).closest('tr.wzkb-wizard-repeater-row');
         var $existing = $row.find('.wzkb-wizard-existing-select');
         var existingId = $existing.length ? (parseInt($existing.val(), 10) || 0) : 0;
-        if (existingId > 0) {
+        if (existingId > 0 || $rows.length <= 1) {
             clearRowValues($row);
-            return;
+        } else {
+            $row.remove();
         }
-        if ($rows.length <= 1) {
-            clearRowValues($rows.first());
-            return;
-        }
-        $(this).closest('tr.wzkb-wizard-repeater-row').remove();
+        refreshProductChoices();
     });
 
     $(document).on('input', '.wzkb-wizard-slug', function () {
@@ -116,6 +139,8 @@
         var existingId = parseInt($selected.val(), 10) || 0;
         updateRowActionLabel($row);
         if (existingId <= 0) {
+            clearRowValues($row);
+            refreshProductChoices();
             return;
         }
 
@@ -141,11 +166,11 @@
             $desc.val(description);
         }
         if ($parentSelect.length) {
-            if (parent > 0) {
-                $parentSelect.val(String(parent));
-            } else if (relatedId > 0) {
-                $parentSelect.val(String(relatedId));
+            $parentSelect.val(String(parent || relatedId || ''));
+            if ($parentSelect.val() === null) {
+                $parentSelect.val('');
             }
         }
+        refreshProductChoices();
     });
 })(jQuery);
