@@ -161,7 +161,7 @@ class Live_Search {
 		 */
 		$query_args = apply_filters( 'wzkb_live_search_query_args', $query_args, $search_query, $product_id );
 
-		$query   = new \WP_Query( $query_args );
+		$query   = Search_Query::run( $query_args, Search_Query::provider( $query_args ) );
 		$results = array();
 
 		if ( $query->have_posts() ) {

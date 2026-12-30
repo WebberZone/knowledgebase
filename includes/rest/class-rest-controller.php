@@ -15,6 +15,7 @@ use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
 use WebberZone\Knowledge_Base\Frontend\Related;
+use WebberZone\Knowledge_Base\Frontend\Search_Query;
 use WebberZone\Knowledge_Base\Util\Cache;
 use WebberZone\Knowledge_Base\Util\Hook_Registry;
 
@@ -722,21 +723,6 @@ class REST_Controller {
 			);
 		}
 
-		$cache_key = $this->get_cache_key(
-			'search',
-			array(
-				'q'       => $query,
-				'product' => $product,
-				'section' => $section,
-				'limit'   => $limit,
-			)
-		);
-
-		$cached = $this->cache_get( $cache_key );
-		if ( false !== $cached ) {
-			return rest_ensure_response( $cached );
-		}
-
 		$query_args = array(
 			'post_type'           => 'wz_knowledgebase',
 			'post_status'         => 'publish',
@@ -768,14 +754,35 @@ class REST_Controller {
 			$query_args['tax_query'] = $tax_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
 		}
 
-		$wp_query = new WP_Query( $query_args );
+		$provider  = Search_Query::provider( $query_args );
+		$cache_key = null;
+		if ( null === $provider ) {
+			$cache_key = $this->get_cache_key(
+				'search',
+				array(
+					'blog'    => get_current_blog_id(),
+					'engine'  => 'native',
+					'q'       => $query,
+					'product' => $product,
+					'section' => $section,
+					'limit'   => $limit,
+				)
+			);
+
+			$cached = $this->cache_get( $cache_key );
+			if ( false !== $cached ) {
+				return rest_ensure_response( $cached );
+			}
+		}
+
+		$wp_query = Search_Query::run( $query_args, $provider );
 
 		$results = array();
 		foreach ( $wp_query->posts as $post ) {
 			$results[] = $this->prepare_post_for_response( $post );
 		}
 
-		if ( ! $this->has_password_protected_post( $wp_query->posts ) ) {
+		if ( null !== $cache_key && ! $this->has_password_protected_post( $wp_query->posts ) ) {
 			$this->cache_set( $cache_key, $results );
 		}
 
