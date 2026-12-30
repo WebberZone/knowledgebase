@@ -246,6 +246,14 @@ To import automatically on every push, add a webhook to your repository:
 
 Each push now imports the files it added or changed. Renamed files keep their article, and removed files are drafted or deleted according to **When a File is Deleted**. A mapping with a **Branch** only accepts pushes to that branch.
 
+## Reconnecting after a move or restore
+
+The [Knowledge Base settings JSON](https://webberzone.com/support/knowledgebase/exporting-importing-settings/) omits GitHub tokens and webhook secrets. Importing it keeps the destination's existing credentials where applicable, including tokens on matching repository mappings. On a fresh site, enter a new personal access token (PAT) for each connection that needs one. If you use webhooks, generate a new secret.
+
+A full WordPress backup or third-party migration can copy the plugin's saved GitHub credentials and settings. On the restored copy, set the copied mappings to **Disabled** and turn off **Auto-push on save** before using the copy with GitHub. Review the repository, branch, folder, product, and **Push-back** settings. Reconnect with a token scoped to the intended repository and enable only the mappings and write permissions you need.
+
+If you use automatic imports, configure the GitHub webhook with the destination site's **Payload URL** and the new secret. Remove the old webhook if you are retiring the original site.
+
 ## Pushing changes back to GitHub
 
 With **Push-back** on and a token with write access, you can send edits made in WordPress back to the source file. The article is converted back to Markdown with its frontmatter and committed with a message starting `docs:`. Unchanged articles are skipped.
