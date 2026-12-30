@@ -8,6 +8,7 @@
 namespace WebberZone\Knowledge_Base\Frontend;
 
 use WP_Post;
+use WP_Query;
 use WebberZone\Knowledge_Base\Util\Helpers;
 
 // If this file is called directly, abort.
@@ -46,6 +47,17 @@ class Related {
 	 * @return \WP_Query Related articles query object.
 	 */
 	public static function get_related_articles_query( $args = array() ) {
+		return self::query( $args, false );
+	}
+
+	/**
+	 * Resolve related articles and optionally use the public renderer's provider.
+	 *
+	 * @param array $args           Related article arguments.
+	 * @param bool  $allow_provider Whether this query is for public rendering.
+	 * @return WP_Query Related articles query.
+	 */
+	private static function query( $args, bool $allow_provider ): WP_Query {
 		$defaults = array(
 			'numberposts' => 5,
 			'post'        => get_post(),
@@ -139,7 +151,9 @@ class Related {
 			 * @param array $related_args Default query arguments (latest articles).
 			 * @param array $args         Original arguments passed to get_related_articles_query().
 			 */
-			$related_args = apply_filters( 'wzkb_related_articles_fallback_args', $related_args, $args );
+			$fallback_args  = apply_filters( 'wzkb_related_articles_fallback_args', $related_args, $args );
+			$allow_provider = $allow_provider && $related_args === $fallback_args;
+			$related_args   = $fallback_args;
 		}
 
 		/**
@@ -153,7 +167,14 @@ class Related {
 		$query_args     = apply_filters( 'wzkb_related_articles_query_args', $related_args, $args );
 		$prefer_product = $has_context && $product_ids && $related_args === $query_args
 			&& (int) $related_args['posts_per_page'] > 0 && wzkb_get_option( 'multi_product' );
-		$related_args   = $query_args;
+		if ( $allow_provider && $related_args === $query_args && ( ! $product_ids || $prefer_product )
+			&& ! has_filter( 'wzkb_related_category_weight' ) && ! has_filter( 'wzkb_related_tag_weight' ) ) {
+			$provided_query = self::provider_query( $post, (int) $related_args['posts_per_page'], $exclude );
+			if ( $provided_query ) {
+				return $provided_query;
+			}
+		}
+		$related_args = $query_args;
 
 		$cache_group   = 'wzkb_related_articles';
 		$cache_context = array( $related_args, $product_ids, $prefer_product );
@@ -256,6 +277,60 @@ class Related {
 	}
 
 	/**
+	 * Resolve provider posts outside WordPress and native related query caches.
+	 *
+	 * @param WP_Post $post    Source article.
+	 * @param int     $limit   Requested number of articles.
+	 * @param int[]   $exclude Article IDs to omit.
+	 * @return WP_Query|null Provider results, or null for the native query.
+	 */
+	private static function provider_query( WP_Post $post, int $limit, array $exclude ): ?WP_Query {
+		if ( $limit < 1 || $limit > 50 || ! self::public_article( $post ) ) {
+			return null;
+		}
+
+		$blog_id = get_current_blog_id();
+		/**
+		 * Select a server-side provider for rendered public related articles.
+		 *
+		 * @param callable|null $provider Provider returning WP_Post objects or null, without arguments.
+		 * @param WP_Post       $post     Public source article.
+		 * @param int           $limit    Requested number of articles.
+		 * @param int[]         $exclude  Article IDs to omit.
+		 */
+		$provider = apply_filters( 'wzkb_public_related_provider', null, $post, $limit, $exclude );
+		$posts    = is_callable( $provider ) ? $provider() : null;
+		if ( ! is_array( $posts ) || ! $posts || count( $posts ) > $limit || get_current_blog_id() !== $blog_id ) {
+			return null;
+		}
+		foreach ( $posts as $candidate ) {
+			if ( ! $candidate instanceof WP_Post || ! self::public_article( $candidate ) || in_array( (int) $candidate->ID, $exclude, true ) ) {
+				return null;
+			}
+		}
+
+		$query = new WP_Query();
+		$query->set( 'fields', 'all' );
+		$query->posts         = array_values( $posts );
+		$query->post          = $query->posts[0];
+		$query->post_count    = count( $posts );
+		$query->found_posts   = $query->post_count;
+		$query->max_num_pages = 1;
+		return $query;
+	}
+
+	/**
+	 * Check the visibility and site identity for indexed results.
+	 *
+	 * @param WP_Post $post Candidate to validate.
+	 * @return bool Whether the article is public.
+	 */
+	private static function public_article( WP_Post $post ): bool {
+		return 'wz_knowledgebase' === $post->post_type && 'publish' === $post->post_status && '' === $post->post_password
+			&& ( ! isset( $post->blog_id ) || get_current_blog_id() === (int) $post->blog_id );
+	}
+
+	/**
 	 * Get related knowledge base articles.
 	 *
 	 * @since 2.3.0
@@ -291,7 +366,7 @@ class Related {
 		// Parse incomming $args into an array and merge it with $defaults.
 		$args = wp_parse_args( $args, $defaults );
 
-		$query = self::get_related_articles_query( $args );
+		$query = self::query( $args, true );
 
 		$output = '';
 
