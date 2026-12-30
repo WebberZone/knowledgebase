@@ -1315,7 +1315,7 @@ class Display {
 
 			$term_class = 'wzkb-product-' . sanitize_html_class( (string) $product_term->term_id );
 
-			$output .= '<article class="wzkb-product-card ' . esc_attr( $term_class ) . '" role="listitem">';
+			$output .= '<div class="wzkb-product-card ' . esc_attr( $term_class ) . '" role="listitem">';
 			$output .= '<a class="wzkb-product-link" href="' . esc_url( $term_link ) . '">';
 
 			/**
@@ -1336,7 +1336,7 @@ class Display {
 
 			$output .= '<span class="wzkb-product-card-cta">' . esc_html__( 'View articles', 'knowledgebase' ) . '</span>';
 			$output .= '</a>';
-			$output .= '</article>';
+			$output .= '</div>';
 		}
 
 		$output .= '</div></div>';
