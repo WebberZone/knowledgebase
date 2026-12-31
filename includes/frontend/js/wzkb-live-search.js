@@ -136,9 +136,9 @@ class WZKBSearchAutocomplete {
 			'focus',
 			this.handleInputFocus.bind(this)
 		);
-		this.searchInput.addEventListener(
+		this.form.addEventListener(
 			'focusout',
-			this.handleInputBlur.bind(this)
+			this.handleSearchFocusOut.bind(this)
 		);
 
 		if (this.submitButton) {
@@ -154,7 +154,7 @@ class WZKBSearchAutocomplete {
 		);
 		this.resultsContainer.addEventListener(
 			'focusout',
-			this.handleInputBlur.bind(this)
+			this.handleSearchFocusOut.bind(this)
 		);
 		this.resultsContainer.addEventListener(
 			'focusin',
@@ -457,13 +457,19 @@ class WZKBSearchAutocomplete {
 	}
 
 	/**
-	 * Handles input blur.
+	 * Closes suggestions when focus leaves this search instance.
 	 */
-	handleInputBlur(event) {
-		if (!this.form.contains(event.relatedTarget)) {
-			this.clearResults();
-			this.announce(wzkb_live_search.strings.suggestions_closed);
+	handleSearchFocusOut(event) {
+		if (
+			this.form.contains(event.relatedTarget) ||
+			this.resultsContainer.contains(event.relatedTarget) ||
+			(event.currentTarget === this.form &&
+				this.resultsContainer.contains(event.target))
+		) {
+			return;
 		}
+		this.clearResults();
+		this.announce(wzkb_live_search.strings.suggestions_closed);
 	}
 
 	/**
