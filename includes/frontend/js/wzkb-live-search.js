@@ -13,9 +13,10 @@ class WZKBSearchAutocomplete {
 			'input[type="submit"], button[type="submit"]'
 		);
 		this.selectedIndex = -1;
+		this.loading = false;
 		this.debounceTimer = null;
 		this.cache = new Map();
-		this.abortController = null;
+		this.requestId = 0;
 
 		if (!this.searchInput) return;
 
@@ -37,9 +38,6 @@ class WZKBSearchAutocomplete {
 
 		this.resultsContainer = this.createResultsContainer();
 		this.insertResultsContainer();
-
-		this.spinner = this.createSpinner();
-		this.insertSpinner();
 
 		this.configureSearchInput();
 	}
@@ -72,18 +70,6 @@ class WZKBSearchAutocomplete {
 	}
 
 	/**
-	 * Creates loading spinner.
-	 *
-	 * @return {HTMLSpanElement}
-	 */
-	createSpinner() {
-		const spinner = document.createElement('span');
-		spinner.className = 'wzkb-search-spinner';
-		spinner.setAttribute('aria-hidden', 'true');
-		return spinner;
-	}
-
-	/**
 	 * Generates random ID for elements.
 	 *
 	 * @return {string}
@@ -98,36 +84,6 @@ class WZKBSearchAutocomplete {
 	insertResultsContainer() {
 		this.form.appendChild(this.resultsContainer);
 		this.positionResults();
-	}
-
-	/**
-	 * Inserts spinner as an absolutely positioned element.
-	 */
-	insertSpinner() {
-		this.form.appendChild(this.spinner);
-		this.positionSpinner();
-	}
-
-	/**
-	 * Positions the spinner over the search input.
-	 */
-	positionSpinner() {
-		const inputRect = this.searchInput.getBoundingClientRect();
-		const formRect = this.form.getBoundingClientRect();
-		const isRTL = document.dir === 'rtl' || this.form.dir === 'rtl';
-
-		this.spinner.style.position = 'absolute';
-
-		if (isRTL) {
-			this.spinner.style.left = `${inputRect.left - formRect.left + 12}px`;
-			this.spinner.style.right = 'auto';
-		} else {
-			this.spinner.style.right = `${formRect.right - inputRect.right + 12}px`;
-			this.spinner.style.left = 'auto';
-		}
-
-		this.spinner.style.top = `${inputRect.top - formRect.top + inputRect.height / 2 - 8}px`;
-		this.spinner.style.transform = 'none';
 	}
 
 	/**
@@ -165,7 +121,6 @@ class WZKBSearchAutocomplete {
 	 */
 	bindEvents() {
 		this.form.addEventListener('submit', () => {
-			clearTimeout(this.debounceTimer);
 			this.clearCache();
 			this.clearResults();
 		});
@@ -199,7 +154,7 @@ class WZKBSearchAutocomplete {
 		);
 		this.resultsContainer.addEventListener(
 			'focusout',
-			this.handleResultsBlur.bind(this)
+			this.handleInputBlur.bind(this)
 		);
 		this.resultsContainer.addEventListener(
 			'focusin',
@@ -210,32 +165,32 @@ class WZKBSearchAutocomplete {
 			'click',
 			this.handleDocumentClick.bind(this)
 		);
-		window.addEventListener('resize', () => {
-			this.positionResults();
-			this.positionSpinner();
-		});
+		window.addEventListener('resize', this.positionResults.bind(this));
 	}
 
 	/**
 	 * Handles input changes with debouncing.
 	 */
 	handleInput() {
-		clearTimeout(this.debounceTimer);
-		this.debounceTimer = setTimeout(() => {
-			const searchTerm = this.searchInput.value.trim();
+		this.cancelPending();
+		this.resetSelection();
 
-			if (searchTerm.length > 2) {
-				this.announce(wzkb_live_search.strings.searching);
-				this.showSpinner();
-				this.fetchResults(searchTerm);
-			} else {
-				this.announce(
-					searchTerm.length === 0
-						? ''
-						: wzkb_live_search.strings.min_chars
-				);
-				this.clearResults();
-			}
+		const searchTerm = this.searchInput.value.trim();
+		if (searchTerm.length < 3) {
+			this.clearResults();
+			this.announce(searchTerm ? wzkb_live_search.strings.min_chars : '');
+			return;
+		}
+
+		const cached = this.getCachedResults(searchTerm);
+		if (cached) {
+			this.displayResults(cached);
+			return;
+		}
+
+		this.showLoading();
+		this.debounceTimer = setTimeout(() => {
+			this.fetchResults(searchTerm);
 		}, WZKBSearchAutocomplete.DEBOUNCE_DELAY);
 	}
 
@@ -245,7 +200,7 @@ class WZKBSearchAutocomplete {
 	 * @param {KeyboardEvent} event
 	 */
 	handleInputKeydown(event) {
-		const items = this.resultsContainer.querySelectorAll('li');
+		const items = this.loading ? [] : this.getItems();
 
 		switch (event.key) {
 			case 'Escape':
@@ -276,16 +231,17 @@ class WZKBSearchAutocomplete {
 	 * @param {NodeList} items
 	 */
 	handleArrowDown(items) {
-		if (!items.length && this.searchInput.value.length > 2) {
-			this.fetchResults(this.searchInput.value);
+		if (this.loading) return;
+		const searchTerm = this.searchInput.value.trim();
+		if (!items.length && searchTerm.length > 2) {
+			this.fetchResults(searchTerm);
 			return;
 		}
+		if (!items.length) return;
 		if (this.selectedIndex === -1) {
 			this.selectedIndex = 0;
 		} else {
-			this.selectedIndex = items.length
-				? Math.min(this.selectedIndex + 1, items.length - 1)
-				: 0;
+			this.selectedIndex = Math.min(this.selectedIndex + 1, items.length - 1);
 		}
 		this.updateSelection(items);
 	}
@@ -334,6 +290,7 @@ class WZKBSearchAutocomplete {
 				event.preventDefault();
 				this.form.requestSubmit();
 			} else {
+				this.clearResults();
 				this.form.submit();
 			}
 		}
@@ -345,7 +302,7 @@ class WZKBSearchAutocomplete {
 	 * @param {KeyboardEvent} event
 	 */
 	handleSubmitKeydown(event) {
-		const items = this.resultsContainer.querySelectorAll('li');
+		const items = this.loading ? [] : this.getItems();
 
 		switch (event.key) {
 			case 'Escape':
@@ -377,7 +334,12 @@ class WZKBSearchAutocomplete {
 	 * @param {KeyboardEvent} event
 	 */
 	handleResultsKeydown(event) {
-		const items = this.resultsContainer.querySelectorAll('li');
+		if (this.loading && ['ArrowDown', 'ArrowUp', 'Enter'].includes(event.key)) {
+			event.preventDefault();
+			return;
+		}
+
+		const items = this.getItems();
 		if (!items.length) return;
 
 		switch (event.key) {
@@ -418,7 +380,7 @@ class WZKBSearchAutocomplete {
 	handleResultsArrowUp(items) {
 		if (this.selectedIndex === 0) {
 			this.searchInput.focus();
-			this.selectedIndex = -1;
+			this.resetSelection();
 			this.announce(wzkb_live_search.strings.back_to_search);
 		} else {
 			this.selectedIndex--;
@@ -456,8 +418,8 @@ class WZKBSearchAutocomplete {
 	 * @param {FocusEvent} event
 	 */
 	handleResultsFocusin(event) {
-		if (!event.target.matches('li[role="option"]')) return;
-		const items = this.resultsContainer.querySelectorAll('li');
+		if (this.loading || !event.target.matches('li[role="option"]')) return;
+		const items = this.getItems();
 		items.forEach((item) => {
 			item.classList.remove('selected', 'wzkb-selected');
 			item.setAttribute('aria-selected', 'false');
@@ -491,46 +453,17 @@ class WZKBSearchAutocomplete {
 			this.searchInput.value.length > 2
 		) {
 			this.positionResults();
-			this.resultsContainer.style.display = 'block';
 		}
 	}
 
 	/**
 	 * Handles input blur.
 	 */
-	handleInputBlur() {
-		setTimeout(() => {
-			const isSearchElement =
-				document.activeElement?.closest(
-					WZKBSearchAutocomplete.SELECTOR
-				) !== null ||
-				document.activeElement?.closest(
-					'.wzkb-autocomplete-results'
-				) !== null;
-			if (!isSearchElement) {
-				this.clearResults();
-				this.announce(wzkb_live_search.strings.suggestions_closed);
-			}
-		}, 150);
-	}
-
-	/**
-	 * Handles results container blur.
-	 */
-	handleResultsBlur() {
-		setTimeout(() => {
-			const isSearchElement =
-				document.activeElement?.closest(
-					WZKBSearchAutocomplete.SELECTOR
-				) !== null ||
-				document.activeElement?.closest(
-					'.wzkb-autocomplete-results'
-				) !== null;
-			if (!isSearchElement) {
-				this.clearResults();
-				this.announce(wzkb_live_search.strings.suggestions_closed);
-			}
-		}, 150);
+	handleInputBlur(event) {
+		if (!this.form.contains(event.relatedTarget)) {
+			this.clearResults();
+			this.announce(wzkb_live_search.strings.suggestions_closed);
+		}
 	}
 
 	/**
@@ -546,18 +479,61 @@ class WZKBSearchAutocomplete {
 	 * Clears search results.
 	 */
 	clearResults() {
-		this.hideSpinner();
-		if (this.abortController) {
-			this.abortController.abort();
-			this.abortController = null;
-		}
-
-		this.resultsContainer.innerHTML = '';
+		this.cancelPending();
+		this.resetSelection();
 		this.resultsContainer.style.display = 'none';
+		this.resultsContainer.replaceChildren();
+		this.endLoading();
+		this.searchInput.setAttribute('aria-expanded', 'false');
+		this.announce('');
+	}
+
+	cancelPending() {
+		clearTimeout(this.debounceTimer);
+		this.requestId++;
+	}
+
+	getItems() {
+		return this.resultsContainer.querySelectorAll('.wzkb-result');
+	}
+
+	resetSelection() {
 		this.selectedIndex = -1;
 		this.searchInput.removeAttribute('aria-activedescendant');
-		this.searchInput.setAttribute('aria-expanded', 'false');
-		this.announceRegion.textContent = '';
+		this.getItems().forEach((item) => {
+			item.classList.remove('selected', 'wzkb-selected');
+			item.setAttribute('aria-selected', 'false');
+		});
+	}
+
+	renderDropdown(content) {
+		if (this.resultsContainer.contains(document.activeElement)) {
+			this.searchInput.focus();
+		}
+		this.resetSelection();
+		this.resultsContainer.replaceChildren(content);
+		this.positionResults();
+		this.resultsContainer.style.display = 'block';
+		this.searchInput.setAttribute('aria-expanded', 'true');
+	}
+
+	showLoading() {
+		this.loading = true;
+		this.resultsContainer.classList.add('wzkb-is-loading');
+		const message = wzkb_live_search.strings.searching;
+		if (!this.getItems().length && !this.resultsContainer.querySelector('.wzkb-search-loading')) {
+			this.showMessage(message, 'wzkb-search-loading');
+		}
+		this.announce(message);
+	}
+
+	showMessage(message, className) {
+		const row = document.createElement('p');
+		row.className = className;
+		row.setAttribute('role', 'option');
+		row.setAttribute('aria-disabled', 'true');
+		row.textContent = message;
+		this.renderDropdown(row);
 	}
 
 	/**
@@ -624,21 +600,6 @@ class WZKBSearchAutocomplete {
 	}
 
 	/**
-	 * Shows the loading spinner.
-	 */
-	showSpinner() {
-		this.positionSpinner();
-		this.spinner.style.display = 'inline-block';
-	}
-
-	/**
-	 * Hides the loading spinner.
-	 */
-	hideSpinner() {
-		this.spinner.style.display = 'none';
-	}
-
-	/**
 	 * Fetches search results via AJAX.
 	 *
 	 * @param {string} searchTerm
@@ -646,21 +607,16 @@ class WZKBSearchAutocomplete {
 	async fetchResults(searchTerm) {
 		const cached = this.getCachedResults(searchTerm);
 		if (cached) {
-			this.hideSpinner();
-			this.displayResults(cached, searchTerm);
+			this.displayResults(cached);
 			return;
 		}
 
-		let controller = null;
+		const requestId = ++this.requestId;
+		if (!this.loading) {
+			this.showLoading();
+		}
 
 		try {
-			if (this.abortController) {
-				this.abortController.abort();
-			}
-
-			controller = new AbortController();
-			this.abortController = controller;
-
 			const formData = new FormData();
 			formData.append('action', 'wzkb_live_search');
 			formData.append('s', searchTerm);
@@ -668,7 +624,6 @@ class WZKBSearchAutocomplete {
 				formData.append('lang', wzkb_live_search.language);
 			}
 
-			// Pass product_id if available as a data attribute on the form.
 			const productId = this.form.dataset.productId;
 			if (productId) {
 				formData.append('product_id', productId);
@@ -677,53 +632,51 @@ class WZKBSearchAutocomplete {
 			const response = await fetch(wzkb_live_search.ajax_url, {
 				method: 'POST',
 				body: formData,
-				signal: controller.signal,
 			});
-
+			if (!this.isCurrentRequest(requestId, searchTerm)) return;
 			if (!response.ok) {
-				throw new Error(
-					`HTTP error! status: ${response.status}`
-				);
+				throw new Error(`HTTP error! status: ${response.status}`);
 			}
-
 			const data = await response.json();
 
-			this.cache.set(searchTerm, {
-				data,
-				timestamp: Date.now(),
-			});
+			if (!this.isCurrentRequest(requestId, searchTerm)) return;
 
-			if (this.searchInput.value.trim() !== searchTerm) {
-				return;
-			}
-
-			this.displayResults(data, searchTerm);
+			this.cache.set(searchTerm, { data, timestamp: Date.now() });
+			this.displayResults(data);
 		} catch (error) {
-			if (error.name === 'AbortError') {
-				return;
-			}
+			if (!this.isCurrentRequest(requestId, searchTerm)) return;
 
-			this.showError(wzkb_live_search.strings.error_loading);
-		} finally {
-			this.hideSpinner();
-			if (this.abortController === controller) {
-				this.abortController = null;
-			}
+			this.endLoading();
+			const message = wzkb_live_search.strings.error_loading;
+			this.showMessage(message, 'wzkb-search-error');
+			this.announce(message);
 		}
+	}
+
+	isCurrentRequest(requestId, searchTerm) {
+		if (requestId !== this.requestId) return false;
+		if (this.searchInput.value.trim() !== searchTerm) {
+			this.clearResults();
+			return false;
+		}
+		return true;
+	}
+
+	endLoading() {
+		this.loading = false;
+		this.resultsContainer.classList.remove('wzkb-is-loading');
 	}
 
 	/**
 	 * Displays search results.
 	 *
 	 * @param {Object} data
-	 * @param {string} searchTerm
 	 */
-	displayResults(data, searchTerm) {
-		this.resultsContainer.innerHTML = '';
-		this.selectedIndex = -1;
+	displayResults(data) {
+		this.endLoading();
 
 		if (!data.results || !data.results.length) {
-			this.showNoResults();
+			this.showMessage(wzkb_live_search.strings.no_suggestions, 'wzkb-no-results');
 			this.announce(wzkb_live_search.strings.no_results);
 			return;
 		}
@@ -746,10 +699,7 @@ class WZKBSearchAutocomplete {
 			ul.appendChild(li);
 		});
 
-		this.resultsContainer.appendChild(ul);
-		this.positionResults();
-		this.resultsContainer.style.display = 'block';
-		this.searchInput.setAttribute('aria-expanded', 'true');
+		this.renderDropdown(ul);
 
 		const count = data.results.length;
 		const foundMessage = wzkb_live_search.strings.suggestions_found.replace(
@@ -757,36 +707,6 @@ class WZKBSearchAutocomplete {
 			count
 		);
 		this.announce(foundMessage);
-	}
-
-	/**
-	 * Shows "No results" message.
-	 */
-	showNoResults() {
-		const p = document.createElement('p');
-		p.className = 'wzkb-no-results';
-		p.textContent = wzkb_live_search.strings.no_suggestions;
-		this.resultsContainer.appendChild(p);
-		this.positionResults();
-		this.resultsContainer.style.display = 'block';
-		this.searchInput.setAttribute('aria-expanded', 'true');
-	}
-
-	/**
-	 * Shows an error message.
-	 *
-	 * @param {string} message
-	 */
-	showError(message) {
-		const p = document.createElement('p');
-		p.className = 'wzkb-search-error';
-		p.textContent = message;
-		this.resultsContainer.innerHTML = '';
-		this.resultsContainer.appendChild(p);
-		this.positionResults();
-		this.resultsContainer.style.display = 'block';
-		this.searchInput.setAttribute('aria-expanded', 'true');
-		this.announce(message);
 	}
 }
 

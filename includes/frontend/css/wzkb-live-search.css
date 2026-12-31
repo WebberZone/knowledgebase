@@ -31,24 +31,6 @@
 	border: 0 !important;
 }
 
-/* Loading spinner. */
-.wzkb-search-spinner {
-	display: none;
-	width: 16px;
-	height: 16px;
-	border: 2px solid rgba(34, 113, 177, 0.2);
-	border-top-color: var(--wzkb-spinner-color);
-	border-radius: 50%;
-	animation: wzkb-spin 0.8s linear infinite;
-	pointer-events: none;
-}
-
-@keyframes wzkb-spin {
-	to {
-		transform: rotate(360deg);
-	}
-}
-
 div.wzkb-autocomplete-results {
 	display: none;
 	position: absolute;
@@ -114,7 +96,12 @@ div.wzkb-autocomplete-results ul li:focus {
 	z-index: 1;
 }
 
-/* No-results and error messages. */
+div.wzkb-autocomplete-results.wzkb-is-loading .wzkb-results-list {
+	opacity: 0.7;
+}
+
+/* Loading, no-results and error messages. */
+div.wzkb-autocomplete-results p.wzkb-search-loading,
 div.wzkb-autocomplete-results p.wzkb-no-results,
 div.wzkb-autocomplete-results p.wzkb-search-error {
 	margin: 0;
