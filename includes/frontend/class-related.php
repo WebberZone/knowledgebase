@@ -396,8 +396,9 @@ class Related {
 				if ( $args['show_thumb'] ) {
 					$output .= wzkb_get_the_post_thumbnail(
 						array(
-							'post' => $post_id,
-							'size' => $args['thumb_size'],
+							'post'      => $post_id,
+							'size'      => $args['thumb_size'],
+							'link_text' => $title,
 						)
 					);
 				}

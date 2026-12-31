@@ -151,6 +151,7 @@ function wzkb_get_alert( $args = array(), $content = '' ) {
  *     @type string  $thumb_default Default thumbnail.
  *     @type string  $class         Thumbnail class.
  *     @type string  $thumb_size    Thumbnail size.
+ *     @type string  $link_text     Existing text in the same link.
  * }
  * @return string Image tag.
  */

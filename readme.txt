@@ -199,9 +199,45 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 3.4.1 =
 
+**Added**
+
+* Assign sections to existing or newly created products directly in the setup wizard.
+* [Pro] Use products from Markdown frontmatter in GitHub mappings when Multi-Product Mode is enabled.
+* [Pro] Markdown ZIP transfers include pending and scheduled articles, preserving future publication dates.
+* Filterable public search and related article providers for integrations.
+* Filterable setup wizard access and completion screens for integrations.
+* [Pro] Scoped Ask the Docs providers for integrations.
+* [Pro] Controls for integrations to restrict GitHub synchronization and report access.
+
+**Changed**
+
+* Simplified the setup wizard, including current article URL examples and relevant search, layout, and article settings.
+* Related articles now prioritize matches in the same product before showing matches from other products.
+* Excluded password-protected articles from related article suggestions.
+* [Pro] Renamed the Move Knowledge Base screen to Import and Export.
+* [Pro] Validated custom article permalink structures to require an article slug or ID.
+
+**Security**
+
+* [Pro] Hardened permissions for article rating tools and content gap exports and clearing.
+* [Pro] Scheduled articles with missing or expired publication dates are imported as drafts.
+
 **Fixed**
 
-* [Pro] GitHub repository mappings now offer Use products from frontmatter with Multi-Product Mode enabled, so one repository can supply multiple products.
+* Live search suggestions disappeared during requests or reopened after leaving the form.
+* Reopening cached live search suggestions was delayed, and searches without matches could show an empty list.
+* Related article thumbnails repeated the linked article title for screen readers.
+* Product cards used invalid list markup.
+* Screen readers could not identify some article settings fields or groups.
+* Setup wizard buttons had misaligned icons in WordPress 7.2.
+* The Sections list omitted nested sections or lost the selected product when searching.
+* Users with custom section management permissions could not access the section-product controls.
+* The setup wizard could overwrite unrelated settings or advance despite validation errors.
+* Pressing Enter in the setup wizard could return to the previous step.
+* The setup wizard was not consistently offered on fresh multisite installations.
+* Settings links specifying a tab could open the wrong tab.
+* Deleting Knowledge Base content on uninstall could leave articles and terms behind.
+* Uninstalling the free plugin could delete Pro's Ask the Docs question history.
 
 = 3.4.0 =
 
@@ -253,5 +289,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 3.4.0 =
-Adds feature controls, article lists, more flexible ordering and improved navigation. Pro includes more portable Knowledge Base transfers. Review your selected style after updating.
+= 3.4.1 =
+Improves setup, accessibility, live search, related articles, and uninstall cleanup. Pro also improves GitHub image imports and Markdown transfers. Update recommended.

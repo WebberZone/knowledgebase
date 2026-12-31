@@ -92,6 +92,7 @@ class Media_Handler {
 	 *     @type bool        $thumb_default_show Show default thumb if none found.
 	 *     @type int         $scan_images        Get related posts for a specific post ID.
 	 *     @type string      $class              Class of the thumbnail.
+	 *     @type string      $link_text          Existing text in the same link. Suppresses redundant alt and title text.
 	 * }
 	 * @return string  Image tag
 	 */
@@ -108,6 +109,7 @@ class Media_Handler {
 			'use_site_icon'      => true,
 			'class'              => self::$prefix . '_thumb',
 			'style'              => '',
+			'link_text'          => '',
 		);
 
 		// Parse incomming $args into an array and merge it with $defaults.
@@ -214,13 +216,23 @@ class Media_Handler {
 					$alt = $extracted_alt;
 				}
 
+				// A thumbnail beside text in the same link does not need generated alt text.
+				$link_text = trim( wp_specialchars_decode( (string) $args['link_text'], ENT_QUOTES ), " \f\n\r\t\v\0" );
+
 				// If empty alt then try to get the title of the attachment.
-				if ( empty( $alt ) && ! empty( $attachment_id ) ) {
+				if ( '' === $link_text && empty( $alt ) && ! empty( $attachment_id ) ) {
 					$alt = get_post_field( 'post_title', $attachment_id );
 				}
 
-				if ( empty( $alt ) ) {
+				if ( '' === $link_text && empty( $alt ) ) {
 					$alt = $alt_fallback ? $post_title : '';
+				}
+
+				if ( '' !== $link_text ) {
+					$alt_text = trim( wp_specialchars_decode( (string) $alt, ENT_QUOTES ), " \f\n\r\t\v\0" );
+					if ( '' === $alt_text || $link_text === $alt_text ) {
+						$alt = '';
+					}
 				}
 
 				/**
@@ -247,9 +259,9 @@ class Media_Handler {
 				/**
 				 * Filters the thumbnail title.
 				 *
-				 * @param string $post_title Thumbnail title attribute
+				 * @param string $post_title Thumbnail title attribute. Empty when the link already contains text.
 				 */
-				$attr['title'] = apply_filters( self::$prefix . '_thumb_title', $post_title );
+				$attr['title'] = apply_filters( self::$prefix . '_thumb_title', '' === $link_text ? $post_title : '' );
 
 				$attr['thumb_html']   = $args['thumb_html'];
 				$attr['thumb_width']  = $args['thumb_width'];
