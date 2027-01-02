@@ -7,6 +7,8 @@
 
 namespace WebberZone\Knowledge_Base\Frontend;
 
+use WebberZone\Knowledge_Base\Util\Helpers;
+
 if ( ! defined( 'WPINC' ) ) {
 	die;
 }
@@ -60,7 +62,7 @@ class Shortcodes {
 				}
 			}
 		}
-		$atts = shortcode_atts(
+		$atts = Helpers::sanitize_shortcode_atts(
 			array(
 				'category'     => false,
 				'product'      => false,
@@ -97,7 +99,7 @@ class Shortcodes {
 	 */
 	public static function search_form( $atts, $content = null ) {
 
-		$atts = shortcode_atts(
+		$atts = Helpers::sanitize_shortcode_atts(
 			array(
 				'echo' => false,
 			),
@@ -131,7 +133,7 @@ class Shortcodes {
 	 */
 	public static function breadcrumb( $atts, $content = null ) {
 
-		$atts = shortcode_atts(
+		$atts = Helpers::sanitize_shortcode_atts(
 			array(
 				'separator' => ' &raquo; ', // Separator.
 			),
@@ -168,7 +170,7 @@ class Shortcodes {
 			wp_enqueue_style( 'wz-knowledgebase-styles' );
 		}
 
-		$atts = shortcode_atts(
+		$atts = Helpers::sanitize_shortcode_atts(
 			array(
 				'type'  => 'primary',
 				'class' => 'alert',
@@ -208,7 +210,7 @@ class Shortcodes {
 			wp_enqueue_style( 'wz-knowledgebase-styles' );
 		}
 
-		$atts = shortcode_atts(
+		$atts = Helpers::sanitize_shortcode_atts(
 			array(
 				'numberposts' => 5,
 				'echo'        => false,
@@ -268,7 +270,7 @@ class Shortcodes {
 			}
 		}
 
-		$atts = shortcode_atts(
+		$atts = Helpers::sanitize_shortcode_atts(
 			array(
 				'heading_depth' => wzkb_get_option( 'toc_heading_depth', 4 ),
 				'min_headings'  => wzkb_get_option( 'toc_min_headings', 3 ),

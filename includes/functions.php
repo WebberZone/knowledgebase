@@ -116,10 +116,10 @@ function wzkb_get_alert( $args = array(), $content = '' ) {
 	ob_start();
 	?>
 
-	<div class="wzkb-alert <?php echo $class; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>" role="alert">
+	<div class="wzkb-alert <?php echo esc_attr( $class ); ?>" role="alert">
 	<?php
 		echo $args['text']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo do_shortcode( $content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo do_shortcode( wp_kses_post( (string) $content ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	?>
 	</div>
 
