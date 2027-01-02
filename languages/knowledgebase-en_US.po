@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: WebberZone\n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-28T07:34:16+00:00\n"
+"PO-Revision-Date: 2027-01-02T04:14:18+00:00\n"
 "POT-Creation-Date: 2026-03-24T14:18:45+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Knowledgebase\n"
@@ -46,32 +46,32 @@ msgstr ""
 msgid "https://webberzone.com"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:70
+#: includes/admin/class-admin-columns.php:71
 #: includes/admin/class-section-product-meta.php:83
 #: includes/admin/class-section-product-meta.php:133
-#: includes/admin/class-settings-wizard.php:571
-#: includes/admin/class-settings.php:1236
+#: includes/admin/class-settings-wizard.php:550
+#: includes/admin/class-settings.php:1249
 #: includes/blocks/build/products/index.js:1
 #: includes/blocks/src/products/edit.js:49
 #: includes/blocks/src/products/edit.js:91
 msgid "Product"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:234
+#: includes/admin/class-admin-columns.php:235
 msgid "All Products"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:394
+#: includes/admin/class-admin-columns.php:362
 msgid "Filter sections by product:"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:395
+#: includes/admin/class-admin-columns.php:363
 #: includes/widgets/class-products-widget.php:65
 #: includes/widgets/class-sections-widget.php:71
 msgid "Product:"
 msgstr ""
 
-#: includes/admin/class-admin-columns.php:396
+#: includes/admin/class-admin-columns.php:364
 msgid "Search sections..."
 msgstr ""
 
@@ -93,8 +93,8 @@ msgstr ""
 
 #: includes/admin/class-admin.php:212
 #: includes/admin/class-settings.php:533
-#: includes/admin/class-settings.php:578
-#: includes/admin/class-settings.php:1657
+#: includes/admin/class-settings.php:590
+#: includes/admin/class-settings.php:1670
 #: includes/blocks/build/products/index.js:1
 #: includes/blocks/src/products/edit.js:60
 #: includes/blocks/src/products/edit.js:117
@@ -102,12 +102,13 @@ msgid "Settings"
 msgstr ""
 
 #: includes/admin/class-admin.php:218
-#: includes/admin/class-settings-wizard.php:603
+#: includes/admin/class-settings-wizard.php:579
 msgid "Products"
 msgstr ""
 
 #: includes/admin/class-admin.php:224
-#: includes/admin/class-settings-wizard.php:605
+#: includes/admin/class-settings-wizard.php:581
+#: includes/frontend/class-article-context.php:58
 msgid "Sections"
 msgstr ""
 
@@ -157,7 +158,7 @@ msgid "Clear cache"
 msgstr ""
 
 #: includes/admin/class-admin.php:463
-#: includes/admin/class-settings-wizard.php:355
+#: includes/admin/class-settings-wizard.php:334
 msgid "Cancel"
 msgstr ""
 
@@ -195,7 +196,7 @@ msgstr ""
 
 #: includes/admin/class-admin.php:472
 #: includes/admin/class-plugin-importers.php:396
-#: includes/admin/class-settings-wizard.php:1267
+#: includes/admin/class-settings-wizard.php:1226
 msgid "Flush Permalinks"
 msgstr ""
 
@@ -204,7 +205,7 @@ msgid "Please enter a Personal Access Token first."
 msgstr ""
 
 #: includes/admin/class-admin.php:474
-#: includes/admin/class-settings.php:2114
+#: includes/admin/class-settings.php:2146
 msgid "Repository list refreshed."
 msgstr ""
 
@@ -307,7 +308,7 @@ msgid "Import"
 msgstr ""
 
 #: includes/admin/class-plugin-importers.php:141
-#: includes/admin/class-settings-wizard.php:345
+#: includes/admin/class-settings-wizard.php:324
 msgid "Importing…"
 msgstr ""
 
@@ -346,7 +347,7 @@ msgid "Plugin"
 msgstr ""
 
 #: includes/admin/class-plugin-importers.php:193
-#: includes/admin/class-settings.php:1337
+#: includes/admin/class-settings.php:1350
 msgid "Status"
 msgstr ""
 
@@ -385,7 +386,7 @@ msgstr ""
 #. translators: %d: number of articles
 #. translators: %d: Number of articles within a section.
 #: includes/admin/class-plugin-importers.php:277
-#: includes/frontend/class-display.php:821
+#: includes/frontend/class-display.php:826
 #, php-format
 msgid "%d article"
 msgid_plural "%d articles"
@@ -441,17 +442,17 @@ msgid "What would you like to do next?"
 msgstr ""
 
 #: includes/admin/class-plugin-importers.php:394
-#: includes/admin/class-settings-wizard.php:1265
+#: includes/admin/class-settings-wizard.php:1224
 msgid "Permalinks flushed"
 msgstr ""
 
 #: includes/admin/class-plugin-importers.php:394
-#: includes/admin/class-settings-wizard.php:1265
+#: includes/admin/class-settings-wizard.php:1224
 msgid "Permalink flush failed"
 msgstr ""
 
 #: includes/admin/class-plugin-importers.php:394
-#: includes/admin/class-settings-wizard.php:1265
+#: includes/admin/class-settings-wizard.php:1224
 msgid "Error flushing permalinks."
 msgstr ""
 
@@ -460,7 +461,7 @@ msgid "Apply new URL structure"
 msgstr ""
 
 #: includes/admin/class-plugin-importers.php:403
-#: includes/admin/class-settings-wizard.php:1307
+#: includes/admin/class-settings-wizard.php:1266
 msgid "Configure settings"
 msgstr ""
 
@@ -493,7 +494,7 @@ msgid "Check imported categories"
 msgstr ""
 
 #: includes/admin/class-plugin-importers.php:432
-#: includes/admin/class-settings-wizard.php:1271
+#: includes/admin/class-settings-wizard.php:1230
 msgid "Visit Knowledge Base"
 msgstr ""
 
@@ -523,63 +524,63 @@ msgstr ""
 msgid "Articles %1$d+ — imported: %2$d, skipped: %3$d"
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:159
+#: includes/admin/class-product-section-selector.php:163
 msgid "Product-aware Sections"
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:184
+#: includes/admin/class-product-section-selector.php:188
 msgid "Search products"
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:191
-#: includes/admin/class-product-section-selector.php:682
+#: includes/admin/class-product-section-selector.php:195
+#: includes/admin/class-product-section-selector.php:655
 msgid "Search products…"
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:196
+#: includes/admin/class-product-section-selector.php:200
 msgid "Loading products…"
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:201
+#: includes/admin/class-product-section-selector.php:205
 msgid "Select one or more products to load their sections."
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:207
+#: includes/admin/class-product-section-selector.php:211
 msgid "JavaScript is required to manage product-aware sections in the classic editor."
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:675
+#: includes/admin/class-product-section-selector.php:648
 msgid "Knowledge Base Sections"
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:676
+#: includes/admin/class-product-section-selector.php:649
 msgid "Select a product to load its sections."
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:677
+#: includes/admin/class-product-section-selector.php:650
 msgid "No sections match the selected products."
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:678
+#: includes/admin/class-product-section-selector.php:651
 msgid "Loading sections…"
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:679
+#: includes/admin/class-product-section-selector.php:652
 msgid "Sections without a product"
 msgstr ""
 
 #. translators: %s: Product name.
-#: includes/admin/class-product-section-selector.php:681
+#: includes/admin/class-product-section-selector.php:654
 #, php-format
 msgid "%s sections"
 msgstr ""
 
-#: includes/admin/class-product-section-selector.php:683
+#: includes/admin/class-product-section-selector.php:656
 msgid "No products match your search."
 msgstr ""
 
 #. translators: 1: shown count. 2: total count.
-#: includes/admin/class-product-section-selector.php:685
+#: includes/admin/class-product-section-selector.php:658
 #, php-format
 msgid "Showing first %1$s products out of %2$s. Refine your search."
 msgstr ""
@@ -695,7 +696,6 @@ msgstr ""
 
 #: includes/admin/class-section-product-meta.php:85
 #: includes/admin/class-section-product-meta.php:136
-#: includes/admin/class-settings-wizard.php:769
 msgid "— Select Product —"
 msgstr ""
 
@@ -704,342 +704,357 @@ msgstr ""
 msgid "Select the product this section belongs to."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:141
+#: includes/admin/class-settings-wizard.php:131
 msgid "Knowledge Base Setup"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:142
+#: includes/admin/class-settings-wizard.php:132
 msgid "Welcome to Knowledge Base! Choose your structure and section display before configuring the rest of the wizard."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:146
-#: includes/admin/class-settings.php:747
+#: includes/admin/class-settings-wizard.php:136
+#: includes/admin/class-settings.php:759
 msgid "Permalinks"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:147
-msgid "Set the URL slugs for your knowledge base. Flush permalinks after saving if you see 404 errors."
+#. translators: %s: example article URL or permalink pattern.
+#: includes/admin/class-settings-wizard.php:139
+#, php-format
+msgid "Current article URL pattern: %s. The Knowledge Base slug is the shared URL base. Leaving it blank removes the dedicated archive. URL changes apply after saving."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:151
+#: includes/admin/class-settings-wizard.php:145
 msgid "Display Options"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:152
+#: includes/admin/class-settings-wizard.php:146
 msgid "Customize how the knowledge base looks and which metadata is visible."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:156
-msgid "Pro Features"
+#: includes/admin/class-settings-wizard.php:150
+msgid "Search and Article Features"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:157
-msgid "Unlock premium features like ratings and the help widget. Configure the essentials here before diving deeper."
+#: includes/admin/class-settings-wizard.php:151
+msgid "Choose how readers find and use your documentation."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:161
+#: includes/admin/class-settings-wizard.php:155
 msgid "Content Structure"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:162
+#: includes/admin/class-settings-wizard.php:156
 msgid "Create the products and sections that will organise your articles. You can add more and create subsections from the admin after setup."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:167
-#: includes/admin/class-settings-wizard.php:1194
+#: includes/admin/class-settings-wizard.php:161
+#: includes/admin/class-settings-wizard.php:1148
 msgid "Sample Content"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:168
+#: includes/admin/class-settings-wizard.php:162
 msgid "Import sample sections and articles so you can explore the knowledge base straight away. You can delete this content at any time."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:212
+#: includes/admin/class-settings-wizard.php:206
 msgid "Knowledge Base Setup Wizard"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:213
+#: includes/admin/class-settings-wizard.php:207
 msgid "Setup Wizard"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:214
+#: includes/admin/class-settings-wizard.php:208
 msgid "Next Step"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:215
+#: includes/admin/class-settings-wizard.php:209
 msgid "Previous Step"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:216
+#: includes/admin/class-settings-wizard.php:210
 msgid "Finish Setup"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:217
+#: includes/admin/class-settings-wizard.php:211
 msgid "Skip Wizard"
 msgstr ""
 
 #. translators: %s: Search query.
-#: includes/admin/class-settings-wizard.php:219
+#: includes/admin/class-settings-wizard.php:213
+#: includes/admin/class-settings.php:555
 #, php-format
 msgid "No results found for \"%s\""
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:220
+#: includes/admin/class-settings-wizard.php:214
 msgid "Setup Wizard Steps"
 msgstr ""
 
 #. translators: %1$d: Current step number, %2$d: Total number of steps
-#: includes/admin/class-settings-wizard.php:222
+#: includes/admin/class-settings-wizard.php:216
 #, php-format
 msgid "Step %1$d of %2$d"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:223
+#: includes/admin/class-settings-wizard.php:217
 msgid "Setup Complete!"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:224
+#: includes/admin/class-settings-wizard.php:218
 msgid "Your Knowledge Base has been configured successfully. You can now start organizing your documentation."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:225
+#: includes/admin/class-settings-wizard.php:219
 msgid "Go to Settings"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:261
+#: includes/admin/class-settings-wizard.php:240
 msgid "Welcome to Knowledge Base! Would you like to run the setup wizard to configure the plugin?"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:263
+#: includes/admin/class-settings-wizard.php:242
 msgid "Run Setup Wizard"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:346
+#: includes/admin/class-settings-wizard.php:325
 msgid "Imported"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:347
+#: includes/admin/class-settings-wizard.php:326
 msgid "Import failed."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:348
+#: includes/admin/class-settings-wizard.php:327
 msgid "Deleting…"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:349
+#: includes/admin/class-settings-wizard.php:328
 msgid "Deleted"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:350
+#: includes/admin/class-settings-wizard.php:329
 msgid "Delete failed."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:351
-#: includes/admin/class-settings-wizard.php:697
-#: includes/admin/class-settings-wizard.php:1203
+#: includes/admin/class-settings-wizard.php:330
+#: includes/admin/class-settings-wizard.php:673
+#: includes/admin/class-settings-wizard.php:1157
 msgid "Delete Sample Content"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:352
+#: includes/admin/class-settings-wizard.php:331
 msgid "Are you sure you want to delete all sample content? This cannot be undone."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:353
+#: includes/admin/class-settings-wizard.php:332
 msgid "Delete the sample content?"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:354
+#: includes/admin/class-settings-wizard.php:333
 msgid "Delete sample content"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:356
-#: includes/admin/class-settings-wizard.php:1199
+#: includes/admin/class-settings-wizard.php:335
+#: includes/admin/class-settings-wizard.php:1153
 msgid "Import sample articles and sections via the setup wizard to explore the knowledge base. Use this button to remove them at any time."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:508
-#: includes/admin/class-settings-wizard.php:566
+#: includes/admin/class-settings-wizard.php:487
+#: includes/admin/class-settings-wizard.php:545
 msgid "Existing"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:509
-#: includes/admin/class-settings-wizard.php:567
+#: includes/admin/class-settings-wizard.php:488
+#: includes/admin/class-settings-wizard.php:546
 msgid "Name"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:510
-#: includes/admin/class-settings-wizard.php:568
+#: includes/admin/class-settings-wizard.php:489
+#: includes/admin/class-settings-wizard.php:547
 msgid "Slug"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:511
-#: includes/admin/class-settings-wizard.php:569
+#: includes/admin/class-settings-wizard.php:490
+#: includes/admin/class-settings-wizard.php:548
 msgid "Description"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:512
-#: includes/admin/class-settings-wizard.php:573
+#: includes/admin/class-settings-wizard.php:491
+#: includes/admin/class-settings-wizard.php:552
 msgid "Actions"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:520
+#: includes/admin/class-settings-wizard.php:499
 msgid "Add another product"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:581
+#: includes/admin/class-settings-wizard.php:560
 msgid "Add another section"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:606
-msgid "Assign sections to products from Knowledge Base → Sections after the wizard."
+#: includes/admin/class-settings-wizard.php:582
+msgid "Choose a product for each section. Products you name above appear in the Product list."
 msgstr ""
 
 #. translators: 1: product count 2: section count 3: article count
-#: includes/admin/class-settings-wizard.php:633
+#: includes/admin/class-settings-wizard.php:609
 #, php-format
 msgid "Creates %1$d products, %2$d sections (2 per product), and %3$d articles (2 per section)."
 msgstr ""
 
 #. translators: 1: section count 2: article count
-#: includes/admin/class-settings-wizard.php:641
+#: includes/admin/class-settings-wizard.php:617
 #, php-format
 msgid "Creates %1$d sections and %2$d articles (2 per section)."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:650
+#: includes/admin/class-settings-wizard.php:626
 msgid "Preview content"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:693
+#: includes/admin/class-settings-wizard.php:669
 msgid "Import Sample Content"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:736
+#: includes/admin/class-settings-wizard.php:712
 msgid "— New —"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:769
-msgid "— Select Section —"
+#: includes/admin/class-settings-wizard.php:744
+msgid "Parent section"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:779
+#: includes/admin/class-settings-wizard.php:744
+msgid "Product for this section"
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:745
+msgid "— Select —"
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:747
+msgid "Unassigned"
+msgstr ""
+
+#: includes/admin/class-settings-wizard.php:758
 msgid "Remove"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1120
-#: includes/admin/class-settings-wizard.php:1221
-#: includes/admin/class-settings-wizard.php:1238
-#: includes/admin/class-settings.php:2100
+#: includes/admin/class-settings-wizard.php:1074
+#: includes/admin/class-settings-wizard.php:1175
+#: includes/admin/class-settings-wizard.php:1192
+#: includes/admin/class-settings.php:2132
 msgid "Insufficient permissions."
 msgstr ""
 
 #. translators: 1: number of articles deleted 2: number of terms deleted
-#: includes/admin/class-settings-wizard.php:1175
+#: includes/admin/class-settings-wizard.php:1129
 #, php-format
 msgid "Deleted %1$d articles and %2$d sections/products."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1197
+#: includes/admin/class-settings-wizard.php:1151
 msgid "Sample articles, sections, and products created by the setup wizard are present on this site."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1226
+#: includes/admin/class-settings-wizard.php:1180
 msgid "Sample content imported successfully."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1243
+#: includes/admin/class-settings-wizard.php:1197
 msgid "Permalinks flushed successfully."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1277
+#: includes/admin/class-settings-wizard.php:1236
 msgid "Next Steps:"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1277
+#: includes/admin/class-settings-wizard.php:1236
 msgid "Start by creating products to organize your knowledge base content."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1277
+#: includes/admin/class-settings-wizard.php:1236
 msgid "Create sections to categorize your articles and improve navigation."
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1285
+#: includes/admin/class-settings-wizard.php:1244
 msgid "Create your first product"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1287
+#: includes/admin/class-settings-wizard.php:1246
 msgid "Organize content by products"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1293
+#: includes/admin/class-settings-wizard.php:1252
 msgid "Add sections"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1295
+#: includes/admin/class-settings-wizard.php:1254
 msgid "Create categories for articles"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1300
+#: includes/admin/class-settings-wizard.php:1259
 msgid "Create your first article"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1302
+#: includes/admin/class-settings-wizard.php:1261
 msgid "Add helpful content"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1309
+#: includes/admin/class-settings-wizard.php:1268
 msgid "Customize display and behavior"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1315
+#: includes/admin/class-settings-wizard.php:1274
 msgid "Pro Features Available"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1320
+#: includes/admin/class-settings-wizard.php:1279
 msgid "Customize Permalinks"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1322
+#: includes/admin/class-settings-wizard.php:1281
 msgid "Optimize URL structure"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1331
+#: includes/admin/class-settings-wizard.php:1290
 msgid "Configure Article Rating"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1333
+#: includes/admin/class-settings-wizard.php:1292
 msgid "Set up article feedback"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1339
+#: includes/admin/class-settings-wizard.php:1298
 msgid "Configure Help Widget"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1347
+#: includes/admin/class-settings-wizard.php:1306
 msgid "Helpful Resources"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1352
+#: includes/admin/class-settings-wizard.php:1311
 msgid "Documentation"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1354
+#: includes/admin/class-settings-wizard.php:1313
 msgid "Read the plugin manual"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1359
+#: includes/admin/class-settings-wizard.php:1318
 msgid "Tools Page"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1361
+#: includes/admin/class-settings-wizard.php:1320
 msgid "Maintenance and debugging"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1366
+#: includes/admin/class-settings-wizard.php:1325
 msgid "Support Forum"
 msgstr ""
 
-#: includes/admin/class-settings-wizard.php:1368
+#: includes/admin/class-settings-wizard.php:1327
 msgid "Get help from the community"
 msgstr ""
 
@@ -1058,8 +1073,8 @@ msgstr ""
 
 #: includes/admin/class-settings.php:532
 #: includes/admin/class-settings.php:534
-#: includes/admin/class-settings.php:577
-#: includes/admin/class-settings.php:1723
+#: includes/admin/class-settings.php:589
+#: includes/admin/class-settings.php:1736
 #: includes/blocks/build/kb/index.js:1
 #: includes/blocks/src/kb/edit.js:134
 msgid "Knowledge Base Settings"
@@ -1126,1059 +1141,1099 @@ msgstr ""
 msgid "Remove item"
 msgstr ""
 
-#: includes/admin/class-settings.php:595
+#: includes/admin/class-settings.php:552
+msgid "New Item"
+msgstr ""
+
+#: includes/admin/class-settings.php:553
+msgid "Required"
+msgstr ""
+
+#: includes/admin/class-settings.php:556
+msgid "Search settings"
+msgstr ""
+
+#: includes/admin/class-settings.php:557
+msgid "No settings found. Try a different search term."
+msgstr ""
+
+#: includes/admin/class-settings.php:558
+msgid "Clear search"
+msgstr ""
+
+#. translators: %d: Number of settings.
+#: includes/admin/class-settings.php:560
+#, php-format
+msgid "%d setting found."
+msgstr ""
+
+#. translators: %d: Number of settings.
+#: includes/admin/class-settings.php:562
+#, php-format
+msgid "%d settings found."
+msgstr ""
+
+#: includes/admin/class-settings.php:563
+msgid "matching settings"
+msgstr ""
+
+#: includes/admin/class-settings.php:607
 msgid "Features"
 msgstr ""
 
-#: includes/admin/class-settings.php:596
+#: includes/admin/class-settings.php:608
 #: includes/admin/class-tools-page.php:246
 msgid "General"
 msgstr ""
 
-#: includes/admin/class-settings.php:597
+#: includes/admin/class-settings.php:609
 msgid "Output"
 msgstr ""
 
-#: includes/admin/class-settings.php:598
+#: includes/admin/class-settings.php:610
 msgid "Styles"
 msgstr ""
 
-#: includes/admin/class-settings.php:599
-#: includes/admin/class-settings.php:1373
+#: includes/admin/class-settings.php:611
+#: includes/admin/class-settings.php:1386
 msgid "Article Rating"
 msgstr ""
 
-#: includes/admin/class-settings.php:600
-#: includes/admin/class-settings.php:1428
+#: includes/admin/class-settings.php:612
+#: includes/admin/class-settings.php:1441
 msgid "Help Widget"
 msgstr ""
 
-#: includes/admin/class-settings.php:604
+#: includes/admin/class-settings.php:616
 msgid "GitHub"
 msgstr ""
 
-#: includes/admin/class-settings.php:668
+#: includes/admin/class-settings.php:680
 msgid "Blocks"
 msgstr ""
 
-#: includes/admin/class-settings.php:669
+#: includes/admin/class-settings.php:681
 msgid "Block Patterns"
 msgstr ""
 
-#: includes/admin/class-settings.php:670
+#: includes/admin/class-settings.php:682
 msgid "Classic Widgets"
 msgstr ""
 
-#: includes/admin/class-settings.php:671
+#: includes/admin/class-settings.php:683
 msgid "Knowledge Base REST API"
 msgstr ""
 
-#: includes/admin/class-settings.php:672
+#: includes/admin/class-settings.php:684
 msgid "WordPress Abilities API"
 msgstr ""
 
-#: includes/admin/class-settings.php:676
-#: includes/admin/class-settings.php:1167
-#: includes/admin/class-settings.php:1739
+#: includes/admin/class-settings.php:688
+#: includes/admin/class-settings.php:1180
+#: includes/admin/class-settings.php:1752
 msgid "GitHub Integration"
 msgstr ""
 
-#: includes/admin/class-settings.php:677
+#: includes/admin/class-settings.php:689
 msgid "Ask the Docs"
 msgstr ""
 
-#: includes/admin/class-settings.php:681
+#: includes/admin/class-settings.php:693
 msgid "Dynamic Knowledge Base blocks will stop rendering when disabled. Their content remains saved."
 msgstr ""
 
-#: includes/admin/class-settings.php:682
+#: includes/admin/class-settings.php:694
 msgid "Hide Knowledge Base patterns from the inserter. Existing copies are unchanged."
 msgstr ""
 
-#: includes/admin/class-settings.php:683
+#: includes/admin/class-settings.php:695
 msgid "Stop displaying Knowledge Base classic widgets without deleting their settings."
 msgstr ""
 
-#: includes/admin/class-settings.php:684
+#: includes/admin/class-settings.php:696
 msgid "Disable the Knowledge Base REST endpoints used by external clients. The multi-product editor keeps its signed-in sections endpoint. GitHub and Ask the Docs have separate switches."
 msgstr ""
 
-#: includes/admin/class-settings.php:685
+#: includes/admin/class-settings.php:697
 msgid "Unload the Ask the Docs module. It keeps its settings and still requires Enable Ask the Docs to answer questions after you turn the module back on."
 msgstr ""
 
-#: includes/admin/class-settings.php:692
+#: includes/admin/class-settings.php:704
 msgid "Editor and Display"
 msgstr ""
 
-#: includes/admin/class-settings.php:693
+#: includes/admin/class-settings.php:705
 msgid "APIs"
 msgstr ""
 
-#: includes/admin/class-settings.php:694
+#: includes/admin/class-settings.php:706
 msgid "Pro Integrations"
 msgstr ""
 
-#: includes/admin/class-settings.php:729
+#: includes/admin/class-settings.php:741
 msgid "Enable Multi-Product Mode"
 msgstr ""
 
-#: includes/admin/class-settings.php:730
+#: includes/admin/class-settings.php:742
 msgid "Enable this option to use a dedicated “Products” menu to organize your knowledge base articles and sections by product. This system allows you to assign each article or section to one or more products, making it easier to manage documentation for different software, hardware, or service lines. If your knowledge base does not need this level of organization, you can leave this option disabled."
 msgstr ""
 
-#: includes/admin/class-settings.php:739
+#: includes/admin/class-settings.php:751
 msgid "Use Knowledge Base as Homepage"
 msgstr ""
 
-#: includes/admin/class-settings.php:740
+#: includes/admin/class-settings.php:752
 msgid "Enable this option to display the Knowledge Base on the site homepage. The Knowledge Base URL will serve as the homepage, and the Knowledge Base archive URL will redirect to it."
 msgstr ""
 
-#: includes/admin/class-settings.php:748
+#: includes/admin/class-settings.php:760
 msgid "The following settings affect the permalinks of the knowledge base. These are set when registering the custom post type and taxonomy. Please visit the Permalinks page in the Settings menu to refresh permalinks if you get 404 errors."
 msgstr ""
 
-#: includes/admin/class-settings.php:753
+#: includes/admin/class-settings.php:765
 msgid "Knowledge Base slug"
 msgstr ""
 
-#: includes/admin/class-settings.php:754
+#: includes/admin/class-settings.php:766
 msgid "This will set the opening path of the URL of the knowledge base and is set when registering the custom post type"
 msgstr ""
 
-#: includes/admin/class-settings.php:761
+#: includes/admin/class-settings.php:773
 msgid "Product slug"
 msgstr ""
 
-#: includes/admin/class-settings.php:762
+#: includes/admin/class-settings.php:774
 msgid "This slug forms part of the URL for product pages when Multi-Product Mode is enabled. The value is used when registering the custom taxonomy."
 msgstr ""
 
-#: includes/admin/class-settings.php:769
+#: includes/admin/class-settings.php:781
 msgid "Section slug"
 msgstr ""
 
-#: includes/admin/class-settings.php:770
+#: includes/admin/class-settings.php:782
 msgid "Each section is a section of the knowledge base. This setting is used when registering the custom section and forms a part of the URL when browsing section archives"
 msgstr ""
 
-#: includes/admin/class-settings.php:777
+#: includes/admin/class-settings.php:789
 msgid "Tags slug"
 msgstr ""
 
-#: includes/admin/class-settings.php:778
+#: includes/admin/class-settings.php:790
 msgid "Each article can have multiple tags. This setting is used when registering the custom tag and forms a part of the URL when browsing tag archives"
 msgstr ""
 
-#: includes/admin/class-settings.php:785
+#: includes/admin/class-settings.php:797
 msgid "Article Permalink Structure"
 msgstr ""
 
-#: includes/admin/class-settings.php:786
-msgid "Structure for article URLs. Leave empty to use default which is the \"Knowledge Base slug/%postname%\"."
-msgstr ""
-
-#: includes/admin/class-settings.php:794
-msgid "Performance"
-msgstr ""
-
-#: includes/admin/class-settings.php:800
-msgid "Enable cache"
-msgstr ""
-
-#: includes/admin/class-settings.php:801
-msgid "Cache the output of the queries to speed up retrieval of the knowledgebase. Recommended for large knowledge bases"
+#: includes/admin/class-settings.php:798
+msgid "Leave blank to use the Knowledge Base slug followed by the article slug. Use %postname% alone for root-level articles, or include %postname% or %post_id% in a custom structure."
 msgstr ""
 
 #: includes/admin/class-settings.php:807
-msgid "Cache Time"
-msgstr ""
-
-#: includes/admin/class-settings.php:808
-msgid "How long should the knowledge base be cached for. Default is 1 day."
-msgstr ""
-
-#: includes/admin/class-settings.php:812
-msgid "No expiry"
+msgid "Performance"
 msgstr ""
 
 #: includes/admin/class-settings.php:813
-msgid "1 Hour"
+msgid "Enable cache"
 msgstr ""
 
 #: includes/admin/class-settings.php:814
-msgid "6 Hours"
-msgstr ""
-
-#: includes/admin/class-settings.php:815
-msgid "12 Hours"
-msgstr ""
-
-#: includes/admin/class-settings.php:816
-msgid "1 Day"
-msgstr ""
-
-#: includes/admin/class-settings.php:817
-msgid "3 Days"
-msgstr ""
-
-#: includes/admin/class-settings.php:818
-msgid "1 Week"
-msgstr ""
-
-#: includes/admin/class-settings.php:819
-msgid "2 Weeks"
+msgid "Cache the output of the queries to speed up retrieval of the knowledgebase. Recommended for large knowledge bases"
 msgstr ""
 
 #: includes/admin/class-settings.php:820
-msgid "30 Days"
+msgid "Cache Time"
 msgstr ""
 
 #: includes/admin/class-settings.php:821
-msgid "60 Days"
+msgid "How long should the knowledge base be cached for. Default is 1 day."
 msgstr ""
 
-#: includes/admin/class-settings.php:822
-msgid "90 Days"
+#: includes/admin/class-settings.php:825
+msgid "No expiry"
 msgstr ""
 
-#: includes/admin/class-settings.php:823
-msgid "1 Year"
+#: includes/admin/class-settings.php:826
+msgid "1 Hour"
+msgstr ""
+
+#: includes/admin/class-settings.php:827
+msgid "6 Hours"
+msgstr ""
+
+#: includes/admin/class-settings.php:828
+msgid "12 Hours"
 msgstr ""
 
 #: includes/admin/class-settings.php:829
-msgid "Uninstall options"
+msgid "1 Day"
+msgstr ""
+
+#: includes/admin/class-settings.php:830
+msgid "3 Days"
+msgstr ""
+
+#: includes/admin/class-settings.php:831
+msgid "1 Week"
+msgstr ""
+
+#: includes/admin/class-settings.php:832
+msgid "2 Weeks"
+msgstr ""
+
+#: includes/admin/class-settings.php:833
+msgid "30 Days"
+msgstr ""
+
+#: includes/admin/class-settings.php:834
+msgid "60 Days"
+msgstr ""
+
+#: includes/admin/class-settings.php:835
+msgid "90 Days"
 msgstr ""
 
 #: includes/admin/class-settings.php:836
+msgid "1 Year"
+msgstr ""
+
+#: includes/admin/class-settings.php:842
+msgid "Uninstall options"
+msgstr ""
+
+#: includes/admin/class-settings.php:849
 msgid "Delete options on uninstall"
 msgstr ""
 
-#: includes/admin/class-settings.php:837
+#: includes/admin/class-settings.php:850
 msgid "Check this box to delete the settings on this page when the plugin is deleted via the Plugins page in your WordPress Admin"
 msgstr ""
 
-#: includes/admin/class-settings.php:843
+#: includes/admin/class-settings.php:856
 msgid "Delete all content on uninstall"
 msgstr ""
 
-#: includes/admin/class-settings.php:844
+#: includes/admin/class-settings.php:857
 msgid "Check this box to delete all the posts, categories and tags created by the plugin. There is no way to restore the data if you choose this option"
 msgstr ""
 
-#: includes/admin/class-settings.php:850
+#: includes/admin/class-settings.php:863
 msgid "Feed options"
 msgstr ""
 
-#: includes/admin/class-settings.php:857
+#: includes/admin/class-settings.php:870
 msgid "Include in feed"
 msgstr ""
 
-#: includes/admin/class-settings.php:858
+#: includes/admin/class-settings.php:871
 msgid "Adds the knowledge base articles to the main RSS feed for your site"
 msgstr ""
 
-#: includes/admin/class-settings.php:864
+#: includes/admin/class-settings.php:877
 msgid "Disable KB feed"
 msgstr ""
 
 #. translators: 1: Opening link tag, 2: Closing link tag.
-#: includes/admin/class-settings.php:866
+#: includes/admin/class-settings.php:879
 #, php-format
 msgid "The knowledge base articles have a default feed. This option will disable the feed. You might need to %1$srefresh your permalinks%2$s when changing this option."
 msgstr ""
 
-#: includes/admin/class-settings.php:896
+#: includes/admin/class-settings.php:909
 msgid "Knowledge base title"
 msgstr ""
 
-#: includes/admin/class-settings.php:897
+#: includes/admin/class-settings.php:910
 msgid "This will be displayed as the archive title and in other relevant places."
 msgstr ""
 
-#: includes/admin/class-settings.php:904
+#: includes/admin/class-settings.php:917
 msgid "First section level"
 msgstr ""
 
-#: includes/admin/class-settings.php:905
-msgid "Knowledge Base supports an unlimited hierarchy of sections. Set to 1 if using multi-product mode (with sections as the first level for each product). Set to 2 for traditional mode (top-level sections as product categories). This determines which section level is displayed in the grid layout. The default is 2, which was the behavior before version 3.0."
+#: includes/admin/class-settings.php:918
+msgid "Choose which section level appears in the grid. Use 1 when the top-level sections belong to each product, or 2 when the top-level sections are product categories. Switching Multi-Product Mode keeps this value. Review it if you change how your sections are organized."
 msgstr ""
 
-#: includes/admin/class-settings.php:914
+#: includes/admin/class-settings.php:927
 msgid "Use stored order"
 msgstr ""
 
-#: includes/admin/class-settings.php:915
+#: includes/admin/class-settings.php:928
 msgid "Sort articles by menu order and sections and products by their saved positions, lowest first. Articles with the same order sort by title. Sections and products without positions appear last."
 msgstr ""
 
-#: includes/admin/class-settings.php:921
+#: includes/admin/class-settings.php:934
 #: includes/blocks/build/kb/index.js:1
 #: includes/blocks/src/kb/edit.js:164
 msgid "Show article count"
 msgstr ""
 
-#: includes/admin/class-settings.php:922
+#: includes/admin/class-settings.php:935
 msgid "If selected, the number of articles will be displayed in an orange circle next to the header. You can override the color by styling wzkb_section_count"
 msgstr ""
 
-#: includes/admin/class-settings.php:928
+#: includes/admin/class-settings.php:941
 #: includes/blocks/build/kb/index.js:1
 #: includes/blocks/src/kb/edit.js:177
 msgid "Show excerpt"
 msgstr ""
 
-#: includes/admin/class-settings.php:929
+#: includes/admin/class-settings.php:942
 msgid "Select to include the post excerpt after the article link"
 msgstr ""
 
-#: includes/admin/class-settings.php:935
+#: includes/admin/class-settings.php:948
 #: includes/blocks/build/kb/index.js:1
 #: includes/blocks/src/kb/edit.js:187
 msgid "Link section title"
 msgstr ""
 
-#: includes/admin/class-settings.php:936
+#: includes/admin/class-settings.php:949
 msgid "If selected, the title of each knowledge base section will link to its own page."
 msgstr ""
 
-#: includes/admin/class-settings.php:942
+#: includes/admin/class-settings.php:955
 #: includes/blocks/build/kb/index.js:1
 #: includes/blocks/src/kb/edit.js:208
 msgid "Show empty sections"
 msgstr ""
 
-#: includes/admin/class-settings.php:943
+#: includes/admin/class-settings.php:956
 msgid "If selected, sections with no articles will also be displayed"
 msgstr ""
 
-#: includes/admin/class-settings.php:949
+#: includes/admin/class-settings.php:962
 #: includes/blocks/build/kb/index.js:1
 #: includes/blocks/src/kb/edit.js:150
 msgid "Max articles per section"
 msgstr ""
 
-#: includes/admin/class-settings.php:950
+#: includes/admin/class-settings.php:963
 msgid "Enter the number of articles that should be displayed in each section when viewing the knowledge base. Use -1 to display all articles (no limit). Once this limit is reached, the footer displays a \"more link\" to view the category."
 msgstr ""
 
-#: includes/admin/class-settings.php:959
+#: includes/admin/class-settings.php:972
 msgid "Show sidebar"
 msgstr ""
 
-#: includes/admin/class-settings.php:960
+#: includes/admin/class-settings.php:973
 msgid "Add the sidebar of your theme to the built-in templates for archives, sections, and search. This will not work with Block Themes. You will need to select an appropriate block template if you are using a block theme."
 msgstr ""
 
-#: includes/admin/class-settings.php:966
+#: includes/admin/class-settings.php:979
 msgid "Show related articles"
 msgstr ""
 
-#: includes/admin/class-settings.php:967
+#: includes/admin/class-settings.php:980
 msgid "Add related articles at the bottom of the knowledge base article. Only works when using the inbuilt template."
 msgstr ""
 
-#: includes/admin/class-settings.php:973
-#: includes/blocks/class-blocks.php:711
+#: includes/admin/class-settings.php:986
+#: includes/blocks/class-blocks.php:719
 msgid "Search"
 msgstr ""
 
-#: includes/admin/class-settings.php:979
+#: includes/admin/class-settings.php:992
 msgid "Enable live search"
 msgstr ""
 
-#: includes/admin/class-settings.php:980
+#: includes/admin/class-settings.php:993
 msgid "Show real-time search suggestions as the visitor types in the knowledge base search form."
 msgstr ""
 
-#: includes/admin/class-settings.php:986
-#: includes/frontend/class-shortcodes.php:265
+#: includes/admin/class-settings.php:999
+#: includes/frontend/class-shortcodes.php:277
 #: includes/frontend/class-toc.php:179
 #: includes/frontend/class-toc.php:255
 msgid "Table of Contents"
 msgstr ""
 
-#: includes/admin/class-settings.php:992
+#: includes/admin/class-settings.php:1005
 msgid "Show table of contents"
 msgstr ""
 
-#: includes/admin/class-settings.php:993
+#: includes/admin/class-settings.php:1006
 msgid "Auto-generate a table of contents from headings in article content. Only displays when there are sufficient headings."
 msgstr ""
 
-#: includes/admin/class-settings.php:999
+#: includes/admin/class-settings.php:1012
 msgid "TOC heading depth"
 msgstr ""
 
-#: includes/admin/class-settings.php:1000
+#: includes/admin/class-settings.php:1013
 msgid "Maximum heading level to include in the table of contents. 2 includes only H2; 3 includes H2 and H3, and so on."
 msgstr ""
 
-#: includes/admin/class-settings.php:1009
+#: includes/admin/class-settings.php:1022
 msgid "Minimum headings for TOC"
 msgstr ""
 
-#: includes/admin/class-settings.php:1010
+#: includes/admin/class-settings.php:1023
 msgid "Minimum number of headings required before the table of contents is displayed."
 msgstr ""
 
-#: includes/admin/class-settings.php:1019
+#: includes/admin/class-settings.php:1032
 msgid "TOC title"
 msgstr ""
 
-#: includes/admin/class-settings.php:1020
+#: includes/admin/class-settings.php:1033
 msgid "Title displayed above the table of contents. Leave empty to hide the title."
 msgstr ""
 
-#: includes/admin/class-settings.php:1026
+#: includes/admin/class-settings.php:1039
 msgid "Show floating table of contents"
 msgstr ""
 
-#: includes/admin/class-settings.php:1027
+#: includes/admin/class-settings.php:1040
 msgid "Display a sticky/floating TOC panel that follows the reader as they scroll through a KB article. Highlights the active section automatically."
 msgstr ""
 
-#: includes/admin/class-settings.php:1034
+#: includes/admin/class-settings.php:1047
 msgid "Floating TOC position"
 msgstr ""
 
-#: includes/admin/class-settings.php:1035
+#: includes/admin/class-settings.php:1048
 msgid "Side of the viewport where the floating TOC panel is anchored."
 msgstr ""
 
-#: includes/admin/class-settings.php:1039
+#: includes/admin/class-settings.php:1052
 msgid "Right"
 msgstr ""
 
-#: includes/admin/class-settings.php:1040
+#: includes/admin/class-settings.php:1053
 msgid "Left"
 msgstr ""
 
-#: includes/admin/class-settings.php:1069
+#: includes/admin/class-settings.php:1082
 msgid "Product archive layout"
 msgstr ""
 
-#: includes/admin/class-settings.php:1070
+#: includes/admin/class-settings.php:1083
 msgid "Choose how products are displayed on the main Knowledge Base archive when Multi-Product Mode is enabled. “Sections list” shows each product with its sections listed below. “Product cards grid” links to product pages, and “Product grid with articles” displays articles and sections inside each product card."
 msgstr ""
 
-#: includes/admin/class-settings.php:1073
-msgid "Sections list (current behavior)"
+#: includes/admin/class-settings.php:1086
+msgid "Sections list"
 msgstr ""
 
-#: includes/admin/class-settings.php:1074
+#: includes/admin/class-settings.php:1087
 msgid "Product cards grid"
 msgstr ""
 
-#: includes/admin/class-settings.php:1075
+#: includes/admin/class-settings.php:1088
 msgid "Product grid with articles"
 msgstr ""
 
-#: includes/admin/class-settings.php:1081
+#: includes/admin/class-settings.php:1094
 msgid "Show featured image on archive pages"
 msgstr ""
 
-#: includes/admin/class-settings.php:1082
+#: includes/admin/class-settings.php:1095
 msgid "Display the term featured image in the header of product and section archive pages."
 msgstr ""
 
-#: includes/admin/class-settings.php:1089
+#: includes/admin/class-settings.php:1102
 msgid "Include inbuilt styles"
 msgstr ""
 
-#: includes/admin/class-settings.php:1090
+#: includes/admin/class-settings.php:1103
 msgid "Uncheck this to disable this plugin from adding the inbuilt styles. You will need to add your own CSS styles if you disable this option"
 msgstr ""
 
-#: includes/admin/class-settings.php:1096
+#: includes/admin/class-settings.php:1109
 msgid "Knowledge Base Style"
 msgstr ""
 
-#: includes/admin/class-settings.php:1097
+#: includes/admin/class-settings.php:1110
 msgid "Select a visual style for your knowledge base display. Premium styles are available in the Pro version."
 msgstr ""
 
-#: includes/admin/class-settings.php:1104
+#: includes/admin/class-settings.php:1117
 msgid "Documentation layout"
 msgstr ""
 
-#: includes/admin/class-settings.php:1105
+#: includes/admin/class-settings.php:1118
 msgid "Display the entire knowledge base as a three-column documentation site: a categorized navigation sidebar, the article content, and an \"On this page\" outline. Works alongside your chosen style."
 msgstr ""
 
-#: includes/admin/class-settings.php:1112
+#: includes/admin/class-settings.php:1125
 msgid "Number of columns"
 msgstr ""
 
-#: includes/admin/class-settings.php:1113
+#: includes/admin/class-settings.php:1126
 msgid "Set the number of columns to display the knowledge base archives. This will be overridden on smaller screens to optimize display."
 msgstr ""
 
-#: includes/admin/class-settings.php:1122
+#: includes/admin/class-settings.php:1135
 msgid "Custom CSS"
 msgstr ""
 
-#: includes/admin/class-settings.php:1123
+#: includes/admin/class-settings.php:1136
 msgid "Enter any custom valid CSS without any wrapping &lt;style&gt; tags"
 msgstr ""
 
-#: includes/admin/class-settings.php:1151
-msgid "Knowledge Base (no product)"
+#: includes/admin/class-settings.php:1164
+msgid "Use products from frontmatter"
 msgstr ""
 
 #. translators: %s: Webhook URL.
-#: includes/admin/class-settings.php:1170
+#: includes/admin/class-settings.php:1183
 #, php-format
 msgid "Configure GitHub webhooks to automatically sync markdown docs to your knowledge base. Your webhook endpoint: %s"
 msgstr ""
 
-#: includes/admin/class-settings.php:1178
+#: includes/admin/class-settings.php:1191
 msgid "Webhook Secret"
 msgstr ""
 
 #. translators: %1$s: opening link tag, %2$s: closing link tag.
-#: includes/admin/class-settings.php:1181
+#: includes/admin/class-settings.php:1194
 #, php-format
 msgid "An arbitrary secret string you choose and enter in both this field and the \"Secret\" field when %1$sadding a webhook on GitHub%2$s. GitHub signs every payload with this secret via HMAC-SHA256; the plugin rejects any request whose signature does not match."
 msgstr ""
 
-#: includes/admin/class-settings.php:1192
+#: includes/admin/class-settings.php:1205
 msgid "GitHub Personal Access Token"
 msgstr ""
 
 #. translators: %1$s: opening strong tag, %2$s: closing strong tag, %3$s: opening link tag, %4$s: closing link tag.
-#: includes/admin/class-settings.php:1195
+#: includes/admin/class-settings.php:1208
 #, php-format
 msgid "Used to read files from GitHub. On the %3$sNew fine-grained token%4$s page: set %1$sResource owner%2$s to the account or org that owns your repositories, then under %1$sRepository permissions%2$s set %1$sContents%2$s to %1$sRead-only%2$s for imports, or %1$sRead and write%2$s if push-back is enabled. For organisation repositories, the org must also allow fine-grained tokens under Organisation Settings → Personal access tokens. Can be overridden per repository mapping below."
 msgstr ""
 
-#: includes/admin/class-settings.php:1208
+#: includes/admin/class-settings.php:1221
 msgid "Import external media"
 msgstr ""
 
-#: includes/admin/class-settings.php:1209
+#: includes/admin/class-settings.php:1222
 msgid "Download external images found in imported Markdown files into the WordPress Media Library and rewrite the URLs to point locally. Already-sideloaded images are reused automatically on re-import."
 msgstr ""
 
-#: includes/admin/class-settings.php:1216
+#: includes/admin/class-settings.php:1229
 msgid "Auto-push on save"
 msgstr ""
 
-#: includes/admin/class-settings.php:1217
+#: includes/admin/class-settings.php:1230
 msgid "Automatically push a linked article to GitHub whenever it is saved. Skipped during autosaves, revisions, and webhook-triggered imports to prevent loops."
 msgstr ""
 
-#: includes/admin/class-settings.php:1224
+#: includes/admin/class-settings.php:1237
 msgid "Repository Mappings"
 msgstr ""
 
-#: includes/admin/class-settings.php:1225
+#: includes/admin/class-settings.php:1238
 msgid "Map GitHub repository folders to Knowledge Base products."
 msgstr ""
 
-#: includes/admin/class-settings.php:1228
-#: includes/admin/class-settings.php:1252
+#: includes/admin/class-settings.php:1241
+#: includes/admin/class-settings.php:1265
 msgid "Repository"
 msgstr ""
 
-#: includes/admin/class-settings.php:1229
+#: includes/admin/class-settings.php:1242
 msgid "Add Repository"
 msgstr ""
 
-#: includes/admin/class-settings.php:1237
-msgid "The Knowledge Base product to associate articles with."
+#: includes/admin/class-settings.php:1250
+msgid "Choose a fixed product to override the products in each Markdown file, or use products from frontmatter to let the files determine their products."
 msgstr ""
 
-#: includes/admin/class-settings.php:1242
+#: includes/admin/class-settings.php:1255
 msgid "-- Select --"
 msgstr ""
 
-#: includes/admin/class-settings.php:1245
+#: includes/admin/class-settings.php:1258
 msgid "Personal Access Token"
 msgstr ""
 
-#: includes/admin/class-settings.php:1246
+#: includes/admin/class-settings.php:1259
 msgid "Overrides the global Personal Access Token for this repository only. Useful when repositories belong to different owners or organisations. Leave empty to use the global token. Needs contents: read for import; contents: write is also required when push-back is enabled."
 msgstr ""
 
-#: includes/admin/class-settings.php:1253
+#: includes/admin/class-settings.php:1266
 msgid "Begin typing to search repositories accessible with the configured Personal Access Token."
 msgstr ""
 
-#: includes/admin/class-settings.php:1263
+#: includes/admin/class-settings.php:1276
 msgid "Folder Path"
 msgstr ""
 
-#: includes/admin/class-settings.php:1264
+#: includes/admin/class-settings.php:1277
 msgid "Directory within the repository, e.g. docs/. Leave blank to import all Markdown files from the repository root."
 msgstr ""
 
-#: includes/admin/class-settings.php:1271
+#: includes/admin/class-settings.php:1284
 msgid "Branch"
 msgstr ""
 
-#: includes/admin/class-settings.php:1272
+#: includes/admin/class-settings.php:1285
 msgid "Branch, tag, or SHA to import from. Leave blank to use the repository default branch."
 msgstr ""
 
-#: includes/admin/class-settings.php:1279
+#: includes/admin/class-settings.php:1292
 msgid "Article Status"
 msgstr ""
 
-#: includes/admin/class-settings.php:1280
+#: includes/admin/class-settings.php:1293
 msgid "Force all imported articles to this status, overriding any status set in frontmatter. Leave on \"Use frontmatter\" to let each article control its own status."
 msgstr ""
 
-#: includes/admin/class-settings.php:1285
+#: includes/admin/class-settings.php:1298
 msgid "Use frontmatter"
 msgstr ""
 
-#: includes/admin/class-settings.php:1286
+#: includes/admin/class-settings.php:1299
 msgid "Published"
 msgstr ""
 
-#: includes/admin/class-settings.php:1287
+#: includes/admin/class-settings.php:1300
 msgid "Draft"
 msgstr ""
 
-#: includes/admin/class-settings.php:1291
+#: includes/admin/class-settings.php:1304
 msgid "Slug Conflict Handling"
 msgstr ""
 
-#: includes/admin/class-settings.php:1292
+#: includes/admin/class-settings.php:1305
 msgid "What to do when a GitHub file's slug matches an article that was not imported from GitHub."
 msgstr ""
 
-#: includes/admin/class-settings.php:1297
+#: includes/admin/class-settings.php:1310
 msgid "Overwrite the existing article"
 msgstr ""
 
-#: includes/admin/class-settings.php:1298
+#: includes/admin/class-settings.php:1311
 msgid "Skip — leave the existing article unchanged"
 msgstr ""
 
-#: includes/admin/class-settings.php:1299
+#: includes/admin/class-settings.php:1312
 msgid "Create a new article with a suffixed slug"
 msgstr ""
 
-#: includes/admin/class-settings.php:1303
+#: includes/admin/class-settings.php:1316
 msgid "When a File is Deleted"
 msgstr ""
 
-#: includes/admin/class-settings.php:1304
+#: includes/admin/class-settings.php:1317
 msgid "What to do with the linked article when its source file is removed from the repository."
 msgstr ""
 
-#: includes/admin/class-settings.php:1309
+#: includes/admin/class-settings.php:1322
 msgid "Switch to draft"
 msgstr ""
 
-#: includes/admin/class-settings.php:1310
+#: includes/admin/class-settings.php:1323
 msgid "Delete permanently"
 msgstr ""
 
-#: includes/admin/class-settings.php:1314
+#: includes/admin/class-settings.php:1327
 msgid "Push-back"
 msgstr ""
 
-#: includes/admin/class-settings.php:1315
+#: includes/admin/class-settings.php:1328
 msgid "Push article changes back to GitHub when an article is saved or via the meta box button. Requires the PAT to have contents: write permission."
 msgstr ""
 
-#: includes/admin/class-settings.php:1321
+#: includes/admin/class-settings.php:1334
 msgid "Commit author name"
 msgstr ""
 
-#: includes/admin/class-settings.php:1322
+#: includes/admin/class-settings.php:1335
 msgid "Optional. Name to attribute the commit to. Leave blank to let GitHub use the PAT owner's profile name."
 msgstr ""
 
-#: includes/admin/class-settings.php:1329
+#: includes/admin/class-settings.php:1342
 msgid "Commit author email"
 msgstr ""
 
-#: includes/admin/class-settings.php:1330
+#: includes/admin/class-settings.php:1343
 msgid "Optional. Email to attribute the commit to. Leave blank to let GitHub use the PAT owner's public (or noreply) email."
 msgstr ""
 
-#: includes/admin/class-settings.php:1338
+#: includes/admin/class-settings.php:1351
 msgid "Enable or disable this mapping. When disabled, the mapping is completely ignored — no imports, no webhook processing, and no push-back."
 msgstr ""
 
-#: includes/admin/class-settings.php:1343
+#: includes/admin/class-settings.php:1356
 msgid "Enabled"
 msgstr ""
 
-#: includes/admin/class-settings.php:1344
-#: includes/admin/class-settings.php:1384
+#: includes/admin/class-settings.php:1357
+#: includes/admin/class-settings.php:1397
 msgid "Disabled"
 msgstr ""
 
-#: includes/admin/class-settings.php:1379
+#: includes/admin/class-settings.php:1392
 msgid "Enable Rating System"
 msgstr ""
 
-#: includes/admin/class-settings.php:1380
+#: includes/admin/class-settings.php:1393
 msgid "Allow visitors to rate the quality of knowledge base articles."
 msgstr ""
 
-#: includes/admin/class-settings.php:1385
+#: includes/admin/class-settings.php:1398
 msgid "Useful / Not Useful"
 msgstr ""
 
-#: includes/admin/class-settings.php:1386
+#: includes/admin/class-settings.php:1399
 msgid "1-5 Star Rating"
 msgstr ""
 
-#: includes/admin/class-settings.php:1392
+#: includes/admin/class-settings.php:1405
 msgid "Vote Tracking Method"
 msgstr ""
 
 #. translators: %1$s: Opening link tag, %2$s: Closing link tag.
-#: includes/admin/class-settings.php:1396
+#: includes/admin/class-settings.php:1409
 #, php-format
 msgid "Choose how to prevent duplicate votes only. Optional feedback after a low rating uses separate short-lived server checks—see the note below. Each method has different privacy implications. %1$sLearn more about tracking methods and GDPR compliance%2$s."
 msgstr ""
 
-#: includes/admin/class-settings.php:1403
+#: includes/admin/class-settings.php:1416
 msgid "No Tracking (allows multiple votes)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1404
+#: includes/admin/class-settings.php:1417
 msgid "Cookie Only (requires consent)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1405
+#: includes/admin/class-settings.php:1418
 msgid "IP Address Only (stores personal data)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1406
+#: includes/admin/class-settings.php:1419
 msgid "Cookie + IP Address (either blocks voting)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1407
+#: includes/admin/class-settings.php:1420
 msgid "Logged-in Users Only (best for authenticated sites)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1414
+#: includes/admin/class-settings.php:1427
 msgid "Vote tracking only controls whether someone can submit another vote (cookie, IP list, logged-in user ID, or none). It does not apply to the optional feedback step after a low rating."
 msgstr ""
 
-#: includes/admin/class-settings.php:1414
+#: includes/admin/class-settings.php:1427
 msgid "When a visitor rates an article as not useful (or 1–2 stars) and skips feedback on that first request, the plugin stores a short-lived, one-time server marker so only that visit can add feedback later. Logged-in visitors are keyed by user ID; guests use the same pseudonymised IP hash already used for rate limiting—not the long-term IP lists used when you choose IP vote tracking."
 msgstr ""
 
-#: includes/admin/class-settings.php:1414
+#: includes/admin/class-settings.php:1427
 msgid "Cookie-only tracking still does not store visitor IPs in the vote ledger. Saved feedback entries may still include a hashed IP for abuse review, as before."
 msgstr ""
 
-#: includes/admin/class-settings.php:1414
+#: includes/admin/class-settings.php:1427
 msgid "Developers can turn the server marker off with the wzkb_rating_feedback_eligibility filter (not recommended on public sites)."
 msgstr ""
 
-#: includes/admin/class-settings.php:1420
+#: includes/admin/class-settings.php:1433
 msgid "Show Rating Statistics"
 msgstr ""
 
-#: includes/admin/class-settings.php:1421
+#: includes/admin/class-settings.php:1434
 msgid "Display the average rating and vote count below the rating buttons."
 msgstr ""
 
-#: includes/admin/class-settings.php:1429
+#: includes/admin/class-settings.php:1442
 msgid "A floating help widget that provides self-service support with search, suggested articles, and contact form."
 msgstr ""
 
-#: includes/admin/class-settings.php:1434
+#: includes/admin/class-settings.php:1447
 msgid "Enable Help Widget"
 msgstr ""
 
-#: includes/admin/class-settings.php:1435
+#: includes/admin/class-settings.php:1448
 msgid "Display a floating help widget on your site for self-service support."
 msgstr ""
 
-#: includes/admin/class-settings.php:1442
+#: includes/admin/class-settings.php:1455
 msgid "Display Location"
 msgstr ""
 
-#: includes/admin/class-settings.php:1443
+#: includes/admin/class-settings.php:1456
 msgid "Choose where the help widget appears on your site."
 msgstr ""
 
-#: includes/admin/class-settings.php:1447
+#: includes/admin/class-settings.php:1460
 msgid "Knowledge Base Only"
 msgstr ""
 
-#: includes/admin/class-settings.php:1448
+#: includes/admin/class-settings.php:1461
 msgid "Entire Site"
 msgstr ""
 
-#: includes/admin/class-settings.php:1454
+#: includes/admin/class-settings.php:1467
 msgid "Button Position"
 msgstr ""
 
-#: includes/admin/class-settings.php:1455
+#: includes/admin/class-settings.php:1468
 msgid "Choose where the help widget button appears on the screen."
 msgstr ""
 
-#: includes/admin/class-settings.php:1459
+#: includes/admin/class-settings.php:1472
 msgid "Bottom Right"
 msgstr ""
 
-#: includes/admin/class-settings.php:1460
+#: includes/admin/class-settings.php:1473
 msgid "Bottom Left"
 msgstr ""
 
-#: includes/admin/class-settings.php:1466
+#: includes/admin/class-settings.php:1479
 msgid "Button Style"
 msgstr ""
 
-#: includes/admin/class-settings.php:1467
+#: includes/admin/class-settings.php:1480
 msgid "Choose how the help widget button is displayed."
 msgstr ""
 
-#: includes/admin/class-settings.php:1471
+#: includes/admin/class-settings.php:1484
 msgid "Icon Only"
 msgstr ""
 
-#: includes/admin/class-settings.php:1472
+#: includes/admin/class-settings.php:1485
 msgid "Text Only"
 msgstr ""
 
-#: includes/admin/class-settings.php:1473
+#: includes/admin/class-settings.php:1486
 msgid "Icon and Text"
 msgstr ""
 
-#: includes/admin/class-settings.php:1479
+#: includes/admin/class-settings.php:1492
 #: includes/blocks/build/search/index.js:1
 #: includes/blocks/src/search/edit.js:53
 msgid "Button Text"
 msgstr ""
 
-#: includes/admin/class-settings.php:1480
+#: includes/admin/class-settings.php:1493
 msgid "Text to display on the help widget button (when text style is selected)."
 msgstr ""
 
-#: includes/admin/class-settings.php:1488
+#: includes/admin/class-settings.php:1501
 msgid "Help Widget Color"
 msgstr ""
 
-#: includes/admin/class-settings.php:1489
+#: includes/admin/class-settings.php:1502
 msgid "Primary color for the help widget button and interface elements."
 msgstr ""
 
-#: includes/admin/class-settings.php:1497
+#: includes/admin/class-settings.php:1510
 msgid "Help Widget Hover Color"
 msgstr ""
 
-#: includes/admin/class-settings.php:1498
+#: includes/admin/class-settings.php:1511
 msgid "Hover color for buttons and interactive elements."
 msgstr ""
 
-#: includes/admin/class-settings.php:1506
+#: includes/admin/class-settings.php:1519
 msgid "Help Widget Text Color"
 msgstr ""
 
-#: includes/admin/class-settings.php:1507
+#: includes/admin/class-settings.php:1520
 msgid "Text color for the help widget button and interface elements."
 msgstr ""
 
-#: includes/admin/class-settings.php:1515
+#: includes/admin/class-settings.php:1528
 msgid "Help Widget Hover Text Color"
 msgstr ""
 
-#: includes/admin/class-settings.php:1516
+#: includes/admin/class-settings.php:1529
 msgid "Text color for the help widget button on hover."
 msgstr ""
 
-#: includes/admin/class-settings.php:1524
+#: includes/admin/class-settings.php:1537
 msgid "Panel Background Color"
 msgstr ""
 
-#: includes/admin/class-settings.php:1525
+#: includes/admin/class-settings.php:1538
 msgid "Background color for the help widget panel."
 msgstr ""
 
-#: includes/admin/class-settings.php:1533
+#: includes/admin/class-settings.php:1546
 msgid "Panel Text Color"
 msgstr ""
 
-#: includes/admin/class-settings.php:1534
+#: includes/admin/class-settings.php:1547
 msgid "Default text color within the help widget panel."
 msgstr ""
 
-#: includes/admin/class-settings.php:1542
+#: includes/admin/class-settings.php:1555
 msgid "Link Hover Background"
 msgstr ""
 
-#: includes/admin/class-settings.php:1543
+#: includes/admin/class-settings.php:1556
 msgid "Background color when hovering over help widget links and list items."
 msgstr ""
 
-#: includes/admin/class-settings.php:1551
+#: includes/admin/class-settings.php:1564
 msgid "Greeting Message"
 msgstr ""
 
-#: includes/admin/class-settings.php:1552
+#: includes/admin/class-settings.php:1565
 msgid "Welcome message shown when the help widget opens."
 msgstr ""
 
-#: includes/admin/class-settings.php:1560
+#: includes/admin/class-settings.php:1573
 msgid "Search Placeholder"
 msgstr ""
 
-#: includes/admin/class-settings.php:1561
+#: includes/admin/class-settings.php:1574
 msgid "Placeholder text for the search input field."
 msgstr ""
 
-#: includes/admin/class-settings.php:1569
+#: includes/admin/class-settings.php:1582
 msgid "Enable Contact Form"
 msgstr ""
 
 #. translators: 1: opening anchor tag, 2: closing anchor tag.
-#: includes/admin/class-settings.php:1572
+#: includes/admin/class-settings.php:1585
 #, php-format
 msgid "Allow visitors to send messages through the help widget. Anonymous visitors are rate-limited using a salted hash of their IP address, held only for the hour and never logged. %1$sSuggested privacy policy text%2$s."
 msgstr ""
 
-#: includes/admin/class-settings.php:1582
+#: includes/admin/class-settings.php:1595
 msgid "Contact Email"
 msgstr ""
 
-#: includes/admin/class-settings.php:1583
+#: includes/admin/class-settings.php:1596
 msgid "Email address where help widget contact form submissions will be sent."
 msgstr ""
 
-#: includes/admin/class-settings.php:1591
+#: includes/admin/class-settings.php:1604
 msgid "Show on Mobile"
 msgstr ""
 
-#: includes/admin/class-settings.php:1592
+#: includes/admin/class-settings.php:1605
 msgid "Display the help widget on mobile devices."
 msgstr ""
 
-#: includes/admin/class-settings.php:1599
+#: includes/admin/class-settings.php:1612
 msgid "Enable button pulse"
 msgstr ""
 
-#: includes/admin/class-settings.php:1600
+#: includes/admin/class-settings.php:1613
 msgid "Enable a subtle pulsing animation on the help widget button to draw attention. Disable to keep the button static."
 msgstr ""
 
-#: includes/admin/class-settings.php:1629
+#: includes/admin/class-settings.php:1642
 msgid "Classic"
 msgstr ""
 
-#: includes/admin/class-settings.php:1630
+#: includes/admin/class-settings.php:1643
 msgid "Vibrant"
 msgstr ""
 
-#: includes/admin/class-settings.php:1676
+#: includes/admin/class-settings.php:1689
 #: includes/admin/sidebar.php:34
 msgid "Support"
 msgstr ""
 
-#: includes/admin/class-settings.php:1677
+#: includes/admin/class-settings.php:1690
 msgid "Donate"
 msgstr ""
 
-#: includes/admin/class-settings.php:1678
+#: includes/admin/class-settings.php:1691
 msgid "Contribute"
 msgstr ""
 
 #. translators: 1: Plugin support site link.
-#: includes/admin/class-settings.php:1694
+#: includes/admin/class-settings.php:1707
 #, php-format
 msgid "For more information or how to get support visit the <a href=\"%s\">support site</a>."
 msgstr ""
 
 #. translators: 1: WordPress.org support forums link.
-#: includes/admin/class-settings.php:1696
+#: includes/admin/class-settings.php:1709
 #, php-format
 msgid "Please report bugs, contribute or request features on <a href=\"%s\">GitHub</a>."
 msgstr ""
 
 #. translators: 1: Github issues link, 2: Github plugin page link.
-#: includes/admin/class-settings.php:1699
+#: includes/admin/class-settings.php:1712
 #, php-format
 msgid "<a href=\"%1$s\">Post an issue</a> on <a href=\"%2$s\">GitHub</a> (bug reports only)."
 msgstr ""
 
-#: includes/admin/class-settings.php:1725
+#: includes/admin/class-settings.php:1738
 msgid "Configure every part of your docs experience from this screen. Use the sections on the left to move between General, Output, Styles, and Pro options."
 msgstr ""
 
-#: includes/admin/class-settings.php:1726
+#: includes/admin/class-settings.php:1739
 msgid "<strong>General</strong> covers Multi-Product Mode, URL slugs, caching, uninstall cleanup, and feed behaviour so links stay consistent and data is removed safely when required."
 msgstr ""
 
-#: includes/admin/class-settings.php:1727
+#: includes/admin/class-settings.php:1740
 msgid "<strong>Output</strong> controls how archives render—titles, hierarchy depth, article counts, excerpts, limits per section, sidebars, and related articles."
 msgstr ""
 
-#: includes/admin/class-settings.php:1728
+#: includes/admin/class-settings.php:1741
 msgid "<strong>Styles</strong> lets you switch layouts, set columns, and add custom CSS. Disable inbuilt styles if your theme already provides the styling you need."
 msgstr ""
 
-#: includes/admin/class-settings.php:1729
+#: includes/admin/class-settings.php:1742
 msgid "<strong>Pro features</strong> unlock article ratings, the floating help widget, and advanced layouts."
 msgstr ""
 
 #. translators: 1: Opening link tag, 2: Closing link tag.
-#: includes/admin/class-settings.php:1732
+#: includes/admin/class-settings.php:1745
 #, php-format
 msgid "%1$sRead the full settings guide%2$s"
 msgstr ""
 
-#: includes/admin/class-settings.php:1741
+#: includes/admin/class-settings.php:1754
 msgid "Automatically sync Markdown files from a GitHub repository into your Knowledge Base. Push events trigger the webhook and import or update articles in real time."
 msgstr ""
 
-#: includes/admin/class-settings.php:1742
+#: includes/admin/class-settings.php:1755
 msgid "<strong>Webhook Secret</strong> — a shared secret between GitHub and this site. Set the same value in your GitHub repository webhook settings under \"Secret\". All incoming payloads are verified via HMAC-SHA256."
 msgstr ""
 
-#: includes/admin/class-settings.php:1743
+#: includes/admin/class-settings.php:1756
 msgid "<strong>Personal Access Token</strong> — required for private repositories. Create a fine-grained PAT on GitHub with <em>Contents: Read-only</em> permission (add <em>Metadata: Read-only</em> for private repos). Leave empty for public repos."
 msgstr ""
 
-#: includes/admin/class-settings.php:1744
+#: includes/admin/class-settings.php:1757
 msgid "<strong>Repository Mappings</strong> — each row maps a GitHub repository (or a subfolder within one) to a Knowledge Base product. Required fields are marked with an asterisk (*). The folder path is relative to the repo root, e.g. <code>docs/</code>. Leave the branch field empty to use the repository's default branch."
 msgstr ""
 
-#: includes/admin/class-settings.php:1745
+#: includes/admin/class-settings.php:1758
 msgid "Your webhook endpoint URL is shown in the GitHub section header. Enter this URL in your GitHub repository under Settings → Webhooks, set the content type to <code>application/json</code>, and choose the <em>Push</em> event."
 msgstr ""
 
 #. translators: 1: Opening link tag, 2: Closing link tag.
-#: includes/admin/class-settings.php:1748
+#: includes/admin/class-settings.php:1761
 #, php-format
 msgid "%1$sRead the GitHub integration guide%2$s"
 msgstr ""
 
 #. translators: 1: Opening achor tag with Plugin page link, 2: Closing anchor tag, 3: Opening anchor tag with review link.
-#: includes/admin/class-settings.php:1801
+#: includes/admin/class-settings.php:1814
 #, php-format
 msgid "Thank you for using %1$sWebberZone Knowledge_Base%2$s! Please %3$srate us%2$s on %3$sWordPress.org%2$s"
 msgstr ""
 
-#: includes/admin/class-settings.php:1876
-#: includes/admin/class-settings.php:1884
+#: includes/admin/class-settings.php:1849
+msgid "Article Permalink Structure must include %postname% or %post_id%, or be left blank."
+msgstr ""
+
+#: includes/admin/class-settings.php:1908
+#: includes/admin/class-settings.php:1916
 msgid "Verify Token"
 msgstr ""
 
-#: includes/admin/class-settings.php:1878
-#: includes/admin/class-settings.php:1886
+#: includes/admin/class-settings.php:1910
+#: includes/admin/class-settings.php:1918
 msgid "Refresh Repository List"
 msgstr ""
 
-#: includes/admin/class-settings.php:2021
+#: includes/admin/class-settings.php:2053
 msgid "No GitHub Personal Access Token configured. Add a token to this row or the global setting."
 msgstr ""
 
-#: includes/admin/class-settings.php:2127
-#: includes/admin/class-settings.php:2137
-#: includes/admin/class-settings.php:2138
+#: includes/admin/class-settings.php:2159
+#: includes/admin/class-settings.php:2170
+#: includes/admin/class-settings.php:2171
 msgid "Start Settings Wizard"
 msgstr ""
 
@@ -2429,7 +2484,7 @@ msgid "Knowledge Base plugin homepage"
 msgstr ""
 
 #: includes/admin/sidebar.php:28
-#: includes/blocks/class-blocks.php:173
+#: includes/blocks/class-blocks.php:174
 #: includes/class-cpt.php:77
 #: includes/class-cpt.php:112
 #: includes/frontend/class-patterns.php:38
@@ -2500,25 +2555,25 @@ msgstr ""
 msgid "Follow WebberZone on Facebook"
 msgstr ""
 
-#: includes/blocks/class-blocks.php:308
+#: includes/blocks/class-blocks.php:309
 msgid "Invalid section or product selected."
 msgstr ""
 
-#: includes/blocks/class-blocks.php:578
+#: includes/blocks/class-blocks.php:586
 msgid "No sections found. This message is only displayed in the editor and not on the frontend."
 msgstr ""
 
-#: includes/blocks/class-blocks.php:653
-#: includes/frontend/class-related.php:255
-#: includes/frontend/class-shortcodes.php:219
+#: includes/blocks/class-blocks.php:661
+#: includes/frontend/class-related.php:361
+#: includes/frontend/class-shortcodes.php:221
 msgid "Related Articles"
 msgstr ""
 
-#: includes/blocks/class-blocks.php:676
+#: includes/blocks/class-blocks.php:684
 msgid "No related articles found. This block displays related articles for the current knowledge base article."
 msgstr ""
 
-#: includes/blocks/class-blocks.php:710
+#: includes/blocks/class-blocks.php:718
 msgid "Search the knowledgebase…"
 msgstr ""
 
@@ -2658,119 +2713,119 @@ msgid "Filter Articles list"
 msgstr ""
 
 #. translators: 1: Plural taxonomy name.
-#: includes/class-cpt.php:243
+#: includes/class-cpt.php:253
 #, php-format
 msgctxt "Taxonomy General Name"
 msgid "Knowledge Base %1$s"
 msgstr ""
 
 #. translators: 1: Singular taxonomy name.
-#: includes/class-cpt.php:245
+#: includes/class-cpt.php:255
 #, php-format
 msgctxt "Taxonomy Singular Name"
 msgid "Knowledge Base %1$s"
 msgstr ""
 
 #. translators: 1: Plural taxonomy name.
-#: includes/class-cpt.php:249
+#: includes/class-cpt.php:259
 #, php-format
 msgid "All %1$s"
 msgstr ""
 
 #. translators: 1: Singular taxonomy name.
-#: includes/class-cpt.php:251
+#: includes/class-cpt.php:261
 #, php-format
 msgid "Parent %1$s"
 msgstr ""
 
 #. translators: 1: Singular taxonomy name.
-#: includes/class-cpt.php:253
+#: includes/class-cpt.php:263
 #, php-format
 msgid "Parent %1$s:"
 msgstr ""
 
 #. translators: 1: Singular taxonomy name.
-#: includes/class-cpt.php:255
+#: includes/class-cpt.php:265
 #, php-format
 msgid "New %1$s Name"
 msgstr ""
 
 #. translators: 1: Singular taxonomy name.
-#: includes/class-cpt.php:257
+#: includes/class-cpt.php:267
 #, php-format
 msgid "Add New %1$s"
 msgstr ""
 
 #. translators: 1: Singular taxonomy name.
-#: includes/class-cpt.php:259
+#: includes/class-cpt.php:269
 #, php-format
 msgid "Edit %1$s"
 msgstr ""
 
 #. translators: 1: Singular taxonomy name.
-#: includes/class-cpt.php:261
+#: includes/class-cpt.php:271
 #, php-format
 msgid "Update %1$s"
 msgstr ""
 
 #. translators: 1: Singular taxonomy name.
-#: includes/class-cpt.php:263
+#: includes/class-cpt.php:273
 #, php-format
 msgid "View %1$s"
 msgstr ""
 
 #. translators: 1: Plural taxonomy name.
-#: includes/class-cpt.php:265
+#: includes/class-cpt.php:275
 #, php-format
 msgid "Separate %1$s with commas"
 msgstr ""
 
 #. translators: 1: Plural taxonomy name.
-#: includes/class-cpt.php:267
+#: includes/class-cpt.php:277
 #, php-format
 msgid "Add or remove %1$s"
 msgstr ""
 
-#: includes/class-cpt.php:268
+#: includes/class-cpt.php:278
 msgid "Choose from the most used"
 msgstr ""
 
 #. translators: 1: Plural taxonomy name.
-#: includes/class-cpt.php:270
+#: includes/class-cpt.php:280
 #, php-format
 msgid "Popular %1$s"
 msgstr ""
 
 #. translators: 1: Plural taxonomy name.
-#: includes/class-cpt.php:272
+#: includes/class-cpt.php:282
 #, php-format
 msgid "Search %1$s"
 msgstr ""
 
-#: includes/class-cpt.php:273
+#: includes/class-cpt.php:283
 msgid "Not Found"
 msgstr ""
 
 #. translators: 1: Plural taxonomy name.
-#: includes/class-cpt.php:275
+#: includes/class-cpt.php:285
 #, php-format
 msgid "No %1$s found"
 msgstr ""
 
 #. translators: 1: Plural taxonomy name.
-#: includes/class-cpt.php:277
+#: includes/class-cpt.php:287
 #, php-format
 msgid "%1$s list"
 msgstr ""
 
 #. translators: 1: Plural taxonomy name.
-#: includes/class-cpt.php:279
+#: includes/class-cpt.php:289
 #, php-format
 msgid "%1$s list navigation"
 msgstr ""
 
 #. translators: 1: Plural taxonomy name.
-#: includes/class-cpt.php:281
+#: includes/class-cpt.php:291
 #, php-format
 msgid "Back to %1$s"
 msgstr ""
@@ -2839,7 +2894,7 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: includes/frontend/class-breadcrumbs.php:199
+#: includes/frontend/class-breadcrumbs.php:201
 msgid "Breadcrumb"
 msgstr ""
 
@@ -2861,19 +2916,19 @@ msgstr ""
 msgid "%s is not a valid section ID"
 msgstr ""
 
-#: includes/frontend/class-display.php:886
+#: includes/frontend/class-display.php:891
 msgid "Read more articles in "
 msgstr ""
 
 #. translators: %s: Number of articles in a product.
-#: includes/frontend/class-display.php:1230
+#: includes/frontend/class-display.php:1235
 #, php-format
 msgid "%s article"
 msgid_plural "%s articles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/frontend/class-display.php:1332
+#: includes/frontend/class-display.php:1337
 msgid "View articles"
 msgstr ""
 
@@ -3033,114 +3088,114 @@ msgstr ""
 msgid "Search Results for: %s"
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:110
+#: includes/rest/class-rest-controller.php:111
 msgid "Knowledge Base post ID."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:141
+#: includes/rest/class-rest-controller.php:142
 msgid "Search keywords."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:147
-#: includes/rest/class-rest-controller.php:1073
+#: includes/rest/class-rest-controller.php:148
+#: includes/rest/class-rest-controller.php:1080
 msgid "Filter by product term ID."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:151
-#: includes/rest/class-rest-controller.php:1077
+#: includes/rest/class-rest-controller.php:152
+#: includes/rest/class-rest-controller.php:1084
 msgid "Filter by section term ID."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:155
+#: includes/rest/class-rest-controller.php:156
 msgid "Maximum number of results to return."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:175
+#: includes/rest/class-rest-controller.php:176
 msgid "Knowledge Base post ID used to fetch related articles."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:181
+#: includes/rest/class-rest-controller.php:182
 msgid "Maximum number of related articles to return."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:199
+#: includes/rest/class-rest-controller.php:200
 msgid "Associated product for the section."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:205
+#: includes/rest/class-rest-controller.php:206
 msgid "Product term ID."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:209
+#: includes/rest/class-rest-controller.php:210
 msgid "Product term name."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:213
+#: includes/rest/class-rest-controller.php:214
 msgid "Product term slug."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:241
+#: includes/rest/class-rest-controller.php:242
 msgid "Comma-separated list of product term IDs."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:349
+#: includes/rest/class-rest-controller.php:350
 msgid "Section filtering is only available when multi-product mode is enabled."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:434
+#: includes/rest/class-rest-controller.php:435
 msgid "Knowledge Base section not found."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:589
-#: includes/rest/class-rest-controller.php:689
+#: includes/rest/class-rest-controller.php:590
+#: includes/rest/class-rest-controller.php:690
 msgid "Knowledge Base post not found."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:597
+#: includes/rest/class-rest-controller.php:598
 msgid "Knowledge Base post is not published."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:720
+#: includes/rest/class-rest-controller.php:721
 msgid "Search query must be at least two characters long."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:834
+#: includes/rest/class-rest-controller.php:841
 msgid "A search query is required."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:844
+#: includes/rest/class-rest-controller.php:851
 msgid "The search query must contain between two and 500 characters."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:862
+#: includes/rest/class-rest-controller.php:869
 msgid "The result limit must be an integer."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:872
+#: includes/rest/class-rest-controller.php:879
 msgid "The result limit must be between one and 50."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:936
+#: includes/rest/class-rest-controller.php:943
 msgid "Section input must contain a non-negative parent ID."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:968
+#: includes/rest/class-rest-controller.php:975
 msgid "The supplied section ID or slug does not exist."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:1039
+#: includes/rest/class-rest-controller.php:1046
 msgid "TranslatePress language code to render the response in."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:1056
+#: includes/rest/class-rest-controller.php:1063
 msgid "Number of posts to return per page."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:1063
+#: includes/rest/class-rest-controller.php:1070
 msgid "Current page of the collection."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:1069
+#: includes/rest/class-rest-controller.php:1076
 msgid "Search term."
 msgstr ""
 
