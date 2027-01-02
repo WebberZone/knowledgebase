@@ -5,7 +5,7 @@ Tags: knowledge base, documentation, FAQ, support, wiki
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.4.0
+Stable tag: 3.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -199,6 +199,8 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 3.4.1 =
 
+Release date: 2 January 2027
+
 **Added**
 
 * Assign sections to existing or newly created products directly in the setup wizard.
@@ -217,12 +219,15 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 * [Pro] Renamed the Move Knowledge Base screen to Import and Export.
 * [Pro] Validated custom article permalink structures to require an article slug or ID.
 
-**Security**
-
+* Hardened input validation for Knowledge Base blocks and shortcodes.
 * [Pro] Hardened permissions for article rating tools and content gap exports and clearing.
 * [Pro] Scheduled articles with missing or expired publication dates are imported as drafts.
 
 **Fixed**
+
+* Invalid Knowledge Base block options could prevent the editor and article preview from loading.
+* Related article shortcodes no longer accept inaccessible source articles.
+* Settings search and other settings screen labels were not translatable.
 
 * Live search suggestions disappeared during requests or reopened after leaving the form.
 * Reopening cached live search suggestions was delayed, and searches without matches could show an empty list.
@@ -290,4 +295,4 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 == Upgrade Notice ==
 
 = 3.4.1 =
-Improves setup, accessibility, live search, related articles, and uninstall cleanup. Pro also improves GitHub image imports and Markdown transfers. Update recommended.
+Hardens block and shortcode inputs and fixes editor rendering, live search, setup and accessibility. Pro also improves GitHub imports and Markdown transfers. Update recommended.

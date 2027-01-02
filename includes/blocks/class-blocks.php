@@ -9,6 +9,7 @@
 namespace WebberZone\Knowledge_Base\Blocks;
 
 use WebberZone\Knowledge_Base\Util\Hook_Registry;
+use WebberZone\Knowledge_Base\Util\Helpers;
 use WebberZone\Knowledge_Base\Frontend\Display;
 use WebberZone\Knowledge_Base\Frontend\Related;
 use WebberZone\Knowledge_Base\Frontend\Search;
@@ -344,7 +345,14 @@ class Blocks {
 			)
 		);
 
-		$args = wp_parse_args( is_string( $attributes['other_attributes'] ) ? str_replace( '&amp;', '&', $attributes['other_attributes'] ) : $attributes['other_attributes'], $args );
+		// Content authors can override display options, not internal renderer or query state.
+		$other = $attributes['other_attributes'] ?? '';
+		$other = wp_parse_args( is_string( $other ) ? str_replace( '&amp;', '&', $other ) : $other );
+		$other = Helpers::sanitize_content_args(
+			$other,
+			array( 'category', 'product', 'columns', 'limit', 'depth', 'show_article_count', 'show_excerpt', 'clickable_section', 'show_empty_sections', 'extra_class', 'product_archive_layout' )
+		);
+		$args  = wp_parse_args( $other, $args );
 
 		// Convert category and product to integers if set.
 		if ( isset( $args['category'] ) ) {

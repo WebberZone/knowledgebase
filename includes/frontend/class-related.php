@@ -379,7 +379,7 @@ class Related {
 				$heading_tag = in_array( $args['heading_tag'], array( 'h2', 'h3', 'h4', 'h5', 'h6' ), true ) ? $args['heading_tag'] : 'h3';
 				$title_html  = '<' . $heading_tag . '>' . esc_html( $args['title'] ) . '</' . $heading_tag . '>';
 			} else {
-				$title_html = $args['title'];
+				$title_html = wp_kses_post( $args['title'] );
 			}
 			$output .= '<div class="wzkb-related-articles">' . $title_html . '<ul>';
 

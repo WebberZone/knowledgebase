@@ -116,22 +116,26 @@ class Product_Section_Selector {
 	 * @return array
 	 */
 	public function sanitize_id_array( $value ) {
-		if ( empty( $value ) ) {
-			return array();
-		}
-
 		if ( ! is_array( $value ) ) {
 			$value = array( $value );
 		}
 
-		return array_values(
-			array_filter(
-				array_map( 'absint', $value ),
-				static function ( $maybe_id ) {
-					return $maybe_id > 0;
+		$ids = array();
+		foreach ( $value as $item ) {
+			if ( is_string( $item ) ) {
+				$digits = ltrim( trim( $item, " \n\r\t\v" ), '0' );
+				if ( ! preg_match( '/^[0-9]+$/D', $digits ) || (string) (int) $digits !== $digits ) {
+					continue;
 				}
-			)
-		);
+				$item = (int) $digits;
+			}
+
+			if ( is_int( $item ) && $item > 0 ) {
+				$ids[] = $item;
+			}
+		}
+
+		return $ids;
 	}
 
 	/**
@@ -398,7 +402,7 @@ class Product_Section_Selector {
 				: array();
 			update_post_meta( $post_id, '_wzkb_section_ids', $section_ids );
 		} else {
-			$section_ids = get_post_meta( $post_id, '_wzkb_section_ids', true );
+			$section_ids = $this->sanitize_id_array( get_post_meta( $post_id, '_wzkb_section_ids', true ) );
 
 			if ( empty( $section_ids ) && ! $this->is_classic_sections_submission() ) {
 				$current_terms = get_the_terms( $post_id, 'wzkb_category' );
@@ -454,25 +458,7 @@ class Product_Section_Selector {
 	 * @param mixed $section_ids Raw section IDs.
 	 */
 	private function assign_section_terms( $post_id, $section_ids ) {
-		if ( empty( $section_ids ) ) {
-			wp_set_post_terms( $post_id, array(), 'wzkb_category', false );
-			return;
-		}
-
-		if ( ! is_array( $section_ids ) ) {
-			$section_ids = array( $section_ids );
-		}
-
-		$section_ids = array_values(
-			array_filter(
-				array_map( 'absint', $section_ids ),
-				static function ( $maybe_id ) {
-					return $maybe_id > 0;
-				}
-			)
-		);
-
-		wp_set_post_terms( $post_id, $section_ids, 'wzkb_category', false );
+		wp_set_post_terms( $post_id, $this->sanitize_id_array( $section_ids ), 'wzkb_category', false );
 	}
 
 	/**
@@ -572,27 +558,14 @@ class Product_Section_Selector {
 		if ( false === $raw_value || null === $raw_value ) {
 			$string_value = filter_input( INPUT_POST, $key, FILTER_UNSAFE_RAW );
 
-			if ( null === $string_value || '' === $string_value ) {
+			if ( ! is_string( $string_value ) || '' === $string_value ) {
 				return array();
 			}
 
 			$raw_value = explode( ',', $string_value );
 		}
 
-		$raw_value = (array) wp_unslash( $raw_value );
-		$raw_value = array_filter(
-			array_map(
-				static function ( $item ) {
-					return sanitize_text_field( $item );
-				},
-				$raw_value
-			),
-			static function ( $item ) {
-				return '' !== $item;
-			}
-		);
-
-		return $this->sanitize_id_array( $raw_value );
+		return $this->sanitize_id_array( wp_unslash( $raw_value ) );
 	}
 
 	/**
