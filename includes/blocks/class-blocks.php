@@ -344,7 +344,17 @@ class Blocks {
 			)
 		);
 
-		$args = wp_parse_args( is_string( $attributes['other_attributes'] ) ? str_replace( '&amp;', '&', $attributes['other_attributes'] ) : $attributes['other_attributes'], $args );
+		// Content authors can override display options, not internal renderer or query state.
+		$other = $attributes['other_attributes'] ?? '';
+		$other = wp_parse_args( is_string( $other ) ? str_replace( '&amp;', '&', $other ) : $other );
+		$other = array_intersect_key(
+			$other,
+			array_fill_keys(
+				array( 'category', 'product', 'columns', 'limit', 'depth', 'show_article_count', 'show_excerpt', 'clickable_section', 'show_empty_sections', 'extra_class', 'product_archive_layout' ),
+				true
+			)
+		);
+		$args  = wp_parse_args( array_filter( $other, 'is_scalar' ), $args );
 
 		// Convert category and product to integers if set.
 		if ( isset( $args['category'] ) ) {

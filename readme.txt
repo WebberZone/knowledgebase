@@ -219,6 +219,8 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 **Security**
 
+* Validated Knowledge Base block and related article shortcode inputs.
+* [Pro] Restricted rating shortcodes to published, readable articles.
 * [Pro] Hardened permissions for article rating tools and content gap exports and clearing.
 * [Pro] Scheduled articles with missing or expired publication dates are imported as drafts.
 

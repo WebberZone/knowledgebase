@@ -100,6 +100,7 @@ class Test_WZKB_REST_Password_Protection extends WP_UnitTestCase {
 	public function test_related_rest_does_not_cache_unlocked_body_images() {
 		$source = self::factory()->post->create( array( 'post_type' => 'wz_knowledgebase', 'post_status' => 'publish' ) );
 		$protected = self::factory()->post->create( array( 'post_type' => 'wz_knowledgebase', 'post_status' => 'publish', 'post_password' => 'secret', 'post_content' => '<img src="https://example.com/wzkbprotectedimage.png" />' ) );
+		self::factory()->post->create( array( 'post_type' => 'wz_knowledgebase', 'post_status' => 'publish', 'post_title' => 'Public related article' ) );
 		$request = new WP_REST_Request( 'GET', '/wzkb/v1/related' );
 		$request->set_param( 'post_id', $source );
 		$request->set_param( 'limit', 5 );
@@ -111,7 +112,8 @@ class Test_WZKB_REST_Password_Protection extends WP_UnitTestCase {
 		try {
 			$_COOKIE[ $cookie_name ] = $hasher->HashPassword( 'secret' );
 			$unlocked = rest_get_server()->dispatch( $request );
-			$this->assertStringContainsString( 'wzkbprotectedimage', $unlocked->get_data() );
+			$this->assertStringContainsString( 'Public related article', $unlocked->get_data() );
+			$this->assertStringNotContainsString( 'wzkbprotectedimage', $unlocked->get_data() );
 			unset( $_COOKIE[ $cookie_name ] );
 			$this->assertStringNotContainsString( 'wzkbprotectedimage', rest_get_server()->dispatch( $request )->get_data() );
 		} finally {

@@ -223,6 +223,16 @@ class Shortcodes {
 			'kb_related_articles'
 		);
 
+		// An explicit source article ID must refer to a publicly readable post.
+		if ( ! $atts['post'] instanceof \WP_Post ) {
+			$post_id = filter_var( $atts['post'], FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 1 ) ) );
+			$post    = $post_id ? get_post( $post_id ) : null;
+			if ( ! $post || ! is_post_publicly_viewable( $post ) || post_password_required( $post ) ) {
+				return '';
+			}
+			$atts['post'] = $post;
+		}
+
 		$output = wzkb_related_articles( $atts );
 
 		/**
